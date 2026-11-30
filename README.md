@@ -71,6 +71,8 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 
 ## 12 Custom Quickhacks & Cyberware Synergies
 
+> *Not ready to part with your favorite stock chrome, valued customer? Every Mordeak Technica quickhack is **fully plug-and-play with any default or vanilla cyberdeck** — slip our Joyware programs straight into the deck you already wear and let the velvet do the talking.*
+
 Available as slottable quickhack programs (`Items.Mordeak_*Program`) at **Kabuki Netrunners** (`Vendors.wat_kab_netrunner_01`), **Japantown / Jig-Jig Street Netrunners** (`Vendors.wbr_jpn_netrunner_01`), and as **48 collectible world caches** spanning Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, the Badlands, and Dogtown (6 caches per region, with 75m proximity loot mappins).
 
 | Quickhack | Category | Rarity | RAM | Effect & Synergy |
