@@ -1,0 +1,833 @@
+# Mordeak Technica Deck - Custom Quickhack Programs & Actions (TweakXL)
+# Native Cyberpunk 2077 2.x TweakDB records replacing legacy custom YAML/XML.
+# All displayName / localizedDescription keys map to ArchiveXL onscreens.json.
+
+# ==============================================================================
+# PRICE STAT MODIFIERS
+# ==============================================================================
+
+Price.Mordeak_Quickhack_PhantomPulse:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2000.0
+
+Price.Mordeak_Quickhack_SkimLedger:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5000.0
+
+Price.Mordeak_Quickhack_SiphonCharge:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5000.0
+
+Price.Mordeak_Quickhack_DeadZonePing:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5500.0
+
+Price.Mordeak_Quickhack_BlackMarketSpoof:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5500.0
+
+Price.Mordeak_Quickhack_DollhouseLoop:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 6000.0
+
+Price.Mordeak_Quickhack_ChromeTax:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8000.0
+
+Price.Mordeak_Quickhack_FrictionBurn:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8500.0
+
+Price.Mordeak_Quickhack_BadBatch:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 9000.0
+
+Price.Mordeak_Quickhack_VelvetLocking:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 9500.0
+
+Price.Mordeak_Quickhack_AlibiSpoof:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 15000.0
+
+Price.Mordeak_Quickhack_BlackoutTab:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 16000.0
+
+Price.Mordeak_QuickhackSuite_Complete:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 50000.0
+
+# ==============================================================================
+# QUICKHACK UI ICON & SCANNER INTERACTION RECORDS
+# Linked to mordeaktechnicaquickhack_icons.inkatlas
+# ==============================================================================
+
+UIIcon.Mordeak_SkimLedger:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_skim_ledger
+
+UIIcon.Mordeak_DollhouseLoop:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_dollhouse_loop
+
+UIIcon.Mordeak_FrictionBurn:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_friction_burn
+
+UIIcon.Mordeak_DeadZonePing:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_deadzone_ping
+
+UIIcon.Mordeak_BadBatch:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_bad_batch
+
+UIIcon.Mordeak_AlibiSpoof:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_alibi_spoof
+
+UIIcon.Mordeak_BlackoutTab:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_blackout_tab
+
+UIIcon.Mordeak_ChromeTax:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_chrome_tax
+
+UIIcon.Mordeak_PhantomPulse:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_phantom_pulse
+
+UIIcon.Mordeak_SiphonCharge:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_siphon_charge
+
+UIIcon.Mordeak_BlackMarketSpoof:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_blackmarket_spoof
+
+UIIcon.Mordeak_VelvetLocking:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
+  atlasPartName: mordeak_velvet_locking
+
+Interactions.Mordeak_SkimLedger:
+  $base: Interactions.PingHack
+  caption: LocKey#mordeak_qh_skim_ledger_name
+  description: LocKey#mordeak_qh_skim_ledger_desc
+  actionIcon: UIIcon.Mordeak_SkimLedger
+
+Interactions.Mordeak_DollhouseLoop:
+  $base: Interactions.MemoryWipeHack
+  caption: LocKey#mordeak_qh_dollhouse_loop_name
+  description: LocKey#mordeak_qh_dollhouse_loop_desc
+  actionIcon: UIIcon.Mordeak_DollhouseLoop
+
+Interactions.Mordeak_FrictionBurn:
+  $base: Interactions.OverheatHack
+  caption: LocKey#mordeak_qh_friction_burn_name
+  description: LocKey#mordeak_qh_friction_burn_desc
+  actionIcon: UIIcon.Mordeak_FrictionBurn
+
+Interactions.Mordeak_DeadZonePing:
+  $base: Interactions.PingHack
+  caption: LocKey#mordeak_qh_deadzone_ping_name
+  description: LocKey#mordeak_qh_deadzone_ping_desc
+  actionIcon: UIIcon.Mordeak_DeadZonePing
+
+Interactions.Mordeak_BadBatch:
+  $base: Interactions.ContagionHack
+  caption: LocKey#mordeak_qh_bad_batch_name
+  description: LocKey#mordeak_qh_bad_batch_desc
+  actionIcon: UIIcon.Mordeak_BadBatch
+
+Interactions.Mordeak_AlibiSpoof:
+  $base: Interactions.MemoryWipeHack
+  caption: LocKey#mordeak_qh_alibi_spoof_name
+  description: LocKey#mordeak_qh_alibi_spoof_desc
+  actionIcon: UIIcon.Mordeak_AlibiSpoof
+
+Interactions.Mordeak_BlackoutTab:
+  $base: Interactions.SystemCollapseHack
+  caption: LocKey#mordeak_qh_blackout_tab_name
+  description: LocKey#mordeak_qh_blackout_tab_desc
+  actionIcon: UIIcon.Mordeak_BlackoutTab
+
+Interactions.Mordeak_ChromeTax:
+  $base: Interactions.DisableCyberwareHack
+  caption: LocKey#mordeak_qh_chrome_tax_name
+  description: LocKey#mordeak_qh_chrome_tax_desc
+  actionIcon: UIIcon.Mordeak_ChromeTax
+
+Interactions.Mordeak_PhantomPulse:
+  $base: Interactions.WhistleHack
+  caption: LocKey#mordeak_qh_phantom_pulse_name
+  description: LocKey#mordeak_qh_phantom_pulse_desc
+  actionIcon: UIIcon.Mordeak_PhantomPulse
+
+Interactions.Mordeak_SiphonCharge:
+  $base: Interactions.WeaponMalfunctionHack
+  caption: LocKey#mordeak_qh_siphon_charge_name
+  description: LocKey#mordeak_qh_siphon_charge_desc
+  actionIcon: UIIcon.Mordeak_SiphonCharge
+
+Interactions.Mordeak_BlackMarketSpoof:
+  $base: Interactions.MadnessHack
+  caption: LocKey#mordeak_qh_blackmarket_spoof_name
+  description: LocKey#mordeak_qh_blackmarket_spoof_desc
+  actionIcon: UIIcon.Mordeak_BlackMarketSpoof
+
+Interactions.Mordeak_VelvetLocking:
+  $base: Interactions.LocomotionMalfunctionHack
+  caption: LocKey#mordeak_qh_velvet_locking_name
+  description: LocKey#mordeak_qh_velvet_locking_desc
+  actionIcon: UIIcon.Mordeak_VelvetLocking
+
+# ==============================================================================
+# 1. SKIM LEDGER (Covert / Utility - Rare)
+# ==============================================================================
+
+QuickHack.Mordeak_SkimLedgerHack:
+  $base: QuickHack.PingLvl3Hack
+  actionName: Mordeak_SkimLedger
+  objectActionUI: Interactions.Mordeak_SkimLedger
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.5
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 2.0
+
+Items.Mordeak_SkimLedgerProgram:
+  $base: Items.PingLvl3Program
+  displayName: LocKey#mordeak_qh_skim_ledger_name
+  localizedDescription: LocKey#mordeak_qh_skim_ledger_desc
+  icon: UIIcon.Mordeak_SkimLedger
+  iconPath: Mordeak_SkimLedger
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_SkimLedger
+  objectActions:
+    - QuickHack.Mordeak_SkimLedgerHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Covert
+    - !append NegotiableAffection
+
+# ==============================================================================
+# 2. DOLLHOUSE LOOP (Control / Stealth - Rare)
+# ==============================================================================
+
+QuickHack.Mordeak_DollhouseLoopHack:
+  $base: QuickHack.MemoryWipeLvl3Hack
+  actionName: Mordeak_DollhouseLoop
+  objectActionUI: Interactions.Mordeak_DollhouseLoop
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 3.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 3.0
+
+Items.Mordeak_DollhouseLoopProgram:
+  $base: Items.MemoryWipeLvl3Program
+  displayName: LocKey#mordeak_qh_dollhouse_loop_name
+  localizedDescription: LocKey#mordeak_qh_dollhouse_loop_desc
+  icon: UIIcon.Mordeak_DollhouseLoop
+  iconPath: Mordeak_DollhouseLoop
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_DollhouseLoop
+  objectActions:
+    - QuickHack.Mordeak_DollhouseLoopHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Control
+    - !append NeverLockSynergy
+
+# ==============================================================================
+# 3. FRICTION BURN (Combat / Thermal+Chemical - Epic)
+# ==============================================================================
+
+QuickHack.Mordeak_FrictionBurnHack:
+  $base: QuickHack.OverheatLvl4Hack
+  actionName: Mordeak_FrictionBurn
+  objectActionUI: Interactions.Mordeak_FrictionBurn
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
+
+Items.Mordeak_FrictionBurnProgram:
+  $base: Items.OverheatLvl4Program
+  displayName: LocKey#mordeak_qh_friction_burn_name
+  localizedDescription: LocKey#mordeak_qh_friction_burn_desc
+  icon: UIIcon.Mordeak_FrictionBurn
+  iconPath: Mordeak_FrictionBurn
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_FrictionBurn
+  objectActions:
+    - QuickHack.Mordeak_FrictionBurnHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Combat
+    - !append RawDogSynergy
+
+# ==============================================================================
+# 4. DEAD-ZONE PING (Covert / Recon - Rare)
+# ==============================================================================
+
+QuickHack.Mordeak_DeadZonePingHack:
+  $base: QuickHack.PingLvl3Hack
+  actionName: Mordeak_DeadZonePing
+  objectActionUI: Interactions.Mordeak_DeadZonePing
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.5
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 2.0
+
+Items.Mordeak_DeadZonePingProgram:
+  $base: Items.PingLvl3Program
+  displayName: LocKey#mordeak_qh_deadzone_ping_name
+  localizedDescription: LocKey#mordeak_qh_deadzone_ping_desc
+  icon: UIIcon.Mordeak_DeadZonePing
+  iconPath: Mordeak_DeadZonePing
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_DeadZonePing
+  objectActions:
+    - QuickHack.Mordeak_DeadZonePingHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Covert
+    - !append NeverLockSynergy
+
+# ==============================================================================
+# 5. BAD BATCH (Combat / Contagion - Epic)
+# ==============================================================================
+
+QuickHack.Mordeak_BadBatchHack:
+  $base: QuickHack.ContagionLvl4Hack
+  actionName: Mordeak_BadBatch
+  objectActionUI: Interactions.Mordeak_BadBatch
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.5
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
+
+Items.Mordeak_BadBatchProgram:
+  $base: Items.ContagionLvl4Program
+  displayName: LocKey#mordeak_qh_bad_batch_name
+  localizedDescription: LocKey#mordeak_qh_bad_batch_desc
+  icon: UIIcon.Mordeak_BadBatch
+  iconPath: Mordeak_BadBatch
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_BadBatch
+  objectActions:
+    - QuickHack.Mordeak_BadBatchHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Combat
+    - !append Contagion
+
+# ==============================================================================
+# 6. ALIBI SPOOF (Covert / Trace Reset - Legendary)
+# ==============================================================================
+
+QuickHack.Mordeak_AlibiSpoofHack:
+  $base: QuickHack.MemoryWipeLvl4Hack
+  actionName: Mordeak_AlibiSpoof
+  objectActionUI: Interactions.Mordeak_AlibiSpoof
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 5.0
+
+Items.Mordeak_AlibiSpoofProgram:
+  $base: Items.MemoryWipeLvl4Program
+  displayName: LocKey#mordeak_qh_alibi_spoof_name
+  localizedDescription: LocKey#mordeak_qh_alibi_spoof_desc
+  icon: UIIcon.Mordeak_AlibiSpoof
+  iconPath: Mordeak_AlibiSpoof
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_AlibiSpoof
+  objectActions:
+    - QuickHack.Mordeak_AlibiSpoofHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Covert
+    - !append TraceReset
+
+# ==============================================================================
+# 7. BLACKOUT TAB (Control / Ultimate - Legendary)
+# ==============================================================================
+
+QuickHack.Mordeak_BlackoutTabHack:
+  $base: QuickHack.SystemCollapseLvl4Hack
+  actionName: Mordeak_BlackoutTab
+  objectActionUI: Interactions.Mordeak_BlackoutTab
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 3.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 6.0
+
+Items.Mordeak_BlackoutTabProgram:
+  $base: Items.SystemCollapseLvl4Program
+  displayName: LocKey#mordeak_qh_blackout_tab_name
+  localizedDescription: LocKey#mordeak_qh_blackout_tab_desc
+  icon: UIIcon.Mordeak_BlackoutTab
+  iconPath: Mordeak_BlackoutTab
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackoutTab
+  objectActions:
+    - QuickHack.Mordeak_BlackoutTabHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Control
+    - !append Ultimate
+
+# ==============================================================================
+# 8. CHROME TAX (Utility / Debuff - Epic)
+# ==============================================================================
+
+QuickHack.Mordeak_ChromeTaxHack:
+  $base: QuickHack.DisableCyberwareLvl4Hack
+  actionName: Mordeak_ChromeTax
+  objectActionUI: Interactions.Mordeak_ChromeTax
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 3.0
+
+Items.Mordeak_ChromeTaxProgram:
+  $base: Items.DisableCyberwareLvl4Program
+  displayName: LocKey#mordeak_qh_chrome_tax_name
+  localizedDescription: LocKey#mordeak_qh_chrome_tax_desc
+  icon: UIIcon.Mordeak_ChromeTax
+  iconPath: Mordeak_ChromeTax
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_ChromeTax
+  objectActions:
+    - QuickHack.Mordeak_ChromeTaxHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Utility
+    - !append Debuff
+
+# ==============================================================================
+# 9. PHANTOM PULSE (Covert / Distraction - Uncommon)
+# ==============================================================================
+
+QuickHack.Mordeak_PhantomPulseHack:
+  $base: QuickHack.WhistleLvl2Hack
+  actionName: Mordeak_PhantomPulse
+  objectActionUI: Interactions.Mordeak_PhantomPulse
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.5
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 1.0
+
+Items.Mordeak_PhantomPulseProgram:
+  $base: Items.WhistleLvl2Program
+  displayName: LocKey#mordeak_qh_phantom_pulse_name
+  localizedDescription: LocKey#mordeak_qh_phantom_pulse_desc
+  icon: UIIcon.Mordeak_PhantomPulse
+  iconPath: Mordeak_PhantomPulse
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_PhantomPulse
+  objectActions:
+    - QuickHack.Mordeak_PhantomPulseHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Covert
+    - !append NeverLockSynergy
+
+# ==============================================================================
+# 10. SIPHON CHARGE (Combat / Utility - Rare)
+# ==============================================================================
+
+QuickHack.Mordeak_SiphonChargeHack:
+  $base: QuickHack.WeaponMalfunctionLvl3Hack
+  actionName: Mordeak_SiphonCharge
+  objectActionUI: Interactions.Mordeak_SiphonCharge
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 2.0
+
+Items.Mordeak_SiphonChargeProgram:
+  $base: Items.WeaponMalfunctionLvl3Program
+  displayName: LocKey#mordeak_qh_siphon_charge_name
+  localizedDescription: LocKey#mordeak_qh_siphon_charge_desc
+  icon: UIIcon.Mordeak_SiphonCharge
+  iconPath: Mordeak_SiphonCharge
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_SiphonCharge
+  objectActions:
+    - QuickHack.Mordeak_SiphonChargeHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Combat
+    - !append RawDogSynergy
+
+# ==============================================================================
+# 11. BLACK-MARKET SPOOF (Utility / Economy - Rare)
+# ==============================================================================
+
+QuickHack.Mordeak_BlackMarketSpoofHack:
+  $base: QuickHack.MadnessLvl4Hack
+  actionName: Mordeak_BlackMarketSpoof
+  objectActionUI: Interactions.Mordeak_BlackMarketSpoof
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 3.0
+
+Items.Mordeak_BlackMarketSpoofProgram:
+  $base: Items.MadnessLvl4Program
+  displayName: LocKey#mordeak_qh_blackmarket_spoof_name
+  localizedDescription: LocKey#mordeak_qh_blackmarket_spoof_desc
+  icon: UIIcon.Mordeak_BlackMarketSpoof
+  iconPath: Mordeak_BlackMarketSpoof
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackMarketSpoof
+  objectActions:
+    - QuickHack.Mordeak_BlackMarketSpoofHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Utility
+    - !append SmoothSkinSynergy
+
+# ==============================================================================
+# 12. VELVET LOCKING (Control / Non-Lethal - Epic)
+# ==============================================================================
+
+QuickHack.Mordeak_VelvetLockingHack:
+  $base: QuickHack.LocomotionMalfunctionLvl4Hack
+  actionName: Mordeak_VelvetLocking
+  objectActionUI: Interactions.Mordeak_VelvetLocking
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.5
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
+
+Items.Mordeak_VelvetLockingProgram:
+  $base: Items.LocomotionMalfunctionLvl4Program
+  displayName: LocKey#mordeak_qh_velvet_locking_name
+  localizedDescription: LocKey#mordeak_qh_velvet_locking_desc
+  icon: UIIcon.Mordeak_VelvetLocking
+  iconPath: Mordeak_VelvetLocking
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_VelvetLocking
+  objectActions:
+    - QuickHack.Mordeak_VelvetLockingHack
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakQuickhack
+    - !append Control
+    - !append VelvetTouchSynergy
+
+# ==============================================================================
+# COMPLETE QUICKHACK SUITE BUNDLE ITEM
+# ==============================================================================
+
+Items.Mordeak_QuickhackSuite_Complete:
+  $base: Items.GenericJunkItem
+  displayName: LocKey#mordeak_qh_suite_name
+  localizedDescription: LocKey#mordeak_qh_suite_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_QuickhackSuite_Complete
+  tags:
+    - !append MordeakTechnica
+    - !append QuickhackBundle
+
+# ==============================================================================
+# CUSTOM QUICKHACK METADATA & SYNERGY FLATS (Queryable via TweakDBInterface)
+# ==============================================================================
+
+MordeakTechnica.QuickHacks.SkimLedger.minLevel: 15
+MordeakTechnica.QuickHacks.SkimLedger.cooldown: 45.0
+MordeakTechnica.QuickHacks.SkimLedger.siphonRatio: 0.35
+MordeakTechnica.QuickHacks.SkimLedger.synergyCyberware: "VelvetTouch"
+MordeakTechnica.QuickHacks.SkimLedger.synergyMultiplier: 1.5
+
+MordeakTechnica.QuickHacks.DollhouseLoop.minLevel: 18
+MordeakTechnica.QuickHacks.DollhouseLoop.cooldown: 60.0
+MordeakTechnica.QuickHacks.DollhouseLoop.duration: 15.0
+MordeakTechnica.QuickHacks.DollhouseLoop.synergyCyberware: "NeverLock"
+MordeakTechnica.QuickHacks.DollhouseLoop.synergyMultiplier: 2.0
+
+MordeakTechnica.QuickHacks.FrictionBurn.minLevel: 20
+MordeakTechnica.QuickHacks.FrictionBurn.cooldown: 50.0
+MordeakTechnica.QuickHacks.FrictionBurn.duration: 8.0
+MordeakTechnica.QuickHacks.FrictionBurn.thermalDPS: 25.0
+MordeakTechnica.QuickHacks.FrictionBurn.chemicalDPS: 15.0
+MordeakTechnica.QuickHacks.FrictionBurn.synergyCyberware: "RawDog"
+
+MordeakTechnica.QuickHacks.DeadZonePing.minLevel: 16
+MordeakTechnica.QuickHacks.DeadZonePing.cooldown: 55.0
+MordeakTechnica.QuickHacks.DeadZonePing.highlightDuration: 25.0
+MordeakTechnica.QuickHacks.DeadZonePing.spoofDuration: 10.0
+MordeakTechnica.QuickHacks.DeadZonePing.synergyCyberware: "NeverLock"
+MordeakTechnica.QuickHacks.DeadZonePing.synergyRadiusMultiplier: 1.5
+
+MordeakTechnica.QuickHacks.BadBatch.minLevel: 22
+MordeakTechnica.QuickHacks.BadBatch.cooldown: 65.0
+MordeakTechnica.QuickHacks.BadBatch.spreadRadius: 6.0
+MordeakTechnica.QuickHacks.BadBatch.maxTargets: 8
+MordeakTechnica.QuickHacks.BadBatch.duration: 10.0
+MordeakTechnica.QuickHacks.BadBatch.staggerDuration: 5.0
+
+MordeakTechnica.QuickHacks.AlibiSpoof.minLevel: 25
+MordeakTechnica.QuickHacks.AlibiSpoof.cooldown: 90.0
+MordeakTechnica.QuickHacks.AlibiSpoof.lureDistance: 15.0
+MordeakTechnica.QuickHacks.AlibiSpoof.lureDuration: 8.0
+MordeakTechnica.QuickHacks.AlibiSpoof.synergyCyberware: "NeverLock"
+
+MordeakTechnica.QuickHacks.BlackoutTab.minLevel: 25
+MordeakTechnica.QuickHacks.BlackoutTab.cooldown: 120.0
+MordeakTechnica.QuickHacks.BlackoutTab.excludesBosses: true
+MordeakTechnica.QuickHacks.BlackoutTab.synergyCyberware: "VelvetTouch"
+MordeakTechnica.QuickHacks.BlackoutTab.synergyMultiplier: 1.5
+
+MordeakTechnica.QuickHacks.ChromeTax.minLevel: 21
+MordeakTechnica.QuickHacks.ChromeTax.cooldown: 70.0
+MordeakTechnica.QuickHacks.ChromeTax.duration: 12.0
+MordeakTechnica.QuickHacks.ChromeTax.lootMultiplier: 2.0
+MordeakTechnica.QuickHacks.ChromeTax.comboQuickhack: "SkimLedger"
+
+MordeakTechnica.QuickHacks.PhantomPulse.minLevel: 12
+MordeakTechnica.QuickHacks.PhantomPulse.cooldown: 40.0
+MordeakTechnica.QuickHacks.PhantomPulse.duration: 8.0
+MordeakTechnica.QuickHacks.PhantomPulse.synergyCyberware: "NeverLock"
+MordeakTechnica.QuickHacks.PhantomPulse.synergyMultiplier: 1.5
+
+MordeakTechnica.QuickHacks.SiphonCharge.minLevel: 17
+MordeakTechnica.QuickHacks.SiphonCharge.cooldown: 55.0
+MordeakTechnica.QuickHacks.SiphonCharge.drainRatio: 0.35
+MordeakTechnica.QuickHacks.SiphonCharge.restoreRam: 4
+MordeakTechnica.QuickHacks.SiphonCharge.restoreHealthRatio: 0.20
+MordeakTechnica.QuickHacks.SiphonCharge.synergyCyberware: "RawDog"
+MordeakTechnica.QuickHacks.SiphonCharge.synergyMeleeBonus: 1.3
+
+MordeakTechnica.QuickHacks.BlackMarketSpoof.minLevel: 19
+MordeakTechnica.QuickHacks.BlackMarketSpoof.cooldown: 50.0
+MordeakTechnica.QuickHacks.BlackMarketSpoof.duration: 20.0
+MordeakTechnica.QuickHacks.BlackMarketSpoof.targetFactions:
+  - "NCPD"
+  - "Mox"
+  - "TygerClaws"
+MordeakTechnica.QuickHacks.BlackMarketSpoof.synergyCyberware: "SmoothSkin"
+
+MordeakTechnica.QuickHacks.VelvetLocking.minLevel: 23
+MordeakTechnica.QuickHacks.VelvetLocking.cooldown: 75.0
+MordeakTechnica.QuickHacks.VelvetLocking.duration: 10.0
+MordeakTechnica.QuickHacks.VelvetLocking.synergyCyberware: "VelvetTouch"
+
+# Synergy Summary Flats
+MordeakTechnica.Synergies.VelvetTouch.requiredCyberware: "VelvetTouch"
+MordeakTechnica.Synergies.VelvetTouch.damageMultiplier: 1.5
+MordeakTechnica.Synergies.VelvetTouch.effectivenessMultiplier: 1.5
+MordeakTechnica.Synergies.VelvetTouch.durationMultiplier: 1.25
+MordeakTechnica.Synergies.VelvetTouch.affectedPrograms:
+  - Items.Mordeak_SkimLedgerProgram
+  - Items.Mordeak_DollhouseLoopProgram
+  - Items.Mordeak_BlackoutTabProgram
+  - Items.Mordeak_VelvetLockingProgram
+
+MordeakTechnica.Synergies.NeverLock.requiredCyberware: "NeverLock"
+MordeakTechnica.Synergies.NeverLock.radiusMultiplier: 1.5
+MordeakTechnica.Synergies.NeverLock.detectionRangeMultiplier: 1.5
+MordeakTechnica.Synergies.NeverLock.cooldownMultiplier: 0.8
+MordeakTechnica.Synergies.NeverLock.affectedPrograms:
+  - Items.Mordeak_DollhouseLoopProgram
+  - Items.Mordeak_DeadZonePingProgram
+  - Items.Mordeak_PhantomPulseProgram
+  - Items.Mordeak_AlibiSpoofProgram
+
+MordeakTechnica.Synergies.RawDog.requiredCyberware: "RawDog"
+MordeakTechnica.Synergies.RawDog.selfDamageMultiplier: 0.0
+MordeakTechnica.Synergies.RawDog.meleeDamageMultiplier: 1.3
+MordeakTechnica.Synergies.RawDog.ramRefundMultiplier: 1.5
+MordeakTechnica.Synergies.RawDog.affectedPrograms:
+  - Items.Mordeak_FrictionBurnProgram
+  - Items.Mordeak_BadBatchProgram
+  - Items.Mordeak_SiphonChargeProgram
+
+MordeakTechnica.Synergies.SmoothSkin.requiredCyberware: "SmoothSkin"
+MordeakTechnica.Synergies.SmoothSkin.signatureMasking: 1.0
+MordeakTechnica.Synergies.SmoothSkin.detectionAvoidanceMultiplier: 1.5
+MordeakTechnica.Synergies.SmoothSkin.affectedPrograms:
+  - Items.Mordeak_BadBatchProgram
+  - Items.Mordeak_BlackMarketSpoofProgram
+
+MordeakTechnica.Synergies.SkimLedgerCombo.requiredProgram: Items.Mordeak_SkimLedgerProgram
+MordeakTechnica.Synergies.SkimLedgerCombo.eurodollarMultiplier: 2.0
+MordeakTechnica.Synergies.SkimLedgerCombo.lootMultiplier: 2.0
+MordeakTechnica.Synergies.SkimLedgerCombo.affectedPrograms:
+  - Items.Mordeak_ChromeTaxProgram

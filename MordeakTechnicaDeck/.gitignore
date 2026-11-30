@@ -1,0 +1,6 @@
+.projectFiles/*
+
+packed/*
+custom_refs.txt
+*.zip
+layout.xml

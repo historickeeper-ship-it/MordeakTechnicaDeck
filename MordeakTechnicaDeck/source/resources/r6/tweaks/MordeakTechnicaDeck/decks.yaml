@@ -1,0 +1,326 @@
+# Mordeak Technica Deck - Cyberdecks & Tier 1-5 Progression Data (TweakXL)
+# Each deck starts at Tier 1 (Common) and upgrades natively at ripperdocs via
+# nextUpgradeItem through Tier 2 (Uncommon), Tier 3 (Rare), Tier 4 (Epic), and
+# Tier 5 (Legendary). Deck skills unlock automatically at each deck tier.
+
+# ==============================================================================
+# CYBERDECK PRICE MODIFIERS
+# ==============================================================================
+
+Price.Mordeak_JoyDeck:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8000.0
+
+Price.Mordeak_NetDeck:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 10000.0
+
+Price.Mordeak_BlackDeck:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 25000.0
+
+Price.Mordeak_BlackDeck_Tier2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 45000.0
+
+Price.Mordeak_BlackDeck_Tier3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 75000.0
+
+Price.Mordeak_BlackDeck_Tier4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 120000.0
+
+Price.Mordeak_BlackDeck_Tier5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 200000.0
+
+# ==============================================================================
+# CYBERDECK UI ICON RECORDS (Linked to mordeaktechnicadeck_icons.inkatlas)
+# ==============================================================================
+
+UIIcon.Mordeak_JoyDeck:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\decks\mordeaktechnicadeck_icons.inkatlas
+  atlasPartName: mordeak_deck_joy
+
+UIIcon.Mordeak_NetDeck:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\decks\mordeaktechnicadeck_icons.inkatlas
+  atlasPartName: mordeak_deck_net
+
+UIIcon.Mordeak_BlackDeck:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: mordeak_technica\ui\icons\decks\mordeaktechnicadeck_icons.inkatlas
+  atlasPartName: mordeak_deck_black
+
+# ==============================================================================
+# 1. JOY DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# ==============================================================================
+
+Items.Mordeak_JoyDeck_Base:
+  $base: Items.MilitechParaline
+  displayName: LocKey#mordeak_deck_joy_name
+  localizedDescription: LocKey#mordeak_deck_joy_desc
+  icon: UIIcon.Mordeak_JoyDeck
+  iconPath: Mordeak_JoyDeck
+  equipArea: EquipmentArea.SystemReplacementCW
+  buyPrice:
+    - Price.Mordeak_JoyDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append JoyDeck
+    - !append NegotiableAffection
+
+Items.Mordeak_JoyDeck:
+  $base: Items.Mordeak_JoyDeck_Base
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_JoyDeck_Uncommon
+
+Items.Mordeak_JoyDeck_Uncommon:
+  $base: Items.Mordeak_JoyDeck_Base
+  quality: Quality.Uncommon
+  nextUpgradeItem: Items.Mordeak_JoyDeck_Rare
+
+Items.Mordeak_JoyDeck_Rare:
+  $base: Items.Mordeak_JoyDeck_Base
+  quality: Quality.Rare
+  nextUpgradeItem: Items.Mordeak_JoyDeck_Epic
+
+Items.Mordeak_JoyDeck_Epic:
+  $base: Items.Mordeak_JoyDeck_Base
+  quality: Quality.Epic
+  nextUpgradeItem: Items.Mordeak_JoyDeck_Legendary
+
+Items.Mordeak_JoyDeck_Legendary:
+  $base: Items.Mordeak_JoyDeck_Base
+  quality: Quality.Legendary
+
+# ==============================================================================
+# 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# ==============================================================================
+
+Items.Mordeak_NetDeck_Base:
+  $base: Items.TetratronicRippler
+  displayName: LocKey#mordeak_deck_net_name
+  localizedDescription: LocKey#mordeak_deck_net_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  equipArea: EquipmentArea.SystemReplacementCW
+  buyPrice:
+    - Price.Mordeak_NetDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append NetDeck
+
+Items.Mordeak_NetDeck:
+  $base: Items.Mordeak_NetDeck_Base
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_NetDeck_Uncommon
+
+Items.Mordeak_NetDeck_Uncommon:
+  $base: Items.Mordeak_NetDeck_Base
+  quality: Quality.Uncommon
+  nextUpgradeItem: Items.Mordeak_NetDeck_Rare
+
+Items.Mordeak_NetDeck_Rare:
+  $base: Items.Mordeak_NetDeck_Base
+  quality: Quality.Rare
+  nextUpgradeItem: Items.Mordeak_NetDeck_Epic
+
+Items.Mordeak_NetDeck_Epic:
+  $base: Items.Mordeak_NetDeck_Base
+  quality: Quality.Epic
+  nextUpgradeItem: Items.Mordeak_NetDeck_Legendary
+
+Items.Mordeak_NetDeck_Legendary:
+  $base: Items.Mordeak_NetDeck_Base
+  quality: Quality.Legendary
+
+# ==============================================================================
+# 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# ==============================================================================
+
+Items.Mordeak_BlackDeck_Base:
+  $base: Items.HauntedCyberdeck_Legendary
+  displayName: LocKey#mordeak_deck_black_name
+  localizedDescription: LocKey#mordeak_deck_black_desc
+  icon: UIIcon.Mordeak_BlackDeck
+  iconPath: Mordeak_BlackDeck
+  equipArea: EquipmentArea.SystemReplacementCW
+  buyPrice:
+    - Price.Mordeak_BlackDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append BlackDeck
+    - !append RogueAI
+
+Items.Mordeak_BlackDeck:
+  $base: Items.Mordeak_BlackDeck_Base
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Uncommon
+
+Items.Mordeak_BlackDeck_Uncommon:
+  $base: Items.Mordeak_BlackDeck_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_BlackDeck_Tier2
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Rare
+
+Items.Mordeak_BlackDeck_Rare:
+  $base: Items.Mordeak_BlackDeck_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_BlackDeck_Tier3
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Epic
+
+Items.Mordeak_BlackDeck_Epic:
+  $base: Items.Mordeak_BlackDeck_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_BlackDeck_Tier4
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Legendary
+
+Items.Mordeak_BlackDeck_Legendary:
+  $base: Items.Mordeak_BlackDeck_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_BlackDeck_Tier5
+
+# ==============================================================================
+# JOY DECK MASTER CERTIFICATE REWARD ITEM
+# ==============================================================================
+
+Items.Mordeak_JoyDeck_MasterCertificate:
+  $base: Items.GenericJunkItem
+  displayName: LocKey#mordeak_joy_deck_master_cert_name
+  localizedDescription: LocKey#mordeak_joy_deck_master_cert_desc
+  quality: Quality.Legendary
+  tags:
+    - !append MordeakTechnica
+    - !append Quest
+    - !append JoyDeckMastery
+
+# ==============================================================================
+# DECK SKILL TIER UNLOCK TABLES (Tier 1-5)
+# ==============================================================================
+
+MordeakTechnica.JoyDeck.AbilityIds:
+  - "SweetTalk"
+  - "VelvetVoice"
+  - "NegotiableTerms"
+  - "CharmOffensive"
+  - "VelvetRopes"
+  - "HeartStopper"
+  - "DesireMachine"
+  - "PureJoy"
+  - "NegotiableFate"
+
+MordeakTechnica.JoyDeck.Upgrades.SweetTalk.requiredTier: 1
+MordeakTechnica.JoyDeck.Upgrades.SweetTalk.cooldown: 10.0
+
+MordeakTechnica.JoyDeck.Upgrades.VelvetVoice.requiredTier: 1
+MordeakTechnica.JoyDeck.Upgrades.VelvetVoice.cooldown: 15.0
+
+MordeakTechnica.JoyDeck.Upgrades.NegotiableTerms.requiredTier: 2
+MordeakTechnica.JoyDeck.Upgrades.NegotiableTerms.cooldown: 30.0
+
+MordeakTechnica.JoyDeck.Upgrades.CharmOffensive.requiredTier: 2
+MordeakTechnica.JoyDeck.Upgrades.CharmOffensive.cooldown: 45.0
+
+MordeakTechnica.JoyDeck.Upgrades.VelvetRopes.requiredTier: 3
+MordeakTechnica.JoyDeck.Upgrades.VelvetRopes.cooldown: 60.0
+
+MordeakTechnica.JoyDeck.Upgrades.HeartStopper.requiredTier: 3
+MordeakTechnica.JoyDeck.Upgrades.HeartStopper.cooldown: 90.0
+
+MordeakTechnica.JoyDeck.Upgrades.DesireMachine.requiredTier: 4
+MordeakTechnica.JoyDeck.Upgrades.DesireMachine.cooldown: 120.0
+
+MordeakTechnica.JoyDeck.Upgrades.PureJoy.requiredTier: 4
+MordeakTechnica.JoyDeck.Upgrades.PureJoy.cooldown: 150.0
+
+MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.requiredTier: 5
+MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.cooldown: 180.0
+MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.rewardItem: Items.Mordeak_JoyDeck_MasterCertificate
+
+MordeakTechnica.NetDeck.AbilityIds:
+  - "ScanNetwork"
+  - "QuickIntrusion"
+  - "FullSystemDump"
+  - "CascadingQuickhack"
+  - "NetrunnerMastery"
+  - "SilentBreach"
+  - "PhantomTrace"
+  - "MultiQuickhack"
+  - "NetworkGhost"
+  - "TotalSystemControl"
+
+MordeakTechnica.NetDeck.Upgrades.ScanNetwork.requiredTier: 1
+MordeakTechnica.NetDeck.Upgrades.QuickIntrusion.requiredTier: 1
+MordeakTechnica.NetDeck.Upgrades.FullSystemDump.requiredTier: 2
+MordeakTechnica.NetDeck.Upgrades.CascadingQuickhack.requiredTier: 2
+MordeakTechnica.NetDeck.Upgrades.NetrunnerMastery.requiredTier: 3
+MordeakTechnica.NetDeck.Upgrades.SilentBreach.requiredTier: 3
+MordeakTechnica.NetDeck.Upgrades.PhantomTrace.requiredTier: 4
+MordeakTechnica.NetDeck.Upgrades.MultiQuickhack.requiredTier: 4
+MordeakTechnica.NetDeck.Upgrades.NetworkGhost.requiredTier: 5
+MordeakTechnica.NetDeck.Upgrades.TotalSystemControl.requiredTier: 5
+
+MordeakTechnica.BlackDeck.AbilityIds:
+  - "BlackICE"
+  - "ViralAttack"
+  - "CorruptionSpread"
+  - "KillerApplication"
+  - "NetrunnerHunt"
+  - "DataTheft"
+  - "SuicideRunICE"
+  - "NetworkFracture"
+  - "TheBlackwall"
+
+MordeakTechnica.BlackDeck.Upgrades.BlackICE.requiredTier: 1
+MordeakTechnica.BlackDeck.Upgrades.ViralAttack.requiredTier: 1
+MordeakTechnica.BlackDeck.Upgrades.CorruptionSpread.requiredTier: 2
+MordeakTechnica.BlackDeck.Upgrades.KillerApplication.requiredTier: 2
+MordeakTechnica.BlackDeck.Upgrades.NetrunnerHunt.requiredTier: 3
+MordeakTechnica.BlackDeck.Upgrades.DataTheft.requiredTier: 3
+MordeakTechnica.BlackDeck.Upgrades.SuicideRunICE.requiredTier: 4
+MordeakTechnica.BlackDeck.Upgrades.NetworkFracture.requiredTier: 4
+MordeakTechnica.BlackDeck.Upgrades.TheBlackwall.requiredTier: 5
+
+# High Endgame Black Deck Upgrade Gates & Component Cost Multipliers
+MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel: 20
+MordeakTechnica.BlackDeck.Tiers.Tier1.requiredStreetCred: 20
+
+MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel: 30
+MordeakTechnica.BlackDeck.Tiers.Tier2.requiredStreetCred: 30
+MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier: 3.0
+
+MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel: 40
+MordeakTechnica.BlackDeck.Tiers.Tier3.requiredStreetCred: 38
+MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier: 4.0
+
+MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel: 48
+MordeakTechnica.BlackDeck.Tiers.Tier4.requiredStreetCred: 45
+MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier: 5.0
+
+MordeakTechnica.BlackDeck.Tiers.Tier5.requiredPlayerLevel: 55
+MordeakTechnica.BlackDeck.Tiers.Tier5.requiredStreetCred: 50
+MordeakTechnica.BlackDeck.Tiers.Tier5.upgradeCostMultiplier: 6.0

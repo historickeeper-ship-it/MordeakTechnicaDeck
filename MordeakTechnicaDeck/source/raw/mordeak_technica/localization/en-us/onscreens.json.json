@@ -1,0 +1,383 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.14.0",
+    "WKitJsonVersion": "0.0.8",
+    "GameFile": "mordeak_technica\\localization\\en-us\\onscreens.json",
+    "ExportedDateTime": "2026-11-30T00:00:00.0000000Z",
+    "DataType": "CR2W"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica - Joy Deck",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Aligned with Mordeak Technica's joyware line. Master the art of negotiation, charm, and emotional manipulation. Ideal for Negotiable Affection hustles and street-level operations.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica - Net Deck",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Advanced netrunning and quickhack specialization. Scan networks, breach systems, execute multiple quickhacks, and become a digital ghost.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica - Black Deck",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Rogue AI compilation featuring aggressive network warfare, the legendary BLACKWALL skill, and permanent network contamination. WARNING: Using this deck has serious world consequences.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica - Master Certificate",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_joy_deck_master_cert_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Awarded to living legends of Negotiable Affection who achieve full Joy Deck mastery.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_joy_deck_master_cert_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica Complete Quickhack Suite",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_suite_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Full black-market bundle granting access to all 12 Mordeak Technica quickhack programs.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_suite_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Skim Ledger",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_skim_ledger_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Love is a transaction. Consider this a convenience fee.\nSilently siphons 35% of target's eurodollars without triggering a trace. Synergizes with Velvet Touch (+50% siphon).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_skim_ledger_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Dollhouse Loop",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_dollhouse_loop_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Behavioral chips aren't just for Clouds. Put them on autopilot and slip out the back.\nStuns target and wipes visual memory for 15s. Synergizes with NeverLock (2x stealth takedown bonus).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_dollhouse_loop_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Friction Burn",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_friction_burn_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Overclock their subdermal regulators until their own chrome cooks them from the inside.\nDeals Thermal and Chemical damage over 8s and forces weapon drop. Synergizes with RawDog.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_friction_burn_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Dead-Zone Ping",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_deadzone_ping_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Scrubs your bio-signature from local networks so nobody knows who walked into the alley.\nHighlights cameras, turrets, and high-value targets for 25s while hiding you from cameras for 10s. Synergizes with NeverLock.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_deadzone_ping_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Bad Batch",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_bad_batch_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Feels like a shot of cheap glitter—right up until their optic nerves start melting.\nSpreads within 6m to up to 8 enemies, blinding, staggering, and disarming them. Synergizes with SmoothSkin and RawDog.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_bad_batch_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Alibi Spoof",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_alibi_spoof_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Routes your cyberdeck pings through a burner terminal on Jig-Jig Street.\nHalts active netrunner traces, resets nearby enemy alert states, and creates an audio lure. Synergizes with NeverLock.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_alibi_spoof_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Blackout Tab",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_blackout_tab_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Wipes the last ten minutes of their short-term memory buffer. Expensive, messy, and strictly off the books.\nNon-lethal knockout (excludes bosses) with full memory wipe. Synergizes with Velvet Touch.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_blackout_tab_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Chrome Tax",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_chrome_tax_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Why strip their implants when you can remotely brick their warranty mid-gunfight?\nDisables enemy cyberware for 12s and doubles component/eddie drops. Combos with Skim Ledger.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_chrome_tax_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Phantom Pulse",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_phantom_pulse_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mimics a panicked NCPD dispatch call straight into their auditory implant.\nForces target to flee to cover for 8s while ignoring you. Synergizes with NeverLock.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_phantom_pulse_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Siphon Charge",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_siphon_charge_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Why pay for a ripperdoc battery swap when your mark has a perfectly good power core?\nDrains 35% target stamina and weapon charge, restoring 4 RAM and 20% health. Synergizes with RawDog.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_siphon_charge_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black-Market Spoof",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_blackmarket_spoof_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tags their cyberware as stolen Arasaka property on every local scanner.\nTurns NCPD, Mox, and Tyger Claws hostile toward the target for 20s. Synergizes with SmoothSkin.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_blackmarket_spoof_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Velvet Locking",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_velvet_locking_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Overloads their motor cortex with synthetic endorphins.\nFreezes target non-lethally for 10s without alerting them. Synergizes with Velvet Touch (guaranteed silent grab from any angle).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_qh_velvet_locking_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica Gift Package",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_quest_package_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "A sleek black package with Mordeak Technica branding, sealed with a soft magenta glow. Contains your Joy Deck unlock.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_quest_package_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Valued Customer",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_quest_valued_customer_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mordeak Technica has recognized you as a valued customer. A special gift awaits at your H10 apartment.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_quest_valued_customer_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_sms_valued_customer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Package dispatched to your residence via Mordeak Courier. Arrival: H10 Apartment, your secured location.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_sms_package_dispatched"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Your package has arrived. Check your H10 apartment.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_sms_package_arrived"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_sms_quest_complete"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Signal Beyond the Wall",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_quest_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Vektor Vance // Rogue Broker",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_quest_target_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: V. I caught your signature off the Dogtown border relay. A rogue broker named Vektor Vance stole an unshackled Tier 1 Black Deck prototype. Help me flatline him and the chrome is yours. Start at Kabuki Market in Watson—hack an access point there to pull his routing trace.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_intro"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Clue 1/4 decoded. Vance bounced his shard traffic through a Tyger Claws node on Jig-Jig Street. Move to Jig-Jig Street in Westbrook and hack an access point there to lock his next hop.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_clue1"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Clue 2/4 decoded. Clean packet dump—Vance paid a tech-scav crew in Santo Domingo to scrub the deck's telemetry. Head to Rancho Coronado Substation in Santo Domingo and hack an access point to pull the drop trail.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_clue2"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Clue 3/4 decoded. Almost locked on. One final encrypted relay sits on the Pacifica Coastview strip outside Dogtown's wall. Hack an access point in Pacifica Coastview to triangulate Vance's exact hideout.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_clue3"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Clue 4/4 decoded — TARGET LOCKED. Vektor Vance is holed up at the Coastview Pier lot in Pacifica with the Tier 1 Black Deck. Flatline him and loot the deck off his body.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_clue4"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Flatline confirmed. Loot the Tier 1 Black Deck off Vance's body before NetWatch sweeps the sector.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_killed"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Deck transfer verified. The Tier 1 Black Deck is yours, V. Upgrade it through Tier 5 at any ripperdoc to unshackle THE BLACKWALL. Don't let it consume you.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_complete"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

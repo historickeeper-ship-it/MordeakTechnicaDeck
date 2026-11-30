@@ -1,0 +1,279 @@
+# Mordeak Technica Deck - Quest ("Valued Customer") & World Spawn Data (TweakXL)
+# Replaces legacy mordeak_quest_joy_deck.xml and world spawn coordinates from
+# mordeak_shards_locations.xml.
+
+# ==============================================================================
+# QUEST DELIVERY PACKAGE ITEM
+# ==============================================================================
+
+Items.Mordeak_JoyDeck_QuestPackage:
+  $base: Items.GenericJunkItem
+  displayName: LocKey#mordeak_quest_package_name
+  localizedDescription: LocKey#mordeak_quest_package_desc
+  quality: Quality.Epic
+  tags:
+    - !append MordeakTechnica
+    - !append Quest
+    - !append DeliveryPackage
+
+# ==============================================================================
+# QUEST CONFIGURATION FLATS: "Valued Customer" (mordeak_joy_deck_quest_01)
+# ==============================================================================
+
+MordeakTechnica.Quest.ValuedCustomer.questId: "mordeak_joy_deck_quest_01"
+MordeakTechnica.Quest.ValuedCustomer.displayNameKey: "mordeak_quest_valued_customer_name"
+MordeakTechnica.Quest.ValuedCustomer.descriptionKey: "mordeak_quest_valued_customer_desc"
+MordeakTechnica.Quest.ValuedCustomer.prerequisiteItem: "Cyberware.mordeak_dollchip"
+MordeakTechnica.Quest.ValuedCustomer.triggerDelayDays: 3
+MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 2
+MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.0
+MordeakTechnica.Quest.ValuedCustomer.rewardItem: Items.Mordeak_JoyDeck
+MordeakTechnica.Quest.ValuedCustomer.packageItem: Items.Mordeak_JoyDeck_QuestPackage
+MordeakTechnica.Quest.ValuedCustomer.rewardEddies: 500
+MordeakTechnica.Quest.ValuedCustomer.rewardStreetCredXP: 100
+
+# SMS Localization Keys (defined in ArchiveXL onscreens.json)
+MordeakTechnica.Quest.ValuedCustomer.smsInitialKey: "mordeak_sms_valued_customer"
+MordeakTechnica.Quest.ValuedCustomer.smsDispatchedKey: "mordeak_sms_package_dispatched"
+MordeakTechnica.Quest.ValuedCustomer.smsArrivedKey: "mordeak_sms_package_arrived"
+MordeakTechnica.Quest.ValuedCustomer.smsCompleteKey: "mordeak_sms_quest_complete"
+
+# H10 Apartment Delivery Spawn Points
+MordeakTechnica.Quest.ValuedCustomer.h10PrimaryPosition:
+  x: -878.5
+  y: 249.3
+  z: 28.5
+
+MordeakTechnica.Quest.ValuedCustomer.h10AltPosition1:
+  x: -875.2
+  y: 250.1
+  z: 28.5
+
+MordeakTechnica.Quest.ValuedCustomer.h10AltPosition2:
+  x: -881.8
+  y: 248.5
+  z: 28.5
+
+# ==============================================================================
+# WORLD SHARD SPAWN COORDINATES (48 Caches across 8 Night City, Badlands & Dogtown Zones)
+# ==============================================================================
+
+MordeakTechnica.WorldSpawns.mappinRevealRadius: 75.0
+MordeakTechnica.WorldSpawns.mappinHideRadius: 95.0
+MordeakTechnica.WorldSpawns.pickupRadius: 3.5
+
+# Aligned 1:1 across CachePositions, CacheProgramNames, and CacheZones (48 total)
+MordeakTechnica.WorldSpawns.CacheProgramNames:
+  # 1. Watson (Kabuki & Little China)
+  - "PhantomPulse"
+  - "SkimLedger"
+  - "DeadZonePing"
+  - "SiphonCharge"
+  - "DollhouseLoop"
+  - "BlackMarketSpoof"
+  # 2. Westbrook (Japantown, Jig-Jig Street, Charter Hill & North Oak)
+  - "SkimLedger"
+  - "DollhouseLoop"
+  - "VelvetLocking"
+  - "AlibiSpoof"
+  - "ChromeTax"
+  - "BlackoutTab"
+  # 3. City Center (Corpo Plaza & Downtown)
+  - "ChromeTax"
+  - "FrictionBurn"
+  - "BadBatch"
+  - "VelvetLocking"
+  - "AlibiSpoof"
+  - "BlackoutTab"
+  # 4. Heywood (The Glen, Vista del Rey & Wellsprings)
+  - "PhantomPulse"
+  - "SkimLedger"
+  - "SiphonCharge"
+  - "DeadZonePing"
+  - "FrictionBurn"
+  - "BadBatch"
+  # 5. Santo Domingo (Arroyo & Rancho Coronado)
+  - "PhantomPulse"
+  - "SiphonCharge"
+  - "FrictionBurn"
+  - "ChromeTax"
+  - "BadBatch"
+  - "BlackMarketSpoof"
+  # 6. Pacifica (Coastview & West Wind Estate)
+  - "DeadZonePing"
+  - "DollhouseLoop"
+  - "BlackMarketSpoof"
+  - "VelvetLocking"
+  - "AlibiSpoof"
+  - "BlackoutTab"
+  # 7. Badlands (Nomad Outskirts & Biotechnica Flats)
+  - "PhantomPulse"
+  - "SiphonCharge"
+  - "DeadZonePing"
+  - "FrictionBurn"
+  - "ChromeTax"
+  - "AlibiSpoof"
+  # 8. Dogtown (EBM Petrochem Stadium & Terra Cognita)
+  - "SkimLedger"
+  - "DollhouseLoop"
+  - "BadBatch"
+  - "VelvetLocking"
+  - "BlackMarketSpoof"
+  - "BlackoutTab"
+
+MordeakTechnica.WorldSpawns.CacheZones:
+  # Watson
+  - "Watson - Kabuki Market"
+  - "Watson - Kabuki Roundabout"
+  - "Watson - Lizzie's Alley"
+  - "Watson - Little China"
+  - "Watson - Northside Industrial"
+  - "Watson - Watson Docks"
+  # Westbrook
+  - "Westbrook - Jig-Jig Street South"
+  - "Westbrook - Jig-Jig Arcade"
+  - "Westbrook - Cherry Blossom Market"
+  - "Westbrook - Japantown Pachinko"
+  - "Westbrook - Charter Hill"
+  - "Westbrook - North Oak Overlook"
+  # City Center
+  - "City Center - Corpo Plaza"
+  - "City Center - Downtown Canal"
+  - "City Center - Reconciliation Park"
+  - "City Center - Downtown Skyway"
+  - "City Center - Arasaka Waterfront"
+  - "City Center - Memorial Plaza"
+  # Heywood
+  - "Heywood - The Glen Plaza"
+  - "Heywood - El Coyote Cojo Alley"
+  - "Heywood - Vista del Rey"
+  - "Heywood - Wellsprings Promenade"
+  - "Heywood - Heywood Pump Station"
+  - "Heywood - Valentino Turf"
+  # Santo Domingo
+  - "Santo Domingo - Arroyo Yard"
+  - "Santo Domingo - Red Dirt Bar"
+  - "Santo Domingo - Rancho Coronado"
+  - "Santo Domingo - Petrochem Dam"
+  - "Santo Domingo - Arroyo Substation"
+  - "Santo Domingo - Rancho Suburbs"
+  # Pacifica
+  - "Pacifica - Grand Imperial Mall"
+  - "Pacifica - Coastview Strip"
+  - "Pacifica - Pacifica Pier"
+  - "Pacifica - Batty's Hotel"
+  - "Pacifica - West Wind Estate"
+  - "Pacifica - Pacifica Rollercoaster"
+  # Badlands
+  - "Badlands - Sunset Motel"
+  - "Badlands - Nomad Outskirts"
+  - "Badlands - Solar Farm Relay"
+  - "Badlands - Biotechnica Flats"
+  - "Badlands - Rocky Ridge"
+  - "Badlands - Border Checkpoint"
+  # Dogtown
+  - "Dogtown - EBM Petrochem Stadium"
+  - "Dogtown - Heavy Hearts Plaza"
+  - "Dogtown - Luxor Wellness Spa"
+  - "Dogtown - Terra Cognita"
+  - "Dogtown - Kress Street"
+  - "Dogtown - Airdrop Sector"
+
+MordeakTechnica.WorldSpawns.CachePositions:
+  # Watson
+  - { x: -1179.0, y: 2037.0, z: 22.0 }
+  - { x: -1195.0, y: 1742.0, z: 18.0 }
+  - { x: -1208.0, y: 1572.0, z: 23.0 }
+  - { x: -1545.0, y: 1218.0, z: 18.0 }
+  - { x: -1490.0, y: 2415.0, z: 18.0 }
+  - { x: -1735.0, y: 1880.0, z: 18.0 }
+  # Westbrook
+  - { x: -673.0, y: 811.0, z: 20.0 }
+  - { x: -642.0, y: 895.0, z: 20.0 }
+  - { x: -660.0, y: 1180.0, z: 32.0 }
+  - { x: -715.0, y: 1345.0, z: 24.0 }
+  - { x: -225.0, y: 355.0, z: 56.0 }
+  - { x: 420.0, y: 1265.0, z: 155.0 }
+  # City Center
+  - { x: -1565.0, y: 165.0, z: 8.0 }
+  - { x: -1895.0, y: 120.0, z: 8.0 }
+  - { x: -1420.0, y: -295.0, z: 8.0 }
+  - { x: -1960.0, y: -310.0, z: 22.0 }
+  - { x: -2135.0, y: 465.0, z: 10.0 }
+  - { x: -1635.0, y: -85.0, z: 10.0 }
+  # Heywood
+  - { x: -1510.0, y: -1040.0, z: 24.0 }
+  - { x: -1240.0, y: -985.0, z: 12.0 }
+  - { x: -1035.0, y: -1245.0, z: 22.0 }
+  - { x: -2150.0, y: -840.0, z: 10.0 }
+  - { x: -1865.0, y: -1290.0, z: 12.0 }
+  - { x: -1120.0, y: -1480.0, z: 18.0 }
+  # Santo Domingo
+  - { x: -610.0, y: -1720.0, z: 14.0 }
+  - { x: -455.0, y: -2060.0, z: 18.0 }
+  - { x: 112.0, y: -2140.0, z: 25.0 }
+  - { x: 380.0, y: -1680.0, z: 35.0 }
+  - { x: -190.0, y: -2380.0, z: 16.0 }
+  - { x: 460.0, y: -2490.0, z: 22.0 }
+  # Pacifica
+  - { x: -1955.0, y: -1935.0, z: 12.0 }
+  - { x: -1784.0, y: -1934.0, z: 25.0 }
+  - { x: -2040.0, y: -1820.0, z: 12.0 }
+  - { x: -1695.0, y: -2210.0, z: 24.0 }
+  - { x: -2180.0, y: -2340.0, z: 20.0 }
+  - { x: -2495.0, y: -2160.0, z: 14.0 }
+  # Badlands
+  - { x: 1655.0, y: -765.0, z: 49.0 }
+  - { x: 2250.0, y: -1550.0, z: 56.0 }
+  - { x: 1120.0, y: -3050.0, z: 52.0 }
+  - { x: -850.0, y: -3420.0, z: 14.0 }
+  - { x: 2540.0, y: -255.0, z: 72.0 }
+  - { x: -1620.0, y: -4120.0, z: 58.0 }
+  # Dogtown
+  - { x: -1755.0, y: -2510.0, z: 48.0 }
+  - { x: -1895.0, y: -2640.0, z: 38.0 }
+  - { x: -2075.0, y: -2810.0, z: 35.0 }
+  - { x: -2260.0, y: -2690.0, z: 30.0 }
+  - { x: -1620.0, y: -2760.0, z: 42.0 }
+  - { x: -2135.0, y: -2960.0, z: 34.0 }
+
+# ==============================================================================
+# BLACK DECK UNLOCK QUEST: "Signal Beyond the Wall" (Triggered by Dog Eat Dog)
+# 4 Access Point clue locations -> Kill & Loot target carrying Tier 1 Black Deck
+# ==============================================================================
+
+Character.Mordeak_BlackDeck_Target:
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  displayName: LocKey#mordeak_black_quest_target_name
+  rarity: NPCRarity.Boss
+
+MordeakTechnica.Quest.BlackDeck.questId: "mordeak_black_deck_quest_01"
+MordeakTechnica.Quest.BlackDeck.displayNameKey: "mordeak_black_quest_name"
+MordeakTechnica.Quest.BlackDeck.triggerQuestSubstring: "q301"
+MordeakTechnica.Quest.BlackDeck.targetCharacter: Character.Mordeak_BlackDeck_Target
+MordeakTechnica.Quest.BlackDeck.rewardItem: Items.Mordeak_BlackDeck
+MordeakTechnica.Quest.BlackDeck.rewardStreetCredXP: 250
+MordeakTechnica.Quest.BlackDeck.accessPointZoneRadius: 140.0
+MordeakTechnica.Quest.BlackDeck.targetSpawnDistance: 85.0
+
+# AI Text Localization Keys (defined in ArchiveXL onscreens.json)
+MordeakTechnica.Quest.BlackDeck.smsIntroKey: "mordeak_black_sms_intro"
+MordeakTechnica.Quest.BlackDeck.smsClue1Key: "mordeak_black_sms_clue1"
+MordeakTechnica.Quest.BlackDeck.smsClue2Key: "mordeak_black_sms_clue2"
+MordeakTechnica.Quest.BlackDeck.smsClue3Key: "mordeak_black_sms_clue3"
+MordeakTechnica.Quest.BlackDeck.smsClue4Key: "mordeak_black_sms_clue4"
+MordeakTechnica.Quest.BlackDeck.smsKilledKey: "mordeak_black_sms_killed"
+MordeakTechnica.Quest.BlackDeck.smsCompleteKey: "mordeak_black_sms_complete"
+
+# 4 Access Point Clue Locations (1: Kabuki, 2: Jig-Jig St, 3: Santo Domingo, 4: Pacifica)
+MordeakTechnica.Quest.BlackDeck.accessPointPositions:
+  - { x: -1179.0, y: 2037.0, z: 22.0 }
+  - { x: -673.0, y: 811.0, z: 20.0 }
+  - { x: 112.0, y: -2140.0, z: 25.0 }
+  - { x: -1784.0, y: -1934.0, z: 25.0 }
+
+# Final Target Spawn Location (Coastview Pier Lot, Pacifica)
+MordeakTechnica.Quest.BlackDeck.targetPosition:
+  x: -2025.0
+  y: -1968.0
+  z: 12.0

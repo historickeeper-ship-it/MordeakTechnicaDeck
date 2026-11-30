@@ -1,0 +1,17 @@
+{
+  "Name": "MordeakTechnicaDeck",
+  "Version": "1.0.0",
+  "Description": "Gameplay enhancement mod for Cyberpunk 2077",
+  "Author": "Historic",
+  "Dependencies": [
+    "Phantom Liberty",
+    "RED4ext",
+    "ArchiveXL",
+    "TweakXL",
+    "redscript",
+    "Codeware",
+    "Input Loader",
+    "RedFunctions",
+    "Redscript Configuration Framework"
+  ]
+}

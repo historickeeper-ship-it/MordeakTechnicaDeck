@@ -1,0 +1,189 @@
+# Mordeak Technica Deck - Vendor Stock Injections (TweakXL)
+# Injects the 12 Mordeak Technica quickhack programs and 3 cyberdecks into
+# vanilla Night City netrunner shops and ripperdocs using !append.
+
+# ==============================================================================
+# SHARED VENDOR ITEM TEMPLATES
+# ==============================================================================
+
+MordeakTechnica.VendorItems.PhantomPulse:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_PhantomPulseProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.SkimLedger:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SkimLedgerProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.DeadZonePing:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DeadZonePingProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.SiphonCharge:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SiphonChargeProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.DollhouseLoop:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DollhouseLoopProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.BlackMarketSpoof:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackMarketSpoofProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.FrictionBurn:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_FrictionBurnProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.ChromeTax:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_ChromeTaxProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.BadBatch:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BadBatchProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.VelvetLocking:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_VelvetLockingProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.AlibiSpoof:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_AlibiSpoofProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.BlackoutTab:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackoutTabProgram
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.QuickhackSuite:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_QuickhackSuite_Complete
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.JoyDeck:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_JoyDeck
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.NetDeck:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_NetDeck
+  quantity:
+    - Vendors.Always_Present
+
+MordeakTechnica.VendorItems.BlackDeck:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackDeck
+  quantity:
+    - Vendors.Always_Present
+
+# ==============================================================================
+# NETRUNNER VENDORS (Quickhack Programs & Net Deck)
+# ==============================================================================
+
+# Watson - Kabuki Netrunner (Yoko Tsuru)
+Vendors.wat_kab_netrunner_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse
+    - !append MordeakTechnica.VendorItems.SkimLedger
+    - !append MordeakTechnica.VendorItems.DeadZonePing
+    - !append MordeakTechnica.VendorItems.SiphonCharge
+    - !append MordeakTechnica.VendorItems.DollhouseLoop
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof
+    - !append MordeakTechnica.VendorItems.FrictionBurn
+    - !append MordeakTechnica.VendorItems.ChromeTax
+    - !append MordeakTechnica.VendorItems.BadBatch
+    - !append MordeakTechnica.VendorItems.VelvetLocking
+    - !append MordeakTechnica.VendorItems.AlibiSpoof
+    - !append MordeakTechnica.VendorItems.BlackoutTab
+    - !append MordeakTechnica.VendorItems.NetDeck
+
+# Westbrook - Japantown / Jig-Jig Street Netrunner
+Vendors.wbr_jpn_netrunner_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse
+    - !append MordeakTechnica.VendorItems.SkimLedger
+    - !append MordeakTechnica.VendorItems.DeadZonePing
+    - !append MordeakTechnica.VendorItems.SiphonCharge
+    - !append MordeakTechnica.VendorItems.DollhouseLoop
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof
+    - !append MordeakTechnica.VendorItems.FrictionBurn
+    - !append MordeakTechnica.VendorItems.ChromeTax
+    - !append MordeakTechnica.VendorItems.BadBatch
+    - !append MordeakTechnica.VendorItems.VelvetLocking
+    - !append MordeakTechnica.VendorItems.AlibiSpoof
+    - !append MordeakTechnica.VendorItems.BlackoutTab
+    - !append MordeakTechnica.VendorItems.QuickhackSuite
+
+# ==============================================================================
+# RIPPERDOC VENDORS (Joy Deck, Net Deck, and Endgame Black Deck)
+# ==============================================================================
+
+# Westbrook, Japantown - Fingers (Finn Gerstatt)
+Vendors.wbr_jpn_ripperdoc_02:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+
+# Watson, Kabuki - Charles Bucks
+Vendors.wat_kab_ripperdoc_02:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+    - !append MordeakTechnica.VendorItems.NetDeck
+
+# Pacifica, West Wind Estate
+Vendors.pac_wwd_ripperdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+
+# Badlands, Nomad Camp
+Vendors.bls_ina_se1_ripperdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+
+# Santo Domingo, Arroyo
+Vendors.std_arr_ripperdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+
+# Heywood, Wellsprings
+Vendors.hey_spr_ripperdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+
+# City Center, Downtown
+Vendors.cct_dtn_ripdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+    - !append MordeakTechnica.VendorItems.NetDeck
+
+# Dogtown, EBM Petrochem Stadium
+# Note: Tier 1 Black Deck is unlocked via the "Signal Beyond the Wall" quest (after Dog Eat Dog).
+Vendors.cz_stadium_ripperdoc_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.JoyDeck
+    - !append MordeakTechnica.VendorItems.NetDeck
