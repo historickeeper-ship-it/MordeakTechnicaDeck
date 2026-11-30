@@ -1,6 +1,8 @@
 # Mordeak Technica Deck - Vendor Stock Injections (TweakXL)
-# Injects the 12 Mordeak Technica quickhack programs and 3 cyberdecks into
-# vanilla Night City netrunner shops and ripperdocs using !append.
+# Injects the 12 Mordeak Technica quickhack programs and Complete Quickhack Suite
+# into vanilla Night City netrunner shops using !append.
+# Note: None of the 3 Mordeak cyberdecks (Joy, Net, Black) are sold at vendors
+# or ripperdocs — all 3 are quest rewards only, unlocked in order: Joy -> Net -> Black.
 
 # ==============================================================================
 # SHARED VENDOR ITEM TEMPLATES
@@ -84,26 +86,9 @@ MordeakTechnica.VendorItems.QuickhackSuite:
   quantity:
     - Vendors.Always_Present
 
-MordeakTechnica.VendorItems.JoyDeck:
-  $type: gamedataVendorItem_Record
-  item: Items.Mordeak_JoyDeck
-  quantity:
-    - Vendors.Always_Present
-
-MordeakTechnica.VendorItems.NetDeck:
-  $type: gamedataVendorItem_Record
-  item: Items.Mordeak_NetDeck
-  quantity:
-    - Vendors.Always_Present
-
-MordeakTechnica.VendorItems.BlackDeck:
-  $type: gamedataVendorItem_Record
-  item: Items.Mordeak_BlackDeck
-  quantity:
-    - Vendors.Always_Present
-
 # ==============================================================================
-# NETRUNNER VENDORS (Quickhack Programs & Net Deck)
+# NETRUNNER VENDORS (Quickhack Programs & Suite Bundle Only)
+# Cyberdecks (Joy, Net, Black) cannot be purchased — quest rewards only.
 # ==============================================================================
 
 # Watson - Kabuki Netrunner (Yoko Tsuru)
@@ -121,7 +106,6 @@ Vendors.wat_kab_netrunner_01:
     - !append MordeakTechnica.VendorItems.VelvetLocking
     - !append MordeakTechnica.VendorItems.AlibiSpoof
     - !append MordeakTechnica.VendorItems.BlackoutTab
-    - !append MordeakTechnica.VendorItems.NetDeck
 
 # Westbrook - Japantown / Jig-Jig Street Netrunner
 Vendors.wbr_jpn_netrunner_01:
@@ -141,49 +125,8 @@ Vendors.wbr_jpn_netrunner_01:
     - !append MordeakTechnica.VendorItems.QuickhackSuite
 
 # ==============================================================================
-# RIPPERDOC VENDORS (Joy Deck, Net Deck, and Endgame Black Deck)
+# RIPPERDOC VENDORS
+# None of the 3 Mordeak cyberdecks are sold at ripperdocs.
+# Tier 1 Joy, Net, and Black Decks are quest rewards only (Joy -> Net -> Black)
+# and upgrade natively through Tier 5 at ripperdocs once acquired.
 # ==============================================================================
-
-# Westbrook, Japantown - Fingers (Finn Gerstatt)
-Vendors.wbr_jpn_ripperdoc_02:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-
-# Watson, Kabuki - Charles Bucks
-Vendors.wat_kab_ripperdoc_02:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-    - !append MordeakTechnica.VendorItems.NetDeck
-
-# Pacifica, West Wind Estate
-Vendors.pac_wwd_ripperdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-
-# Badlands, Nomad Camp
-Vendors.bls_ina_se1_ripperdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-
-# Santo Domingo, Arroyo
-Vendors.std_arr_ripperdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-
-# Heywood, Wellsprings
-Vendors.hey_spr_ripperdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-
-# City Center, Downtown
-Vendors.cct_dtn_ripdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-    - !append MordeakTechnica.VendorItems.NetDeck
-
-# Dogtown, EBM Petrochem Stadium
-# Note: Tier 1 Black Deck is unlocked via the "Signal Beyond the Wall" quest (after Dog Eat Dog).
-Vendors.cz_stadium_ripperdoc_01:
-  itemStock:
-    - !append MordeakTechnica.VendorItems.JoyDeck
-    - !append MordeakTechnica.VendorItems.NetDeck

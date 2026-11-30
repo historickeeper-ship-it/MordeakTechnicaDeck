@@ -250,6 +250,7 @@ Character.Mordeak_BlackDeck_Target:
 MordeakTechnica.Quest.BlackDeck.questId: "mordeak_black_deck_quest_01"
 MordeakTechnica.Quest.BlackDeck.displayNameKey: "mordeak_black_quest_name"
 MordeakTechnica.Quest.BlackDeck.triggerQuestSubstring: "q301"
+MordeakTechnica.Quest.BlackDeck.requiredPlayerLevel: 35
 MordeakTechnica.Quest.BlackDeck.targetCharacter: Character.Mordeak_BlackDeck_Target
 MordeakTechnica.Quest.BlackDeck.rewardItem: Items.Mordeak_BlackDeck
 MordeakTechnica.Quest.BlackDeck.rewardStreetCredXP: 250
@@ -257,6 +258,7 @@ MordeakTechnica.Quest.BlackDeck.accessPointZoneRadius: 140.0
 MordeakTechnica.Quest.BlackDeck.targetSpawnDistance: 85.0
 
 # AI Text Localization Keys (defined in ArchiveXL onscreens.json)
+MordeakTechnica.Quest.BlackDeck.smsDecodingKey: "mordeak_black_sms_decoding"
 MordeakTechnica.Quest.BlackDeck.smsIntroKey: "mordeak_black_sms_intro"
 MordeakTechnica.Quest.BlackDeck.smsClue1Key: "mordeak_black_sms_clue1"
 MordeakTechnica.Quest.BlackDeck.smsClue2Key: "mordeak_black_sms_clue2"
@@ -277,3 +279,47 @@ MordeakTechnica.Quest.BlackDeck.targetPosition:
   x: -2025.0
   y: -1968.0
   z: 12.0
+
+# ==============================================================================
+# NET DECK UNLOCK QUEST: "Dark Relay" (Level 20 — Nix / Confiscated NetWatch Hardware)
+# Clear 3-agent NetWatch relay detail -> Crack high-level terminal -> Loot Server Rack
+# ==============================================================================
+
+Character.Mordeak_NetDeck_NetWatchLead:
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  displayName: LocKey#mordeak_net_quest_lead_name
+  rarity: NPCRarity.Elite
+
+Character.Mordeak_NetDeck_NetWatchAgent:
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  displayName: LocKey#mordeak_net_quest_agent_name
+  rarity: NPCRarity.Normal
+
+MordeakTechnica.Quest.NetDeck.questId: "mordeak_net_deck_quest_01"
+MordeakTechnica.Quest.NetDeck.displayNameKey: "mordeak_net_quest_name"
+MordeakTechnica.Quest.NetDeck.requiredPlayerLevel: 20
+MordeakTechnica.Quest.NetDeck.leadCharacter: Character.Mordeak_NetDeck_NetWatchLead
+MordeakTechnica.Quest.NetDeck.agentCharacter: Character.Mordeak_NetDeck_NetWatchAgent
+MordeakTechnica.Quest.NetDeck.rewardItem: Items.Mordeak_NetDeck
+MordeakTechnica.Quest.NetDeck.rewardEddies: 2500
+MordeakTechnica.Quest.NetDeck.rewardStreetCredXP: 200
+MordeakTechnica.Quest.NetDeck.spawnDistance: 85.0
+MordeakTechnica.Quest.NetDeck.terminalZoneRadius: 180.0
+MordeakTechnica.Quest.NetDeck.serverRackPickupRadius: 4.5
+
+# Nix SMS Localization Keys (defined in ArchiveXL onscreens.json)
+MordeakTechnica.Quest.NetDeck.smsHookKey: "mordeak_net_sms_hook"
+MordeakTechnica.Quest.NetDeck.smsClearedKey: "mordeak_net_sms_cleared"
+MordeakTechnica.Quest.NetDeck.smsCrackedKey: "mordeak_net_sms_cracked"
+MordeakTechnica.Quest.NetDeck.smsCompleteKey: "mordeak_net_sms_complete"
+
+# Northside Industrial Relay Warehouse & Main Server Rack Coordinates (Watson)
+MordeakTechnica.Quest.NetDeck.warehousePosition:
+  x: -1490.0
+  y: 2415.0
+  z: 18.0
+
+MordeakTechnica.Quest.NetDeck.serverRackPosition:
+  x: -1483.0
+  y: 2420.0
+  z: 18.0

@@ -776,13 +776,13 @@ public class BlackDeck extends ScriptableSystem {
   public func GetRequiredLevelForTier(tier: Int32) -> Int32 {
     switch tier {
       case 1:
-        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel", 20);
+        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel", 35);
       case 2:
-        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel", 30);
+        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel", 40);
       case 3:
-        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel", 40);
+        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel", 45);
       case 4:
-        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel", 48);
+        return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel", 50);
       case 5:
         return TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier5.requiredPlayerLevel", 55);
       default:

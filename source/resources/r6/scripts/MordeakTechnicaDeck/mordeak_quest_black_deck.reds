@@ -1,9 +1,12 @@
 // Mordeak Technica - "Signal Beyond the Wall" Black Deck Unlock Quest
 // Triggers automatically once [Dog Eat Dog] (q301) enters V's Quest Journal.
-// A rogue AI (ECHO-09) texts V to hack 4 access points across Night City to
-// uncover clues, texting the next location after each breach. After the 4th
-// access point hack, ECHO-09 pinpoints rogue broker Vektor Vance in Pacifica;
-// killing and looting him yields the Tier 1 Black Deck (Items.Mordeak_BlackDeck).
+// If V triggers [Dog Eat Dog] below Level 35, rogue AI (ECHO-09) makes initial
+// contact noting that encrypted files are decoding, then starts the quest
+// normally as soon as V reaches Level 35.
+// ECHO-09 texts V to hack 4 access points across Night City to uncover clues,
+// texting the next location after each breach. After the 4th access point hack,
+// ECHO-09 pinpoints rogue broker Vektor Vance in Pacifica; killing and looting
+// him yields the Tier 1 Black Deck (Items.Mordeak_BlackDeck).
 
 module MordeakTechnica.Quests.BlackDeck
 
@@ -39,7 +42,8 @@ public enum MordeakBlackQuestPhase {
   Clue4_Pacifica = 4,
   HuntTarget = 5,
   LootTarget = 6,
-  Complete = 7
+  Complete = 7,
+  DecodingWait = 8
 }
 
 // ==============================================================================
@@ -104,7 +108,9 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     }
 
     // Restore active mappin on save load
-    if !Equals(this.m_phase, MordeakBlackQuestPhase.Inactive) && !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
+    if !Equals(this.m_phase, MordeakBlackQuestPhase.Inactive)
+      && !Equals(this.m_phase, MordeakBlackQuestPhase.DecodingWait)
+      && !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
       this.UpdateActiveMappin();
     }
 
@@ -224,7 +230,17 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
     switch this.m_phase {
       case MordeakBlackQuestPhase.Inactive:
-        if this.HasDogEatDogInJournal() {
+        if this.IsPreviousQuestsComplete() && this.HasDogEatDogInJournal() {
+          if this.MeetsStartLevelRequirement(player) {
+            this.StartQuest();
+          } else {
+            this.BeginDecodingWait(player);
+          }
+        }
+        break;
+
+      case MordeakBlackQuestPhase.DecodingWait:
+        if this.IsPreviousQuestsComplete() && this.MeetsStartLevelRequirement(player) {
           this.StartQuest();
         }
         break;
@@ -275,6 +291,56 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     return false;
   }
 
+  private func IsPreviousQuestsComplete() -> Bool {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return false;
+    }
+    let joyDone = quests.GetFact(n"mordeak_joy_deck_unlocked") > 0
+      || quests.GetFact(n"mordeak_qc_phase") >= 4;
+    let netDone = quests.GetFact(n"mordeak_net_deck_unlocked") > 0
+      || quests.GetFact(n"mordeak_nd_quest_phase") >= 4;
+    return joyDone && netDone;
+  }
+
+  private func GetRequiredStartLevel() -> Int32 {
+    let tier1Level = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel", 35);
+    return TweakDBInterface.GetInt(t"MordeakTechnica.Quest.BlackDeck.requiredPlayerLevel", tier1Level);
+  }
+
+  private func GetPlayerLevel(player: wref<PlayerPuppet>) -> Int32 {
+    let stats = GameInstance.GetStatsSystem(this.GetGameInstance());
+    if !IsDefined(stats) {
+      return 1;
+    }
+    return Cast<Int32>(stats.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Level));
+  }
+
+  private func MeetsStartLevelRequirement(player: wref<PlayerPuppet>) -> Bool {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && !settings.enforceRequirements {
+      return true;
+    }
+    return this.GetPlayerLevel(player) >= this.GetRequiredStartLevel();
+  }
+
+  private func BeginDecodingWait(player: wref<PlayerPuppet>) -> Void {
+    this.SetPhase(MordeakBlackQuestPhase.DecodingWait);
+    this.UnregisterActiveMappin();
+
+    let decodingMsg = this.GetLocalizedOrFallback(
+      n"mordeak_black_sms_decoding",
+      "[ECHO-09]: Contact established, V. I caught your signature off the Dogtown border relay — encrypted Black Deck files are decoding now. Your neural architecture needs more headroom before the uplink stabilizes (Level 35). Standby; I'll send the first coordinates once decryption completes."
+    );
+    this.SendAIText(decodingMsg);
+    LogChannel(
+      n"BlackDeckQuest",
+      "Dog Eat Dog detected at Level " + IntToString(this.GetPlayerLevel(player))
+        + " (requires Level " + IntToString(this.GetRequiredStartLevel())
+        + ") — sent ECHO-09 decoding text and waiting for level threshold."
+    );
+  }
+
   private func StartQuest() -> Void {
     this.SetPhase(MordeakBlackQuestPhase.Clue1_Kabuki);
     this.UpdateActiveMappin();
@@ -284,7 +350,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       "[ECHO-09]: V. I caught your signature off the Dogtown border relay. A rogue broker named Vektor Vance stole an unshackled Tier 1 Black Deck prototype. Help me flatline him and the chrome is yours. Start at Kabuki Market in Watson—hack an access point there to pull his routing trace."
     );
     this.SendAIText(introMsg);
-    LogChannel(n"BlackDeckQuest", "Signal Beyond the Wall started (Dog Eat Dog detected in journal).");
+    LogChannel(n"BlackDeckQuest", "Signal Beyond the Wall started (Dog Eat Dog detected & level requirement met).");
   }
 
   // ============================================================================
@@ -630,7 +696,15 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   public func GetCurrentClueMessage() -> String {
     switch this.m_phase {
       case MordeakBlackQuestPhase.Inactive:
-        return "[ECHO-09]: Signal dormant. Acquire the [Dog Eat Dog] quest in your journal to initiate Black Deck tracking.";
+        if !this.IsPreviousQuestsComplete() {
+          return "[ECHO-09]: Signal dormant. Complete the prior Mordeak cyberdeck quests first.";
+        }
+        return "[ECHO-09]: Signal dormant. Progress further in Night City to establish the encrypted relay.";
+      case MordeakBlackQuestPhase.DecodingWait:
+        return this.GetLocalizedOrFallback(
+          n"mordeak_black_sms_decoding",
+          "[ECHO-09]: Contact established, V. I caught your signature off the Dogtown border relay — encrypted Black Deck files are decoding now. Your neural architecture needs more headroom before the uplink stabilizes (Level 35). Standby; I'll send the first coordinates once decryption completes."
+        );
       case MordeakBlackQuestPhase.Clue1_Kabuki:
         return this.GetLocalizedOrFallback(n"mordeak_black_sms_intro", "[ECHO-09]: Hack an access point at Kabuki Market (Watson) to pull Vance's trace (Clue 1/4).");
       case MordeakBlackQuestPhase.Clue2_JigJig:

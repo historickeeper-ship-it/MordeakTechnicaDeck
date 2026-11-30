@@ -1,6 +1,6 @@
 # Mordeak Technica Deck
 
-A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black-market cyberware ecosystem: **3 upgradeable Tier 1–5 cyberdecks** with **28 tier-unlocked abilities**, **12 custom quickhacks** with cyberware synergies, a timed **H10 apartment delivery quest**, **world quickhack caches**, **vendor & ripperdoc integration**, and full in-game configuration through **Redscript Configuration Framework (DVRCF)**.
+A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black-market cyberware ecosystem: **3 upgradeable Tier 1–5 cyberdecks** with **28 tier-unlocked abilities**, **12 custom quickhacks** with cyberware synergies, **3 dedicated deck unlock quests**, **world quickhack caches**, **vendor & ripperdoc integration**, and full in-game configuration through **Redscript Configuration Framework (DVRCF)**.
 
 ---
 
@@ -9,8 +9,7 @@ A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black
 - **3 Custom Cyberdecks (Tier 1 → Tier 5)**: Upgradeable natively at ripperdocs from **Tier 1 (Common)** to **Tier 5 (Legendary)**, automatically unlocking new abilities at every tier.
 - **28 Active Deck Skills**: Triggerable directly in-game through the DVRCF menu (`F8`), with crosshair auto-targeting, cooldowns, RAM costs, neural backlash, and vendor economy hooks.
 - **12 Custom Quickhacks**: Slottable quickhack programs integrated into Cyberpunk 2077's native scanner with cyberware synergies (*Velvet Touch*, *NeverLock*, *RawDog*, *SmoothSkin*) and quickhack combos.
-- **"Valued Customer" Delivery Quest (Joy Deck)**: Tracks *DollChip* installation, waits 3 in-game days, dispatches a courier to V's H10 apartment with a live world mappin, and delivers the Tier 1 **Joy Deck**, 500 Eddies, and Street Cred XP.
-- **"Signal Beyond the Wall" Unlock Quest (Black Deck)**: Triggers automatically once **`[Dog Eat Dog]`** (`q301`) enters your Quest Journal. A rogue AI (**ECHO-09**) texts V to hack **4 access points** across Night City (Kabuki Market → Jig-Jig Street → Rancho Coronado → Pacifica Coastview), sending the next clue after each breach until pinpointing rogue broker **Vektor Vance** to kill and loot for the **Tier 1 Black Deck**.
+- **3 Deck Unlock Quests (Quest Rewards Only)**: None of the three cyberdecks can be purchased at vendors or ripperdocs — each deck unlocks strictly as a quest reward in sequential order (**Joy Deck → Net Deck → Black Deck**). Watch for incoming messages and follow your map markers *(details kept spoiler-free)*.
 - **48 World Quickhack Caches**: Collectible quickhack shards scattered across all **6 Night City districts** (Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica), the **Badlands**, and **Dogtown** with 75m proximity loot mappins, Street Cred milestone tracking, and save-game persistence.
 - **Night City Vendors & Ripperdocs**: Stock injected via TweakXL into Kabuki & Japantown netrunners and 8 Night City ripperdocs, with level-scaled dynamic quickhack pricing and Street Cred collection milestones.
 - **Companion Mod Integration**: Syncs with *Negotiable Affection* (`JoyBedCredLevel`) and *DollChip* (`mordeak_dollchip_installed`), while remaining fully playable standalone via DVRCF settings.
@@ -57,14 +56,14 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 
 | Deck Tier | Upgrade Gate (Cost Mult) | Skill | Danger | Effect |
 | --- | --- | --- | --- | --- |
-| **Tier 1** | Lv. 20 / Cred 20 (Quest Loot) | **Black ICE** | 2 | Deploys `Overload` + `Overheat` on target NPC (or powers off device) and grants `+4 Intelligence` for 15s. |
-| **Tier 1** | Lv. 20 / Cred 20 (Quest Loot) | **Viral Attack** | 3 | Injects `Contagion` on target and spreads to up to 6 hostiles within 15m (`5%` HP backlash). |
-| **Tier 2** | Lv. 30 / Cred 30 (**3x** Components) | **Corruption Spread** | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
-| **Tier 2** | Lv. 30 / Cred 30 (**3x** Components) | **Killer Application** | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
-| **Tier 3** | Lv. 40 / Cred 38 (**4x** Components) | **Netrunner Hunt** | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
-| **Tier 3** | Lv. 40 / Cred 38 (**4x** Components) | **Data Theft** | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
-| **Tier 4** | Lv. 48 / Cred 45 (**5x** Components) | **Suicide Run ICE** | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
-| **Tier 4** | Lv. 48 / Cred 45 (**5x** Components) | **Network Fracture** | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
+| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Black ICE** | 2 | Deploys `Overload` + `Overheat` on target NPC (or powers off device) and grants `+4 Intelligence` for 15s. |
+| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Viral Attack** | 3 | Injects `Contagion` on target and spreads to up to 6 hostiles within 15m (`5%` HP backlash). |
+| **Tier 2** | Lv. 40 / Cred 30 (**3x** Components) | **Corruption Spread** | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
+| **Tier 2** | Lv. 40 / Cred 30 (**3x** Components) | **Killer Application** | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4x** Components) | **Netrunner Hunt** | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4x** Components) | **Data Theft** | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
+| **Tier 4** | Lv. 50 / Cred 45 (**5x** Components) | **Suicide Run ICE** | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
+| **Tier 4** | Lv. 50 / Cred 45 (**5x** Components) | **Network Fracture** | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
 | **Tier 5** | Lv. 55 / Cred 50 (**6x** Components) | **THE BLACKWALL** | 10 | Unleashes `BlackwallHack` + `Overload` across up to 15 hostiles in 35m, shuts down all devices, grants `+12` Max RAM / `+8 Int` / `+4/s` RAM regen for 60s, and permanently marks `mordeak_blackwall_liberated = 1` (`20%` HP backlash). |
 
 ---
@@ -95,16 +94,11 @@ Available as slottable quickhack programs (`Items.Mordeak_*Program`) at **Kabuki
 
 ---
 
-## Vendors, Ripperdocs & Quest
+## Vendors, Ripperdocs & Unlock Quests
 
-- **8 Supported Ripperdocs**: Fingers (Japantown), Charles Bucks (Kabuki), West Wind Estate (Pacifica), Nomad Camp (Badlands), Arroyo (Santo Domingo), Wellsprings (Heywood), Downtown (City Center), and EBM Petrochem Stadium (Dogtown). High-tier clinics stock the **Net Deck**, while the **Tier 1 Black Deck** is unlocked via the *"Signal Beyond the Wall"* quest.
+- **8 Supported Ripperdocs**: Fingers (Japantown), Charles Bucks (Kabuki), West Wind Estate (Pacifica), Nomad Camp (Badlands), Arroyo (Santo Domingo), Wellsprings (Heywood), Downtown (City Center), and EBM Petrochem Stadium (Dogtown). None of the three cyberdecks are sold at vendors or ripperdocs; once earned through their unlock quests, all three upgrade natively through Tier 5 at ripperdocs.
 - **Dynamic Quickhack Pricing**: Scales by character level (`1.30x` under Lv.15, `1.15x` Lv.15–19, `1.00x` Lv.20–24, `0.85x` at Lv.25+) multiplied by your DVRCF Cost Multiplier.
-- **"Valued Customer" Quest (Joy Deck)**: Triggered after installing the Mordeak *DollChip* (or automatically when DollChip integration is disabled in settings). Wait 3 in-game days for the Mordeak Technica dispatch, then 2 in-game hours for courier arrival, and follow the H10 Apartment mappin to claim your **Joy Deck**, `500` Eddies, and `100` Street Cred XP.
-- **"Signal Beyond the Wall" Quest (Black Deck)**: Starts automatically once **`[Dog Eat Dog]`** (`q301`) appears in your Quest Journal:
-  1. Receive an encrypted text from rogue AI **ECHO-09** pointing you to **Kabuki Market (Watson)**.
-  2. Hack an access point at each of **4 locations** (*Kabuki Market → Jig-Jig Street → Rancho Coronado Substation → Pacifica Coastview*); after each breach, ECHO-09 texts the decoded clue and marks the next location.
-  3. After the 4th breach, ECHO-09 locks onto **Vektor Vance // Rogue Broker** at the **Coastview Pier Lot (Pacifica)**.
-  4. Eliminate Vance and loot the **Tier 1 Black Deck** (`Items.Mordeak_BlackDeck`) directly off his body (`+250` Street Cred XP; upgradeable to Tier 5 at ripperdocs). Use **Replay ECHO-09 Quest Clue** in the DVRCF **Black Deck** tab anytime to re-read your current clue.
+- **Deck Unlock Quests (Spoiler-Free)**: All three cyberdecks are quest rewards only and unlock strictly in order (**Joy Deck → Net Deck → Black Deck**) as you play through Night City. Keep an eye on your phone messages and map markers to uncover each quest — you can also replay your active objective anytime from the corresponding deck tab in the DVRCF (`F8`) menu.
 
 ---
 
@@ -114,7 +108,7 @@ Press **`F8`** in-game to open the **Redscript Configuration Framework** hub and
 
 - **General**: Toggle mod, debug/verbose logging, performance mode, and Reset Defaults button.
 - **Progression**: Choose difficulty presets (**Default**, **Hardcore**, **Casual**, **Creative**), tune Eddie Cost & Bed Cred multipliers, and toggle requirement enforcement.
-- **Rippers & Features**: Configure ripperdoc location rules, *Valued Customer* quest, *Negotiable Affection* sync, and *DollChip* integration.
+- **Rippers & Features**: Configure ripperdoc location rules, deck unlock quests, *Negotiable Affection* sync, and *DollChip* integration.
 - **UI & Notifications**: Toggle notifications, style (*Text Message*, *Notification*, *Silent*), HUD position, opacity, and theme.
 - **Joy Deck / Net Deck / Black Deck Tabs**: Activate any unlocked deck skill directly from the menu (single-target skills automatically target the NPC or device under your crosshair).
 
@@ -123,7 +117,7 @@ Press **`F8`** in-game to open the **Redscript Configuration Framework** hub and
 ## Requirements
 
 ### Required
-- **Cyberpunk 2077** v2.0+ **+ Phantom Liberty DLC** *(required for Black Deck base/Blackwall, `[Dog Eat Dog]` quest trigger, Level 55 cap, and Dogtown locations)*
+- **Cyberpunk 2077** v2.0+ **+ Phantom Liberty DLC** *(required for Black Deck base/Blackwall, Black Deck unlock quest, Level 55 cap, and Dogtown locations)*
 - [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380)
 - [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198)
 - [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197)
@@ -134,9 +128,9 @@ Press **`F8`** in-game to open the **Redscript Configuration Framework** hub and
 - [Redscript Configuration Framework (DVRCF)](https://www.nexusmods.com/cyberpunk2077/mods/30726)
 
 ### Optional Integrations
-- [NightlyNow Core](https://www.nexusmods.com/cyberpunk2077/mods/28966) *(recommended — adds real in-game phone SMS contacts for **Mordeak Technica** and **ECHO-09** with push popups, persistent message threads, and interactive replies; automatically falls back to native HUD notifications if not installed)*
+- [NightlyNow Core](https://www.nexusmods.com/cyberpunk2077/mods/28966) *(recommended — adds real in-game phone SMS contacts with push popups, persistent message threads, and interactive replies for quest & upgrade texts; automatically falls back to native HUD notifications if not installed)*
 - [Negotiable Affection](https://www.nexusmods.com/cyberpunk2077/mods/31612) *(gates Joy Deck ripperdoc upgrades via `JoyBedCredLevel` — bypassable in DVRCF `F8` settings if playing standalone)*
-- [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064) & **DollChip** *(triggers DollChip quest prerequisite and Velvet Touch / NeverLock / RawDog / SmoothSkin quickhack synergies — all safely degrade or can be bypassed in DVRCF if not installed)*
+- [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064) & **DollChip** *(optional companion integration for quickhack synergies and Joy Deck progression — safely degrades or can be bypassed in DVRCF if not installed)*
 - [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) *(only needed for optional console spawn commands)*
 
 ---

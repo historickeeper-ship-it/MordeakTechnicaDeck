@@ -303,6 +303,11 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_questData.questComplete = true;
     this.SaveStateToFacts();
 
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      quests.SetFact(n"mordeak_joy_deck_unlocked", 1);
+    }
+
     let completionText = this.GetLocalizedOrFallback(
       n"mordeak_sms_quest_complete",
       "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica"

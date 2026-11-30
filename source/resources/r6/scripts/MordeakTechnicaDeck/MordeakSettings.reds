@@ -8,6 +8,7 @@ import MordeakTechnica.Decks.Joy.*
 import MordeakTechnica.Decks.JoyRipper.*
 import MordeakTechnica.Decks.Net.*
 import MordeakTechnica.Decks.Black.*
+import MordeakTechnica.Quests.NetDeck.*
 import MordeakTechnica.Quests.BlackDeck.*
 
 public enum MordeakPerformanceMode {
@@ -67,6 +68,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
   public let showUnavailableLevels: Bool = true;
   public let enforceLocationRequirements: Bool = true;
   public let enableQuestIntegration: Bool = true;
+  public let enableNetDeckQuest: Bool = true;
   public let enableBlackDeckQuest: Bool = true;
   public let enableNegotiableAffectionIntegration: Bool = true;
   public let enableDollChipIntegration: Bool = true;
@@ -163,6 +165,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
     this.showUnavailableLevels = true;
     this.enforceLocationRequirements = true;
     this.enableQuestIntegration = true;
+    this.enableNetDeckQuest = true;
     this.enableBlackDeckQuest = true;
     this.enableNegotiableAffectionIntegration = true;
     this.enableDollChipIntegration = true;
@@ -236,10 +239,12 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Toggle("enforce_location_reqs", "Enforce Ripper Location Requirements")
           .Tip("Require specific districts/rippers for higher-tier upgrades.")
         .Section("Integrations")
-          .Toggle("enable_quest", "Enable Valued Customer Quest")
-          .Tip("Enable the DollChip 3-day delivery quest at V's H10 apartment.")
-          .Toggle("enable_black_quest", "Enable Black Deck Quest (Signal Beyond the Wall)")
-          .Tip("Starts after [Dog Eat Dog] enters your journal: hack 4 access points for ECHO-09, then kill & loot the target for Tier 1 Black Deck.")
+          .Toggle("enable_quest", "Enable Joy Deck Unlock Quest")
+          .Tip("Enables the narrative quest that unlocks the Tier 1 Joy Deck.")
+          .Toggle("enable_net_quest", "Enable Net Deck Unlock Quest")
+          .Tip("Enables the narrative quest that unlocks the Tier 1 Net Deck.")
+          .Toggle("enable_black_quest", "Enable Black Deck Unlock Quest")
+          .Tip("Enables the narrative quest that unlocks the Tier 1 Black Deck.")
           .Toggle("enable_na", "Enable Negotiable Affection Integration")
           .Tip("Sync Bed Cred progression with the Negotiable Affection mod.")
           .Toggle("enable_dollchip", "Enable DollChip Integration")
@@ -287,6 +292,9 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Button("joy_negotiable_fate", "Activate: Negotiable Fate (All Attributes 20)")
           .Tip("Unlocks at Tier 5 Joy Deck. Temporarily raises all 5 Attributes to 20 for 60s and pacifies nearby hostiles.")
       .Tab("Net Deck")
+        .Section("Unlock Quest")
+          .Button("net_quest_status", "Replay Active Quest Objective")
+          .Tip("Re-displays your latest Net Deck quest text and active objective.")
         .Section("Tier 1 (Common) - Basic Hacking")
           .Button("net_scan_network", "Activate: Scan Network (1 RAM)")
           .Tip("Unlocks at Tier 1 Net Deck. Pings and reveals all NPCs and devices within 25m through walls.")
@@ -313,29 +321,29 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Button("net_total_system_control", "Activate: Total System Control (6 RAM)")
           .Tip("Unlocks at Tier 5 Net Deck. Turns sensors friendly / powers off hazards within 20m and grants +10 Max RAM for 60s.")
       .Tab("Black Deck")
-        .Section("Unlock Quest - Signal Beyond the Wall")
-          .Button("black_quest_clue", "Replay ECHO-09 Quest Clue / Objective")
-          .Tip("Re-displays the latest AI text from ECHO-09 and your active access point or target location.")
-        .Section("Tier 1 (Common, Lv.20 / Cred 20) - Aggressive ICE")
+        .Section("Unlock Quest")
+          .Button("black_quest_clue", "Replay Active Quest Objective")
+          .Tip("Re-displays your latest Black Deck quest text and active objective.")
+        .Section("Tier 1 (Common, Lv.35 / Cred 20) - Aggressive ICE")
           .Button("black_black_ice", "Activate: Black ICE (Danger 2)")
-          .Tip("Unlocks at Tier 1 Black Deck (Lv.20 / Street Cred 20). Deploys Overload + Overheat on target and grants +4 Intelligence for 15s.")
+          .Tip("Unlocks at Tier 1 Black Deck (Lv.35 / Street Cred 20). Deploys Overload + Overheat on target and grants +4 Intelligence for 15s.")
           .Button("black_viral_attack", "Activate: Viral Attack (Danger 3)")
-          .Tip("Unlocks at Tier 1 Black Deck (Lv.20 / Street Cred 20). Injects Contagion on target and spreads to up to 6 hostiles (5% HP backlash).")
-        .Section("Tier 2 (Uncommon, Lv.30 / Cred 30, 3x Upgrade Cost) - Rogue Code")
+          .Tip("Unlocks at Tier 1 Black Deck (Lv.35 / Street Cred 20). Injects Contagion on target and spreads to up to 6 hostiles (5% HP backlash).")
+        .Section("Tier 2 (Uncommon, Lv.40 / Cred 30, 3x Upgrade Cost) - Rogue Code")
           .Button("black_corruption_spread", "Activate: Corruption Spread (Danger 4)")
-          .Tip("Unlocks at Tier 2 Black Deck (Lv.30 / Street Cred 30). Blinds & weapon-glitches up to 10 hostiles and powers off devices within 20m.")
+          .Tip("Unlocks at Tier 2 Black Deck (Lv.40 / Street Cred 30). Blinds & weapon-glitches up to 10 hostiles and powers off devices within 20m.")
           .Button("black_killer_application", "Activate: Killer Application (Danger 5)")
-          .Tip("Unlocks at Tier 2 Black Deck (Lv.30 / Street Cred 30). Applies Cyberware Malfunction + Overload + System Collapse on target non-boss.")
-        .Section("Tier 3 (Rare, Lv.40 / Cred 38, 4x Upgrade Cost) - Hunter Protocols")
+          .Tip("Unlocks at Tier 2 Black Deck (Lv.40 / Street Cred 30). Applies Cyberware Malfunction + Overload + System Collapse on target non-boss.")
+        .Section("Tier 3 (Rare, Lv.45 / Cred 38, 4x Upgrade Cost) - Hunter Protocols")
           .Button("black_netrunner_hunt", "Activate: Netrunner Hunt (Danger 4)")
-          .Tip("Unlocks at Tier 3 Black Deck (Lv.40 / Street Cred 38). Pings 40m radius, strikes up to 6 hostiles with Overload + Overheat, boosts RAM regen.")
+          .Tip("Unlocks at Tier 3 Black Deck (Lv.45 / Street Cred 38). Pings 40m radius, strikes up to 6 hostiles with Overload + Overheat, boosts RAM regen.")
           .Button("black_data_theft", "Activate: Data Theft (Danger 3)")
-          .Tip("Unlocks at Tier 3 Black Deck (Lv.40 / Street Cred 38). Siphons eddies & legendary quickhack components from nearby network nodes.")
-        .Section("Tier 4 (Epic, Lv.48 / Cred 45, 5x Upgrade Cost) - Rogue Entity")
+          .Tip("Unlocks at Tier 3 Black Deck (Lv.45 / Street Cred 38). Siphons eddies & legendary quickhack components from nearby network nodes.")
+        .Section("Tier 4 (Epic, Lv.50 / Cred 45, 5x Upgrade Cost) - Rogue Entity")
           .Button("black_suicide_run_ice", "Activate: Suicide Run ICE (Danger 6)")
-          .Tip("Unlocks at Tier 4 Black Deck (Lv.48 / Street Cred 45). Massive multi-payload strike on target non-boss (15% HP backlash).")
+          .Tip("Unlocks at Tier 4 Black Deck (Lv.50 / Street Cred 45). Massive multi-payload strike on target non-boss (15% HP backlash).")
           .Button("black_network_fracture", "Activate: Network Fracture (Danger 7)")
-          .Tip("Unlocks at Tier 4 Black Deck (Lv.48 / Street Cred 45). Shuts down all devices and hits up to 12 hostiles in 30m (10% HP backlash).")
+          .Tip("Unlocks at Tier 4 Black Deck (Lv.50 / Street Cred 45). Shuts down all devices and hits up to 12 hostiles in 30m (10% HP backlash).")
         .Section("Tier 5 (Legendary, Lv.55 / Cred 50, 6x Upgrade Cost) - Rogue AI Ultimate")
           .Button("black_the_blackwall", "Activate: THE BLACKWALL (Danger 10)")
           .Tip("Unlocks at Tier 5 Black Deck (Lv.55 / Street Cred 50). WARNING: Unleashes Blackwall Gateway across 35m, shuts down devices, and marks world state.")
@@ -370,6 +378,8 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         return this.m_settings.enforceLocationRequirements;
       case "enable_quest":
         return this.m_settings.enableQuestIntegration;
+      case "enable_net_quest":
+        return this.m_settings.enableNetDeckQuest;
       case "enable_black_quest":
         return this.m_settings.enableBlackDeckQuest;
       case "enable_na":
@@ -422,6 +432,9 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         break;
       case "enable_quest":
         this.m_settings.enableQuestIntegration = value;
+        break;
+      case "enable_net_quest":
+        this.m_settings.enableNetDeckQuest = value;
         break;
       case "enable_black_quest":
         this.m_settings.enableBlackDeckQuest = value;
@@ -570,6 +583,12 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         break;
       case "joy_negotiable_fate":
         if IsDefined(joyDeck) { joyDeck.ActivateAbilityOnLookAt("NegotiableFate"); }
+        break;
+
+      // Net Deck Quest
+      case "net_quest_status":
+        let netQuest = MordeakNetDeckQuest.Get(this.m_game);
+        if IsDefined(netQuest) { netQuest.RepeatCurrentObjective(); }
         break;
 
       // Net Deck

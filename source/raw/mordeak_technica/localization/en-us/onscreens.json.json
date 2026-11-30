@@ -327,6 +327,13 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[ECHO-09]: Contact established, V. I caught your signature off the Dogtown border relay — encrypted Black Deck files are decoding now. Your neural architecture needs more headroom before the uplink stabilizes (Level 35). Standby; I'll send the first coordinates once decryption completes.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_black_sms_decoding"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
               "femaleVariant": "[ECHO-09]: V. I caught your signature off the Dogtown border relay. A rogue broker named Vektor Vance stole an unshackled Tier 1 Black Deck prototype. Help me flatline him and the chrome is yours. Start at Kabuki Market in Watson—hack an access point there to pull his routing trace.",
               "maleVariant": "",
               "primaryKey": "0",
@@ -373,6 +380,55 @@
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "mordeak_black_sms_complete"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Dark Relay",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_quest_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "NetWatch Field Lead",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_quest_lead_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "NetWatch Security Agent",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_quest_agent_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[Nix]: V, got a live hit off a NetWatch surveillance van that just went dark in Northside Industrial. Word is they confiscated a corporate Mordeak Technica Net Deck prototype and stashed it inside their relay warehouse along with high-tier daemons. Hit the Northside relay station, clear the NetWatch detail, and crack their main terminal — the hardware's yours.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_sms_hook"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[Nix]: NetWatch detail's down — nice work, V. Now jack into an Access Point inside the Northside relay perimeter, or step up to their marked relay terminal to crack their high-level ICE and pop the main server rack.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_sms_cleared"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[Nix]: ICE shattered — mag-locks on the main server rack are open. Move to the server rack marker to pull the confiscated Tier 1 Net Deck and NetWatch's high-tier quickhack cache before their backup traces the ping.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_sms_cracked"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "[Nix]: Clean pull, V. Confiscated Tier 1 Net Deck and those high-tier quickhacks (Chrome Tax, Friction Burn, Alibi Spoof) are yours — off NetWatch's ledger for good. Upgrade the deck through Tier 5 at any ripperdoc to unlock Total System Control. Stay ghost out there.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_net_sms_complete"
             }
           ]
         }

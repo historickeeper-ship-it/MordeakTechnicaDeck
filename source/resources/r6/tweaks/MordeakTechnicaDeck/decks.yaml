@@ -306,18 +306,18 @@ MordeakTechnica.BlackDeck.Upgrades.NetworkFracture.requiredTier: 4
 MordeakTechnica.BlackDeck.Upgrades.TheBlackwall.requiredTier: 5
 
 # High Endgame Black Deck Upgrade Gates & Component Cost Multipliers
-MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel: 20
+MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel: 35
 MordeakTechnica.BlackDeck.Tiers.Tier1.requiredStreetCred: 20
 
-MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel: 30
+MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel: 40
 MordeakTechnica.BlackDeck.Tiers.Tier2.requiredStreetCred: 30
 MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier: 3.0
 
-MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel: 40
+MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel: 45
 MordeakTechnica.BlackDeck.Tiers.Tier3.requiredStreetCred: 38
 MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier: 4.0
 
-MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel: 48
+MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel: 50
 MordeakTechnica.BlackDeck.Tiers.Tier4.requiredStreetCred: 45
 MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier: 5.0
 

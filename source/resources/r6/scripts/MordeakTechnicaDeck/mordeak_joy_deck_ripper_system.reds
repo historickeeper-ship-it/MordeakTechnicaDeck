@@ -458,16 +458,16 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       return false;
     }
 
+    // Joy Deck is a quest reward only — require V to already own it before upgrading
+    if this.GetOwnedJoyDeckTier(player) <= 0 {
+      this.ShowNotification("No Joy Deck detected. Complete the Joy Deck unlock quest first.");
+      return false;
+    }
+
     // Deduct Eddies
     let cost = this.GetInstallationCost(upgradeLevel);
     if cost > 0 {
       ts.RemoveItem(player, MarketSystem.Money(), cost);
-    }
-
-    // Grant the physical Joy Deck cyberware item on first install if missing
-    let deckItemID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
-    if ts.GetItemQuantity(player, deckItemID) <= 0 {
-      ts.GiveItem(player, deckItemID, 1);
     }
 
     // Persist installed Joy Deck level to save-game QuestsSystem fact
@@ -836,7 +836,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
     let ownedTier = this.GetOwnedJoyDeckTier(player);
     if ownedTier <= 0 {
-      return "No registered Joy Deck detected on your neural port, valued client. Finish 'Valued Customer' at H10 or pick up Tier 1 hardware from your favorite Night City chop-doc. - MT";
+      return "No registered Joy Deck detected on your neural port, valued client. Complete your Mordeak Technica invitation first to receive Tier 1 hardware, then visit any ripperdoc for upgrades. - MT";
     }
 
     if ownedTier >= 5 {
