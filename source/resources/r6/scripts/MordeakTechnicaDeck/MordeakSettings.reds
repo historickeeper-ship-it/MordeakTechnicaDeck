@@ -5,6 +5,7 @@
 module MordeakTechnica.Settings
 
 import MordeakTechnica.Decks.Joy.*
+import MordeakTechnica.Decks.JoyRipper.*
 import MordeakTechnica.Decks.Net.*
 import MordeakTechnica.Decks.Black.*
 import MordeakTechnica.Quests.BlackDeck.*
@@ -218,14 +219,14 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Slider("bed_cred_multiplier", "Bed Cred Requirement Multiplier", 0.0, 2.0, 0.1, false)
           .Tip("Multiplier applied to Negotiable Affection Bed Cred level gates.")
         .Section("Unlock Rules")
-          .Toggle("auto_unlock_levels", "Auto-Unlock Levels")
-          .Tip("Automatically unlock eligible Joy Deck tiers when Bed Cred requirements are met.")
-          .Toggle("require_bed_cred", "Require Bed Cred for Unlocks")
-          .Tip("Gate Joy Deck upgrades behind Negotiable Affection Bed Cred progression.")
+          .Toggle("auto_unlock_levels", "Send Mordeak Upgrade Reminder Texts")
+          .Tip("Send Mordeak Technica reminder texts when your Negotiable Affection Bed Cred unlocks a new Joy Deck tier at ripperdocs (2 / 4 / 7 / 10).")
+          .Toggle("require_bed_cred", "Require Bed Cred for Joy Deck Ripper Upgrades")
+          .Tip("When ON, upgrading the Joy Deck at ripperdocs requires Negotiable Affection Bed Cred (T2: 2, T3: 4, T4: 7, T5: 10). Turn OFF to bypass and upgrade freely at ripperdocs.")
           .Toggle("allow_level_purchase", "Allow Level Purchase")
           .Tip("Allow purchasing Joy Deck upgrades with Eddies at ripperdocs.")
           .Toggle("enforce_requirements", "Enforce Requirements")
-          .Tip("Enforce level, Bed Cred, and prerequisite checks (disable for Creative play).")
+          .Tip("Enforce level, Bed Cred, and prerequisite checks (disable to bypass all gates for Creative play).")
       .Tab("Rippers & Features")
         .Section("Ripperdocs")
           .Toggle("enable_all_rippers", "Enable All Supported Rippers")
@@ -259,6 +260,9 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Dropdown("ui_theme", "UI Theme", themeOptions)
           .Tip("Color palette used by Mordeak Technica UI elements.")
       .Tab("Joy Deck")
+        .Section("Bed Cred Ripper Upgrade Status (Negotiable Affection)")
+          .Button("joy_bedcred_status", "Check Bed Cred Upgrade Status (Mordeak Text)")
+          .Tip("Sends a Mordeak Technica text showing whether your Joy Deck is cleared for its next ripperdoc upgrade (T2: Cred 2, T3: Cred 4, T4: Cred 7, T5: Cred 10).")
         .Section("Tier 1 (Common) - Street-Level Charm")
           .Button("joy_sweet_talk", "Activate: Sweet Talk (+3 Cool, Stealth)")
           .Tip("Unlocks at Tier 1 Joy Deck. Boosts Cool (+3) for dialogue checks and lowers detection speed for 30s.")
@@ -530,6 +534,15 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
     let blackDeck = BlackDeck.Get(this.m_game);
 
     switch key {
+      // Joy Deck Bed Cred Upgrade Status Text
+      case "joy_bedcred_status":
+        let joyRipper = JoyDeckRipperSystem.Get(this.m_game);
+        let player = GetPlayer(this.m_game);
+        if IsDefined(joyRipper) && IsDefined(player) {
+          joyRipper.SendJoyDeckUpgradeStatusText(player);
+        }
+        break;
+
       // Joy Deck
       case "joy_sweet_talk":
         if IsDefined(joyDeck) { joyDeck.ActivateAbilityOnLookAt("SweetTalk"); }

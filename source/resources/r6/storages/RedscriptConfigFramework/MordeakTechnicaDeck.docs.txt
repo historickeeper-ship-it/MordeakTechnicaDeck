@@ -1,0 +1,188 @@
+[size=5][b][color=#ff4db8]MORDEAK TECHNICA DECK[/color][/b][/size]
+[i]Black-Market Joyware, Precision Netrunning & Rogue AI Cyberware for Cyberpunk 2077 (v2.0+ / Phantom Liberty)[/i]
+
+[quote]Welcome to the Joyware family, valued customer. Whether you slip into a full Mordeak Technica cyberdeck or slot our custom quickhacks straight into your favorite stock chrome, everything in this suite is tuned to keep Night City eating out of your palm. - Mordeak Technica[/quote]
+
+[line]
+[size=5][b][color=#ff4db8]1. Overview[/color][/b][/size]
+
+[b]Mordeak Technica Deck[/b] expands Cyberpunk 2077 with three Tier 1-5 upgradeable cyberdecks, 28 tier-unlocked active skills, 12 custom quickhacks with cyberware synergies, two narrative unlock quests, 48 world quickhack caches across Night City, the Badlands, and Dogtown, and full in-game configuration through [b]Redscript Configuration Framework (F8)[/b].
+
+[list]
+[*][b]3 Upgradeable Cyberdecks (Tier 1 -> Tier 5):[/b] [color=#ff4db8]Joy Deck[/color], [color=#00e5ff]Net Deck[/color], and [color=#ff3333]Black Deck[/color] — upgrade natively at ripperdocs from Common to Legendary to unlock new active skills at every tier.
+[*][b]28 Active Deck Skills:[/b] Trigger any unlocked skill from the [b]Joy Deck[/b], [b]Net Deck[/b], or [b]Black Deck[/b] tabs in this menu ([b]F8[/b]). Single-target abilities automatically lock onto the NPC or device under your crosshair.
+[*][b]12 Custom Quickhacks:[/b] Fully plug-and-play on [b]any default/vanilla cyberdeck[/b] or Mordeak cyberdeck, with bonus synergies for Mordeak cyberware ([i]Velvet Touch[/i], [i]NeverLock[/i], [i]RawDog[/i], [i]SmoothSkin[/i]).
+[*][b]2 Unlock Quests:[/b] [i]Valued Customer[/i] (H10 apartment Joy Deck drop) and [i]Signal Beyond the Wall[/i] (ECHO-09 Black Deck hunt triggered after [i]Dog Eat Dog[/i]).
+[*][b]48 World Quickhack Caches:[/b] 6 collectible quickhack shards in every major region (Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Badlands, Dogtown) with 75m proximity loot mappins.
+[/list]
+
+[line]
+[size=5][b][color=#ff4db8]2. Cyberdecks & Tier-Unlocked Skills[/color][/b][/size]
+
+Every Mordeak deck starts at [b]Tier 1 (Common)[/b] and upgrades natively at ripperdocs through [b]Tier 2 (Uncommon)[/b], [b]Tier 3 (Rare)[/b], [b]Tier 4 (Epic)[/b], and [b]Tier 5 (Legendary)[/b]. Skills unlock automatically as your equipped deck reaches each tier (or immediately when [b]Difficulty Profile[/b] is set to [b]Creative[/b]).
+
+[size=4][b][color=#ff4db8]Joy Deck — Social, Charm, Stealth & Economy[/color][/b][/size]
+[i]Aligned with Mordeak Technica - Joyware Line (Nexus #33064). Joy Deck upgrades must be installed at a ripperdoc and are gated by Negotiable Affection (Nexus #31612) Bed Cred: Tier 2 at Bed Cred 2, Tier 3 at Bed Cred 4, Tier 4 at Bed Cred 7, and Tier 5 at Bed Cred 10 (plus Master Certificate). Mordeak Technica texts you when a new tier is cleared and reminds you to hit a chop-doc. Bypass anytime in F8 settings (turn OFF "Require Bed Cred for Joy Deck Ripper Upgrades", "Enable Negotiable Affection Integration", or "Enforce Requirements").[/i]
+[list]
+[*][b]Tier 1 — Sweet Talk:[/b] +3 Cool for dialogue checks and 0.80x visibility for 30s.
+[*][b]Tier 1 — Velvet Voice:[/b] Calms target NPC out of combat, applies Blind, and grants +5 Cool for 30s.
+[*][b]Tier 2 — Negotiable Terms:[/b] 20% cheaper vendor buys and 20% higher sell prices for 120s.
+[*][b]Tier 2 — Charm Offensive:[/b] Turns up to 10 nearby non-boss NPCs within 15m Friendly and Relaxed for 15s.
+[*][b]Tier 3 — Velvet Ropes:[/b] Sets Jig-Jig Street VIP access flags, lowers visibility by 85%, and grants +5 Cool for 60s.
+[*][b]Tier 3 — Heart Stopper:[/b] Converts a targeted non-boss NPC into a devoted ally fighting alongside V for 30s.
+[*][b]Tier 4 — Desire Machine:[/b] +50% sell/payout value for 120s and awards +150 Street Cred XP.
+[*][b]Tier 4 — Pure Joy:[/b] Full emotional override — drops targeted non-boss NPC out of combat and pacifies them non-lethally.
+[*][b]Tier 5 — Negotiable Fate:[/b] Raises all 5 Attributes to 20 for 60s (unlocking every attribute dialogue check) and calms up to 12 nearby hostiles within 20m.
+[/list]
+
+[size=4][b][color=#00e5ff]Net Deck — Precision Netrunning & System Control[/color][/b][/size]
+[i]Stocked at high-tier ripperdocs. Consumes cyberdeck RAM to sweep networks, erase traces, and hijack security.[/i]
+[list]
+[*][b]Tier 1 — Scan Network (1 RAM):[/b] Pings up to 24 NPCs and 24 devices within 25m through walls.
+[*][b]Tier 1 — Quick Intrusion (1 RAM):[/b] +4 Intelligence and +2.0/s in-combat RAM regen for 30s.
+[*][b]Tier 2 — Full System Dump (2 RAM):[/b] Extracts 350 Eddies + 2 Epic quickhack components and takes target offline (Memory Wipe / Device Off).
+[*][b]Tier 2 — Cascading Quickhack (2 RAM):[/b] -2 quickhack RAM cost and +2.0/s RAM regen for 60s.
+[*][b]Tier 3 — Netrunner Mastery (3 RAM):[/b] +6 Max RAM, +5 Intelligence, and +2.5/s in-combat RAM regen for 60s.
+[*][b]Tier 3 — Silent Breach (2 RAM):[/b] Clears active trace on V, grants 0.25x visibility for 30s, and silently disables target device or wipes NPC memory.
+[*][b]Tier 4 — Phantom Trace (3 RAM):[/b] Wipes active trace on V, drops up to 20 enemies in 25m out of combat, and lowers visibility for 60s.
+[*][b]Tier 4 — Multi-Quickhack (4 RAM):[/b] Uploads Overheat + Weapon Glitch + Cripple Movement to target NPC and refunds 2 RAM.
+[*][b]Tier 5 — Network Ghost (5 RAM):[/b] Clears trace, powers off up to 30 devices in 25m, and grants 0.05x visibility for 45s.
+[*][b]Tier 5 — Total System Control (6 RAM):[/b] Converts turrets and cameras within 20m to friendly, disables hazards, and grants +10 Max RAM + -3 RAM cost for 60s.
+[/list]
+
+[size=4][b][color=#ff3333]Black Deck — Rogue AI & Blackwall Warfare (Endgame)[/color][/b][/size]
+[i]Unlocked via the "Signal Beyond the Wall" quest. High-danger skills inflict non-lethal neural HP backlash. Upgrade tiers require high Level, Street Cred, and 3x-6x crafting component costs so endgame power stays earned.[/i]
+[list]
+[*][b]Tier 1 (Lv.20 / Cred 20 — Quest Loot):[/b] [b]Black ICE[/b] (Danger 2: Overload + Overheat / Device Off, +4 Int 15s) and [b]Viral Attack[/b] (Danger 3: Contagion spread to 6 hostiles in 15m, 5% HP backlash).
+[*][b]Tier 2 (Lv.30 / Cred 30 — 3x Cost):[/b] [b]Corruption Spread[/b] (Danger 4: Blinds & weapon-glitches 10 hostiles + powers off 24 devices in 20m) and [b]Killer Application[/b] (Danger 5: Cyberware Malfunction + Overload + System Collapse on non-bosses).
+[*][b]Tier 3 (Lv.40 / Cred 38 — 4x Cost):[/b] [b]Netrunner Hunt[/b] (Danger 4: 40m ping, Overload + Overheat on 6 hostiles, +4/s RAM regen & +5 Int 60s) and [b]Data Theft[/b] (Danger 3: siphons 500-2500 Eddies + 1 Legendary component).
+[*][b]Tier 4 (Lv.48 / Cred 45 — 5x Cost):[/b] [b]Suicide Run ICE[/b] (Danger 6: Overload + Overheat + System Collapse on non-boss, 15% HP backlash) and [b]Network Fracture[/b] (Danger 7: shuts down 32 devices & hits 12 hostiles in 30m, 10% HP backlash).
+[*][b]Tier 5 (Lv.55 / Cred 50 — 6x Cost):[/b] [b]THE BLACKWALL[/b] (Danger 10: unleashes BlackwallHack + Overload across up to 15 hostiles in 35m, shuts down all nearby devices, grants +12 Max RAM / +8 Int / +4/s RAM regen for 60s, 20% HP backlash).
+[/list]
+
+[quote]WARNING: Activating THE BLACKWALL permanently marks your save state (mordeak_blackwall_liberated = 1). Use with caution.[/quote]
+
+[line]
+[size=5][b][color=#ff4db8]3. 12 Custom Quickhacks & Cyberware Synergies[/color][/b][/size]
+
+[quote]Not ready to part with your favorite stock chrome, valued customer? Every Mordeak Technica quickhack is fully plug-and-play with any default or vanilla cyberdeck — slip our Joyware programs straight into the deck you already wear and let the velvet do the talking.[/quote]
+
+Buy programs from [b]Kabuki Netrunners[/b] or [b]Japantown / Jig-Jig Street Netrunners[/b] (who also sell the [b]Complete Quickhack Suite[/b] bundle for 50,000 Eddies base), or hunt them down across [b]48 collectible world caches[/b]. Acquiring your first Mordeak quickhack awards [b]+75 Street Cred XP[/b]; collecting all 12 awards [b]+500 Street Cred XP[/b].
+
+[list]
+[*][b]Phantom Pulse[/b] (Covert, Uncommon, 1 RAM): Auditory panic distraction (Blind + combat drop). [i]NeverLock synergy:[/i] spreads to up to 5 enemies in 10m.
+[*][b]Skim Ledger[/b] (Covert, Rare, 2 RAM): Silently siphons 35% of target's scaled Eddies without alert. [i]Velvet Touch synergy:[/i] +50% payout. Sets up the [b]Chrome Tax[/b] combo.
+[*][b]Dead-Zone Ping[/b] (Covert, Rare, 2 RAM): Pings NPCs & devices within 30m and masks V (0.15x visibility, 10s). [i]NeverLock synergy:[/i] extends range to 45m.
+[*][b]Siphon Charge[/b] (Combat, Rare, 2 RAM): Glitches weapon, drains 35% stamina, restores +4 RAM & +20% HP. [i]RawDog synergy:[/i] +4 Body melee boost for 10s.
+[*][b]Dollhouse Loop[/b] (Control, Rare, 3 RAM): Memory Wipe + Blind + Cripple Movement. [i]NeverLock synergy:[/i] stealth cloak & +5 Cool for 15s.
+[*][b]Black-Market Spoof[/b] (Utility, Rare, 3 RAM): Tags non-boss target as stolen Arasaka tech (Madness). [i]SmoothSkin synergy:[/i] 0.15x visibility for 20s.
+[*][b]Chrome Tax[/b] (Utility, Epic, 3 RAM): Cyberware Malfunction + Cripple Movement + 2 Epic crafting components. [i]Skim Ledger Combo:[/i] doubles components and awards +400 Eddies.
+[*][b]Friction Burn[/b] (Combat, Epic, 4 RAM): Thermal + Chemical DoT (Overheat + Poisoned) + Weapon Glitch. [i]RawDog synergy:[/i] +100% Thermal & Chemical resistance for 8s.
+[*][b]Bad Batch[/b] (Combat, Epic, 4 RAM): Spreads Blind, Weapon Glitch, and Contagion within 6m (up to 8 targets). [i]SmoothSkin / RawDog synergy:[/i] +25% speed & stamina restore per target.
+[*][b]Velvet Locking[/b] (Control, Epic, 4 RAM): Non-lethal freeze (Cripple Movement + Memory Wipe). [i]Velvet Touch synergy:[/i] adds Blind & 0.20x visibility for silent grab setup.
+[*][b]Alibi Spoof[/b] (Covert, Legendary, 5 RAM): Halts active netrunner trace and resets up to 24 enemies in 50m to Relaxed + Memory Wipe. [i]NeverLock synergy:[/i] pings nearby enemies.
+[*][b]Blackout Tab[/b] (Control, Legendary, 6 RAM): Non-lethal memory-wiped knockout (Unconscious, excludes bosses). [i]Velvet Touch synergy:[/i] 0.35x visibility for 15s.
+[/list]
+
+[line]
+[size=5][b][color=#ff4db8]4. Quests, Ripperdocs & World Caches[/color][/b][/size]
+
+[size=4][b]Valued Customer Quest (Joy Deck)[/b][/size]
+[list]
+[*]Starts after installing the Mordeak [b]DollChip[/b] (or automatically if [b]Enable DollChip Integration[/b] is turned off in settings).
+[*]Wait [b]3 in-game days[/b] for Mordeak Technica dispatch, then [b]2 in-game hours[/b] for courier delivery.
+[*]Follow the live world mappin to [b]V's H10 Apartment[/b] to claim your [b]Tier 1 Joy Deck[/b], 500 Eddies, and 100 Street Cred XP.
+[/list]
+
+[size=4][b]Signal Beyond the Wall Quest (Black Deck)[/b][/size]
+[list]
+[*]Starts automatically once [b][Dog Eat Dog][/b] enters your Quest Journal.
+[*]Rogue AI [b]ECHO-09[/b] texts you a sequence of [b]4 access point hacks[/b]: Kabuki Market -> Jig-Jig Street -> Rancho Coronado Substation -> Pacifica Coastview.
+[*]After each breach, ECHO-09 sends the next decoded clue and marks the next zone.
+[*]After clue 4/4, track down [b]Vektor Vance // Rogue Broker[/b] at the [b]Coastview Pier Lot (Pacifica)[/b], eliminate him, and loot the [b]Tier 1 Black Deck[/b] directly off his body (+250 Street Cred XP).
+[*]Lost track of your clue? Click [b]Replay ECHO-09 Quest Clue / Objective[/b] in the [b]Black Deck[/b] tab at any time.
+[/list]
+
+[size=4][b]Ripperdocs, Vendors & 48 World Caches[/b][/size]
+[list]
+[*][b]8 Supported Ripperdocs:[/b] Fingers (Japantown), Charles Bucks (Kabuki), West Wind Estate (Pacifica), Nomad Camp (Badlands), Arroyo (Santo Domingo), Wellsprings (Heywood), Downtown (City Center), and EBM Petrochem Stadium (Dogtown).
+[*][b]Dynamic Quickhack Pricing:[/b] Scales automatically by player level (1.30x under Lv.15, 1.15x Lv.15-19, 1.00x Lv.20-24, 0.85x at Lv.25+) multiplied by your [b]Eddie Cost Multiplier[/b].
+[*][b]48 Collectible Caches:[/b] 6 hidden quickhack shards in each of the 8 regions — Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Badlands, and Dogtown — revealed by 75m proximity loot mappins and saved permanently to your playthrough.
+[/list]
+
+[line]
+[size=5][b][color=#ff4db8]5. In-Game Settings Guide (F8 Menu)[/color][/b][/size]
+
+All settings save automatically to [b]r6\storages\RedscriptConfigFramework\MordeakTechnicaDeck.json[/b].
+
+[size=4][b]General Tab[/b][/size]
+[list]
+[*][b]Enable Mod[/b] (Default: ON): Master toggle for Mordeak Technica Deck runtime systems.
+[*][b]Debug Mode[/b] (Default: OFF): Enables diagnostic log output for troubleshooting.
+[*][b]Verbose Logging[/b] (Default: OFF): Logs detailed progression, synergy, and ripperdoc events.
+[*][b]Performance Mode[/b] (Low / [b]Balanced[/b] / High): Adjusts background polling frequency for quests, mappins, and progression updates.
+[*][b]Reset All Settings to Defaults[/b] (Button): Immediately restores every setting in the mod to its factory default.
+[/list]
+
+[size=4][b]Progression Tab[/b][/size]
+[list]
+[*][b]Difficulty Profile[/b] ([b]Default[/b] / Hardcore / Casual / Creative): One-click preset that configures cost multipliers and requirement enforcement:
+[/list]
+[code]Default  -> Cost Mult: 1.0x | Bed Cred Mult: 1.0x | Requirements: ON
+Hardcore -> Cost Mult: 1.5x | Bed Cred Mult: 1.3x | Requirements: ON
+Casual   -> Cost Mult: 0.7x | Bed Cred Mult: 0.8x | Requirements: ON
+Creative -> Cost Mult: 0.0x | Bed Cred Mult: 0.0x | Requirements: OFF (all skills unlocked)[/code]
+[list]
+[*][b]Eddie Cost Multiplier[/b] (0.0 - 3.0, Default: 1.0): Scales Eddie prices for deck upgrades and dynamic quickhack pricing.
+[*][b]Bed Cred Requirement Multiplier[/b] (0.0 - 2.0, Default: 1.0): Scales Negotiable Affection Bed Cred gates for Joy Deck upgrades.
+[*][b]Send Mordeak Upgrade Reminder Texts[/b] (Default: ON): Sends Mordeak Technica reminder texts when your Negotiable Affection Bed Cred unlocks a new Joy Deck ripperdoc upgrade (2 / 4 / 7 / 10).
+[*][b]Require Bed Cred for Joy Deck Ripper Upgrades[/b] (Default: ON): Gates Joy Deck upgrades at ripperdocs behind Negotiable Affection Bed Cred levels. Turn OFF to bypass and upgrade freely at ripperdocs.
+[*][b]Allow Level Purchase[/b] (Default: ON): Permits purchasing Joy Deck upgrades with Eddies at supported ripperdocs.
+[*][b]Enforce Requirements[/b] (Default: ON): Enforces Level, Street Cred, Bed Cred, and tier prerequisites. Turn OFF for free sandbox testing.
+[/list]
+
+[size=4][b]Rippers & Features Tab[/b][/size]
+[list]
+[*][b]Enable All Supported Rippers[/b] (Default: ON): Allows all 8 supported Night City & Dogtown ripperdocs to handle Joy Deck upgrades.
+[*][b]Show Unavailable Upgrade Tiers[/b] (Default: ON): Shows locked Joy Deck tiers alongside their missing requirements.
+[*][b]Enforce Ripper Location Requirements[/b] (Default: ON): Requires district-specific ripperdocs for higher upgrade tiers. Turn OFF to upgrade anywhere.
+[*][b]Enable Valued Customer Quest[/b] (Default: ON): Enables the H10 apartment Joy Deck delivery quest.
+[*][b]Enable Black Deck Quest (Signal Beyond the Wall)[/b] (Default: ON): Enables the ECHO-09 access point hunt after [i]Dog Eat Dog[/i].
+[*][b]Enable Negotiable Affection Integration[/b] (Default: ON): Syncs Joy Deck progression with Negotiable Affection's [i]JoyBedCredLevel[/i].
+[*][b]Enable DollChip Integration[/b] (Default: ON): Tracks Mordeak DollChip installation as the trigger for [i]Valued Customer[/i]. Turn OFF to start the quest standalone.
+[/list]
+
+[size=4][b]UI & Notifications Tab[/b][/size]
+[list]
+[*][b]Show Unlock Notifications[/b] (Default: ON): Alerts V when new Joy Deck tiers become available.
+[*][b]Notification Style[/b] ([b]Text Message[/b] / Notification / Silent): Choose between real phone SMS texts (powered by [b]NightlyNow Core #28966[/b] with custom [b]Mordeak Technica[/b] & [b]ECHO-09[/b] contacts and interactive replies; auto-falls back to HUD alerts if not installed), HUD banners only, or silent progression.
+[*][b]HUD Position[/b] (Top Left / [b]Top Right[/b] / Bottom Left / Bottom Right): Chooses the screen corner for the progression HUD.
+[*][b]HUD Opacity[/b] (0.10 - 1.00, Default: 1.00): Adjusts transparency of the HUD overlay.
+[*][b]Show Level Progress Bar[/b] (Default: ON): Toggles the Bed Cred / Joy Deck progression bar.
+[*][b]UI Theme[/b] ([b]Dark[/b] / Neon Magenta / Cyan Terminal): Sets the color palette for Mordeak UI elements.
+[/list]
+
+[size=4][b]Deck Skill Tabs (Joy Deck / Net Deck / Black Deck)[/b][/size]
+[list]
+[*]Aim your crosshair at an NPC or device (for single-target skills), open [b]F8[/b], select your equipped deck's tab, and click any unlocked [b]Activate[/b] button.
+[*]In the [b]Joy Deck[/b] tab, click [b]Check Bed Cred Upgrade Status (Mordeak Text)[/b] to receive a Mordeak Technica text showing whether your Joy Deck is cleared for its next ripperdoc upgrade or how much Bed Cred you still need.
+[*]In the [b]Black Deck[/b] tab, use [b]Replay ECHO-09 Quest Clue / Objective[/b] to re-read your active access point or target clue at any time.
+[/list]
+
+[line]
+[size=5][b][color=#ff4db8]6. Standalone Play & Troubleshooting[/color][/b][/size]
+
+[list]
+[*][b]Playing without Negotiable Affection or DollChip?[/b] Both optional integrations degrade gracefully. To bypass the Bed Cred gate on Joy Deck ripperdoc upgrades, open [b]Progression[/b] and turn OFF [b]Require Bed Cred for Joy Deck Ripper Upgrades[/b], or open [b]Rippers & Features[/b] and turn OFF [b]Enable Negotiable Affection Integration[/b] and [b]Enable DollChip Integration[/b].
+[*][b]Vendors not showing new stock?[/b] Skip [b]24 in-game hours[/b] away from the vendor so Cyberpunk 2077 refreshes vendor inventories.
+[*][b]Want instant sandbox access?[/b] Switch [b]Difficulty Profile[/b] to [b]Creative[/b] in the [b]Progression[/b] tab to unlock all 28 skills immediately with 0x upgrade costs.
+[/list]
+
+[size=4][b]Optional CET Spawn Commands (Testing)[/b][/size]
+[code]-- Tier 1 Cyberdecks (upgradeable to Tier 5 at ripperdocs)
+Game.AddToInventory("Items.Mordeak_JoyDeck", 1)
+Game.AddToInventory("Items.Mordeak_NetDeck", 1)
+Game.AddToInventory("Items.Mordeak_BlackDeck", 1)
+
+-- Complete Quickhack Suite (all 12 custom quickhacks)
+Game.AddToInventory("Items.Mordeak_QuickhackSuite_Complete", 1)[/code]

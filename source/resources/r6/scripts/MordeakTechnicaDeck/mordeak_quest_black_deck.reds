@@ -8,6 +8,24 @@
 module MordeakTechnica.Quests.BlackDeck
 
 import MordeakTechnica.Settings.*
+import MordeakTechnica.Phone.*
+
+public class MordeakEchoClueReplyDelegate extends MordeakPhoneReplyDelegate {
+  private let m_quest: wref<MordeakBlackDeckQuest>;
+
+  public static func Create(quest: ref<MordeakBlackDeckQuest>) -> ref<MordeakEchoClueReplyDelegate> {
+    let d = new MordeakEchoClueReplyDelegate();
+    d.m_quest = quest;
+    return d;
+  }
+
+  public func BuildReply(player: wref<PlayerPuppet>) -> String {
+    if IsDefined(this.m_quest) {
+      return this.m_quest.GetCurrentClueMessage();
+    }
+    return "";
+  }
+}
 
 // ==============================================================================
 // QUEST PHASE ENUM (Persisted in QuestsSystem fact "mordeak_bd_quest_phase")
@@ -79,6 +97,11 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
     this.RegisterDynamicEntityListener();
+
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.SetEchoReplyDelegate(MordeakEchoClueReplyDelegate.Create(this));
+    }
 
     // Restore active mappin on save load
     if !Equals(this.m_phase, MordeakBlackQuestPhase.Inactive) && !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
@@ -579,6 +602,13 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func SendAIText(message: String) -> Void {
+    LogChannel(n"BlackDeckQuest", message);
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.SendEcho09SMS(message);
+      return;
+    }
+
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
       return;
@@ -591,41 +621,37 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     GameInstance.GetBlackboardSystem(this.GetGameInstance())
       .Get(GetAllBlackboardDefs().UI_Notifications)
       .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
-
-    LogChannel(n"BlackDeckQuest", message);
   }
 
   // ============================================================================
-  // PUBLIC QUERIES & CLUE RECALL (Used by DVRCF)
+  // PUBLIC QUERIES & CLUE RECALL (Used by DVRCF & ECHO-09 Phone Replies)
   // ============================================================================
 
-  public func RepeatCurrentClue() -> Void {
+  public func GetCurrentClueMessage() -> String {
     switch this.m_phase {
       case MordeakBlackQuestPhase.Inactive:
-        this.SendAIText("[ECHO-09]: Signal dormant. Acquire the [Dog Eat Dog] quest in your journal to initiate Black Deck tracking.");
-        break;
+        return "[ECHO-09]: Signal dormant. Acquire the [Dog Eat Dog] quest in your journal to initiate Black Deck tracking.";
       case MordeakBlackQuestPhase.Clue1_Kabuki:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_intro", "[ECHO-09]: Hack an access point at Kabuki Market (Watson) to pull Vance's trace (Clue 1/4)."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_intro", "[ECHO-09]: Hack an access point at Kabuki Market (Watson) to pull Vance's trace (Clue 1/4).");
       case MordeakBlackQuestPhase.Clue2_JigJig:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_clue1", "[ECHO-09]: Hack an access point on Jig-Jig Street (Westbrook) to lock his next hop (Clue 2/4)."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_clue1", "[ECHO-09]: Hack an access point on Jig-Jig Street (Westbrook) to lock his next hop (Clue 2/4).");
       case MordeakBlackQuestPhase.Clue3_SantoDomingo:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_clue2", "[ECHO-09]: Hack an access point at Rancho Coronado Substation (Santo Domingo) (Clue 3/4)."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_clue2", "[ECHO-09]: Hack an access point at Rancho Coronado Substation (Santo Domingo) (Clue 3/4).");
       case MordeakBlackQuestPhase.Clue4_Pacifica:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_clue3", "[ECHO-09]: Hack an access point at Pacifica Coastview to triangulate Vance's hideout (Clue 4/4)."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_clue3", "[ECHO-09]: Hack an access point at Pacifica Coastview to triangulate Vance's hideout (Clue 4/4).");
       case MordeakBlackQuestPhase.HuntTarget:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_clue4", "[ECHO-09]: Eliminate Vektor Vance at Coastview Pier Lot (Pacifica) and loot the Tier 1 Black Deck."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_clue4", "[ECHO-09]: Eliminate Vektor Vance at Coastview Pier Lot (Pacifica) and loot the Tier 1 Black Deck.");
       case MordeakBlackQuestPhase.LootTarget:
-        this.SendAIText(this.GetLocalizedOrFallback(n"mordeak_black_sms_killed", "[ECHO-09]: Loot the Tier 1 Black Deck off Vektor Vance's body."));
-        break;
+        return this.GetLocalizedOrFallback(n"mordeak_black_sms_killed", "[ECHO-09]: Loot the Tier 1 Black Deck off Vektor Vance's body.");
       case MordeakBlackQuestPhase.Complete:
-        this.SendAIText("[ECHO-09]: Signal Beyond the Wall complete. Tier 1 Black Deck acquired.");
-        break;
+        return "[ECHO-09]: Signal Beyond the Wall complete. Tier 1 Black Deck acquired.";
+      default:
+        return "[ECHO-09]: Signal dormant.";
     }
+  }
+
+  public func RepeatCurrentClue() -> Void {
+    this.SendAIText(this.GetCurrentClueMessage());
   }
 
   public func GetPhase() -> MordeakBlackQuestPhase {

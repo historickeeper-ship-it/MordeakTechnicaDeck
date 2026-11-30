@@ -7,6 +7,8 @@
 module MordeakTechnica.Quests.JoyDeck
 
 import MordeakTechnica.Settings.*
+import MordeakTechnica.Decks.JoyRipper.*
+import MordeakTechnica.Phone.*
 
 // ==============================================================================
 // QUEST PHASE ENUM (Persisted as Int32 in QuestsSystem fact "mordeak_qc_phase")
@@ -307,6 +309,13 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     );
     this.ShowMordeakMessage(completionText);
 
+    // If V already earned Negotiable Affection Bed Cred tiers, send a Mordeak reminder text to visit a ripperdoc
+    let settings = MordeakDeckSettings.Get(game);
+    let joyRipper = JoyDeckRipperSystem.Get(game);
+    if IsDefined(joyRipper) && joyRipper.IsBedCredUpgradeGateActive() && (!IsDefined(settings) || settings.autoUnlockLevels) {
+      joyRipper.CheckAndSendUpgradeReminder(player, true);
+    }
+
     LogChannel(n"JoyDeck", "Valued Customer: Quest Complete — Joy Deck & 500 Eddies delivered.");
   }
 
@@ -392,6 +401,12 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   private func ShowMordeakMessage(message: String) -> Void {
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.SendMordeakSMS(message);
+      return;
+    }
+
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
       return;

@@ -22,7 +22,7 @@ A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black
 Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)**, **Tier 3 (Rare)**, **Tier 4 (Epic)**, and **Tier 5 (Legendary)** at any ripperdoc. Skills unlock automatically when your equipped deck reaches the corresponding tier (or immediately in **Creative** difficulty mode).
 
 ### 1. Joy Deck (`Items.Mordeak_JoyDeck`)
-*Playstyle: Social, Charm, Stealth & Economy — aligned with Mordeak Technica's joyware line.*
+*Playstyle: Social, Charm, Stealth & Economy — aligned with [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064). Joy Deck upgrades must be installed **at a ripperdoc** and are gated by **Bed Cred** from [Negotiable Affection](https://www.nexusmods.com/cyberpunk2077/mods/31612) (**Tier 2**: Bed Cred 2, **Tier 3**: Bed Cred 4, **Tier 4**: Bed Cred 7, **Tier 5**: Bed Cred 10). Mordeak Technica texts you when a new tier is authorized and reminds you to visit a chop-doc. Bypass the Bed Cred gate anytime in `F8` settings (**Require Bed Cred for Joy Deck Ripper Upgrades** / **Enable Negotiable Affection Integration** / **Enforce Requirements**).*
 
 | Deck Tier | Skill | Effect |
 | --- | --- | --- |
@@ -134,8 +134,9 @@ Press **`F8`** in-game to open the **Redscript Configuration Framework** hub and
 - [Redscript Configuration Framework (DVRCF)](https://www.nexusmods.com/cyberpunk2077/mods/30726)
 
 ### Optional Integrations
-- **Negotiable Affection** *(syncs `JoyBedCredLevel` for Joy Deck ripper progression)*
-- **Mordeak Technica DollChip & Cyberware** *(triggers DollChip quest prerequisite and Velvet Touch / NeverLock / RawDog / SmoothSkin quickhack synergies — all safely degrade or can be bypassed in DVRCF if not installed)*
+- [NightlyNow Core](https://www.nexusmods.com/cyberpunk2077/mods/28966) *(recommended — adds real in-game phone SMS contacts for **Mordeak Technica** and **ECHO-09** with push popups, persistent message threads, and interactive replies; automatically falls back to native HUD notifications if not installed)*
+- [Negotiable Affection](https://www.nexusmods.com/cyberpunk2077/mods/31612) *(gates Joy Deck ripperdoc upgrades via `JoyBedCredLevel` — bypassable in DVRCF `F8` settings if playing standalone)*
+- [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064) & **DollChip** *(triggers DollChip quest prerequisite and Velvet Touch / NeverLock / RawDog / SmoothSkin quickhack synergies — all safely degrade or can be bypassed in DVRCF if not installed)*
 - [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) *(only needed for optional console spawn commands)*
 
 ---

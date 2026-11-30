@@ -6,6 +6,24 @@
 module MordeakTechnica.Decks.JoyRipper
 
 import MordeakTechnica.Settings.*
+import MordeakTechnica.Phone.*
+
+public class MordeakJoyStatusReplyDelegate extends MordeakPhoneReplyDelegate {
+  private let m_ripperSys: wref<JoyDeckRipperSystem>;
+
+  public static func Create(sys: ref<JoyDeckRipperSystem>) -> ref<MordeakJoyStatusReplyDelegate> {
+    let d = new MordeakJoyStatusReplyDelegate();
+    d.m_ripperSys = sys;
+    return d;
+  }
+
+  public func BuildReply(player: wref<PlayerPuppet>) -> String {
+    if IsDefined(this.m_ripperSys) && IsDefined(player) {
+      return this.m_ripperSys.BuildJoyDeckStatusMessage(player);
+    }
+    return "";
+  }
+}
 
 // ==============================================================================
 // EVENT CLASS: Fired when Negotiable Affection Bed Cred level changes
@@ -15,6 +33,26 @@ public class NegotiableAffectionBedCredChangeEvent extends Event {
   public let previousBedCredLevel: Int32;
   public let newBedCredLevel: Int32;
   public let bedCredGained: Int32;
+}
+
+// ==============================================================================
+// PERIODIC REMINDER CALLBACK (Reminds V via Mordeak text when an upgrade awaits)
+// ==============================================================================
+
+public class MordeakJoyReminderCallback extends DelayCallback {
+  private let m_ripperSys: wref<JoyDeckRipperSystem>;
+
+  public static func Create(sys: wref<JoyDeckRipperSystem>) -> ref<MordeakJoyReminderCallback> {
+    let cb = new MordeakJoyReminderCallback();
+    cb.m_ripperSys = sys;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_ripperSys) {
+      this.m_ripperSys.OnReminderTick();
+    }
+  }
 }
 
 // ==============================================================================
@@ -96,12 +134,17 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
   private let m_installedJoyDeckLevel: Int32;
   private let m_negotiableAffectionTracker: ref<NegotiableAffectionData>;
   private let m_bedCredListenerID: Uint32;
+  private let m_reminderDelayID: DelayID;
+  private let m_isAttached: Bool;
+  private let m_lastReminderTime: Float;
 
   public static func Get(game: GameInstance) -> ref<JoyDeckRipperSystem> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"MordeakTechnica.Decks.JoyRipper.JoyDeckRipperSystem") as JoyDeckRipperSystem;
   }
 
   private func OnAttach() -> Void {
+    this.m_isAttached = true;
+    this.m_lastReminderTime = -9999.0;
     ArrayClear(this.m_rippers);
     ArrayClear(this.m_upgradeTiers);
     this.m_negotiableAffectionTracker = new NegotiableAffectionData();
@@ -111,9 +154,17 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     this.SetupUpgradeTiers();
     this.SyncFromQuestFacts();
     this.SubscribeToBedCredFact();
+    this.ScheduleReminderTick(600.0);
+
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.SetMordeakReplyDelegate(MordeakJoyStatusReplyDelegate.Create(this));
+    }
   }
 
   private func OnDetach() -> Void {
+    this.m_isAttached = false;
+    this.CancelReminderTick();
     this.UnsubscribeFromBedCredFact();
     ArrayClear(this.m_rippers);
     ArrayClear(this.m_upgradeTiers);
@@ -546,8 +597,315 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     LogChannel(n"JoyDeck", "Bed Cred Level Changed: " + IntToString(oldLevel) + " -> " + IntToString(newLevel));
 
     if newLevel > oldLevel {
-      this.CheckNewlyUnlockedJoyDeckLevels(oldLevel, newLevel);
+      let oldTier = this.GetUnlockedDeckTierForBedCred(oldLevel);
+      let newTier = this.GetUnlockedDeckTierForBedCred(newLevel);
+
+      if newTier > oldTier && IsDefined(player) && this.IsBedCredUpgradeGateActive() {
+        let ownedTier = this.GetOwnedJoyDeckTier(player);
+        if ownedTier > 0 && ownedTier < newTier {
+          this.SendMordeakText(this.GetTierUnlockMordeakText(newTier, newLevel));
+          this.m_lastReminderTime = EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
+        } else {
+          this.CheckNewlyUnlockedJoyDeckLevels(oldLevel, newLevel);
+        }
+      } else {
+        this.CheckNewlyUnlockedJoyDeckLevels(oldLevel, newLevel);
+      }
     }
+  }
+
+  // ============================================================================
+  // BED CRED-GATED RIPPERDOC UPGRADE SYSTEM (Negotiable Affection #31612)
+  // Joy Deck MUST be upgraded at a ripperdoc, gated by Negotiable Affection
+  // Bed Cred levels (T2: 2, T3: 4, T4: 7, T5: 10).
+  // Turn OFF "Require Bed Cred for Joy Deck Upgrades", "Enforce Requirements",
+  // or "Enable Negotiable Affection Integration" in F8 settings to bypass.
+  // ============================================================================
+
+  public func IsBedCredUpgradeGateActive() -> Bool {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if !IsDefined(settings) {
+      return true;
+    }
+    return settings.enabled
+      && settings.enforceRequirements
+      && settings.requireBedCredForUnlock
+      && settings.enableNegotiableAffectionIntegration;
+  }
+
+  public func QualityToTier(quality: gamedataQuality) -> Int32 {
+    switch quality {
+      case gamedataQuality.Common:
+      case gamedataQuality.CommonPlus:
+        return 1;
+      case gamedataQuality.Uncommon:
+      case gamedataQuality.UncommonPlus:
+        return 2;
+      case gamedataQuality.Rare:
+      case gamedataQuality.RarePlus:
+        return 3;
+      case gamedataQuality.Epic:
+      case gamedataQuality.EpicPlus:
+        return 4;
+      case gamedataQuality.Legendary:
+      case gamedataQuality.LegendaryPlus:
+      case gamedataQuality.LegendaryPlusPlus:
+        return 5;
+      default:
+        return 1;
+    }
+  }
+
+  public func GetRequiredBedCredForDeckTier(tier: Int32) -> Int32 {
+    if tier <= 1 {
+      return 0;
+    }
+    if !this.IsBedCredUpgradeGateActive() {
+      return 0;
+    }
+
+    let baseReq = 10;
+    switch tier {
+      case 2:
+        baseReq = 2;
+        break;
+      case 3:
+        baseReq = 4;
+        break;
+      case 4:
+        baseReq = 7;
+        break;
+      default:
+        baseReq = 10;
+        break;
+    }
+
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) {
+      let scaled = CeilF(Cast<Float>(baseReq) * settings.bedCredRequirementMultiplier);
+      if scaled < 1 {
+        return 1;
+      }
+      return scaled > 10 ? 10 : scaled;
+    }
+    return baseReq;
+  }
+
+  public func GetUnlockedDeckTierForBedCred(bedCred: Int32) -> Int32 {
+    let unlocked = 1;
+    let t = 2;
+    while t <= 5 {
+      if bedCred >= this.GetRequiredBedCredForDeckTier(t) {
+        unlocked = t;
+      }
+      t += 1;
+    }
+    return unlocked;
+  }
+
+  public func CanPlayerUpgradeJoyDeckFromQuality(currentQuality: gamedataQuality) -> Bool {
+    if !this.IsBedCredUpgradeGateActive() {
+      return true;
+    }
+
+    let nextTier = this.QualityToTier(currentQuality) + 1;
+    if nextTier > 5 {
+      return false;
+    }
+
+    let bedCred = this.FetchBedCredLevelFromFacts();
+    let reqCred = this.GetRequiredBedCredForDeckTier(nextTier);
+    return bedCred >= reqCred;
+  }
+
+  public func GetJoyDeckTDBIDForTier(tier: Int32) -> TweakDBID {
+    switch tier {
+      case 2:
+        return t"Items.Mordeak_JoyDeck_Uncommon";
+      case 3:
+        return t"Items.Mordeak_JoyDeck_Rare";
+      case 4:
+        return t"Items.Mordeak_JoyDeck_Epic";
+      case 5:
+        return t"Items.Mordeak_JoyDeck_Legendary";
+      default:
+        return t"Items.Mordeak_JoyDeck";
+    }
+  }
+
+  public func GetOwnedJoyDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    if !IsDefined(player) {
+      return 0;
+    }
+
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if !IsDefined(ts) {
+      return 0;
+    }
+
+    let t = 5;
+    while t >= 1 {
+      let deckID = ItemID.FromTDBID(this.GetJoyDeckTDBIDForTier(t));
+      if ts.GetItemQuantity(player, deckID) > 0 {
+        return t;
+      }
+      t -= 1;
+    }
+    return 0;
+  }
+
+  // ============================================================================
+  // MORDEAK TECHNICA TEXT REMINDERS (Joyware Line #33064 Voice)
+  // ============================================================================
+
+  private func ScheduleReminderTick(delaySeconds: Float) -> Void {
+    if !this.m_isAttached {
+      return;
+    }
+    let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+    if IsDefined(delaySys) {
+      this.m_reminderDelayID = delaySys.DelayCallback(MordeakJoyReminderCallback.Create(this), delaySeconds, false);
+    }
+  }
+
+  private func CancelReminderTick() -> Void {
+    let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+    if IsDefined(delaySys) {
+      delaySys.CancelCallback(this.m_reminderDelayID);
+    }
+  }
+
+  public func OnReminderTick() -> Void {
+    if !this.m_isAttached {
+      return;
+    }
+
+    let game = this.GetGameInstance();
+    let settings = MordeakDeckSettings.Get(game);
+    let player = GetPlayer(game);
+
+    if IsDefined(player) && (!IsDefined(settings) || (settings.enabled && settings.autoUnlockLevels)) {
+      let ownedTier = this.GetOwnedJoyDeckTier(player);
+
+      // Award Master Certificate if V upgraded their Joy Deck to Tier 5 at a ripperdoc
+      if ownedTier >= 5 {
+        let ts = GameInstance.GetTransactionSystem(game);
+        let certID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck_MasterCertificate");
+        if IsDefined(ts) && ts.GetItemQuantity(player, certID) <= 0 {
+          ts.GiveItem(player, certID, 1);
+          this.SendMordeakText("Tier 5 (Legendary) Joy Deck install verified. Enclosed: your Mordeak Technica Master Certificate. Welcome to the top shelf, choom. - MT");
+        }
+      } else if ownedTier > 0 && this.IsBedCredUpgradeGateActive() {
+        this.CheckAndSendUpgradeReminder(player, false);
+      }
+    }
+
+    // Re-check every 10 minutes
+    this.ScheduleReminderTick(600.0);
+  }
+
+  public func CheckAndSendUpgradeReminder(player: wref<PlayerPuppet>, forceSend: Bool) -> Void {
+    if !IsDefined(player) || !this.IsBedCredUpgradeGateActive() {
+      return;
+    }
+
+    let ownedTier = this.GetOwnedJoyDeckTier(player);
+    if ownedTier <= 0 || ownedTier >= 5 {
+      return;
+    }
+
+    let bedCred = this.FetchBedCredLevelFromFacts();
+    let unlockedTier = this.GetUnlockedDeckTierForBedCred(bedCred);
+    if unlockedTier <= ownedTier {
+      return;
+    }
+
+    let now = EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
+    if !forceSend && (now - this.m_lastReminderTime) < 1200.0 {
+      return;
+    }
+
+    this.m_lastReminderTime = now;
+    this.SendMordeakText(this.GetTierReminderMordeakText(ownedTier, unlockedTier, bedCred));
+  }
+
+  public func BuildJoyDeckStatusMessage(player: wref<PlayerPuppet>) -> String {
+    if !IsDefined(player) {
+      return "";
+    }
+
+    let ownedTier = this.GetOwnedJoyDeckTier(player);
+    if ownedTier <= 0 {
+      return "No registered Joy Deck detected on your neural port, valued client. Finish 'Valued Customer' at H10 or pick up Tier 1 hardware from your favorite Night City chop-doc. - MT";
+    }
+
+    if ownedTier >= 5 {
+      return "Tier 5 (Legendary) Joy Deck confirmed. Peak Joyware Perfection — even our back-alley chop-docs have nothing left to sell you, choom. - MT";
+    }
+
+    if !this.IsBedCredUpgradeGateActive() {
+      return "Velvet-line bypass active in settings — your Tier " + IntToString(ownedTier) + " Joy Deck is cleared for Tier " + IntToString(ownedTier + 1) + " upgrades at any ripperdoc, no Bed Cred required. - MT";
+    }
+
+    let bedCred = this.FetchBedCredLevelFromFacts();
+    let unlockedTier = this.GetUnlockedDeckTierForBedCred(bedCred);
+    if unlockedTier > ownedTier {
+      this.m_lastReminderTime = EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
+      return this.GetTierReminderMordeakText(ownedTier, unlockedTier, bedCred);
+    }
+
+    let nextTier = ownedTier + 1;
+    let reqCred = this.GetRequiredBedCredForDeckTier(nextTier);
+    return "Account check complete — your Tier " + IntToString(ownedTier) + " Joy Deck needs Negotiable Affection Bed Cred Level " + IntToString(reqCred) + " for Tier " + IntToString(nextTier) + " chop-doc authorization (Current: " + IntToString(bedCred) + "). Put in a few more shifts on Jig-Jig Street, or toggle off 'Require Bed Cred' in F8 to skip the line. - MT";
+  }
+
+  public func SendJoyDeckUpgradeStatusText(player: wref<PlayerPuppet>) -> Void {
+    let text = this.BuildJoyDeckStatusMessage(player);
+    if NotEquals(text, "") {
+      this.SendMordeakText(text);
+    }
+  }
+
+  public func GetTierUnlockMordeakText(unlockedTier: Int32, bedCred: Int32) -> String {
+    switch unlockedTier {
+      case 2:
+        return "Word travels fast down Jig-Jig Street, valued client. Bed Cred " + IntToString(bedCred) + " logged — your Joy Deck is cleared for a Tier 2 (Uncommon) firmware flash. Drop by your favorite back-alley chop-doc to install the upgrade. Discretion guaranteed; warranty still void in six districts. - MT";
+      case 3:
+        return "High-friction performance noted, choom. Bed Cred " + IntToString(bedCred) + " puts you on our VIP roster — Tier 3 (Rare) Joy Deck hardware is now authorized. Slide into any trusted ripperdoc chair to get chipped up. Velvet Ropes and Heart Stopper don't install themselves. - MT";
+      case 4:
+        return "Platinum clientele only. Bed Cred " + IntToString(bedCred) + " verified — your Joy Deck is approved for Tier 4 (Epic) Joyware tuning. Book a chair at your local chop-doc (Fingers, Bucks, or Stadium) and upgrade your chrome. Keep the clientele smiling and the eddies flowing. - MT";
+      case 5:
+        return "Bed Cred " + IntToString(bedCred) + " — certified Night City legend. Your Joy Deck is cleared for our flagship Tier 5 (Legendary) Joyware Perfection build. Hit a ripperdoc to finish the install and unlock Negotiable Fate. You didn't just buy Mordeak chrome, choom — you're the brochure. - MT";
+      default:
+        return "Your Joy Deck is cleared for an upgrade at any supported Night City ripperdoc. Smooth operators don't leave firmware on the table. - MT";
+    }
+  }
+
+  public func GetTierReminderMordeakText(ownedTier: Int32, unlockedTier: Int32, bedCred: Int32) -> String {
+    return "Still running Tier " + IntToString(ownedTier) + " chrome on Bed Cred " + IntToString(bedCred) + ", valued client? You're cleared for a Tier " + IntToString(unlockedTier) + " Joy Deck upgrade — swing by any Night City chop-doc before your competition catches on. Smooth operators don't leave firmware on the table. - MT";
+  }
+
+  // Routes through NightlyNow Core phone SMS (Mordeak Technica contact) with native HUD fallback
+  public func SendMordeakText(message: String) -> Void {
+    LogChannel(n"JoyDeck", message);
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.SendMordeakSMS(message);
+      return;
+    }
+
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
+      return;
+    }
+
+    let msg: SimpleScreenMessage;
+    msg.isShown = true;
+    msg.duration = 8.0;
+    msg.message = "Mordeak Technica: " + message;
+    GameInstance.GetBlackboardSystem(this.GetGameInstance())
+      .Get(GetAllBlackboardDefs().UI_Notifications)
+      .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
   }
 
   private func CheckNewlyUnlockedJoyDeckLevels(oldBedCred: Int32, newBedCred: Int32) -> Void {
@@ -564,7 +922,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
   private func OnJoyDeckLevelUnlocked(joyDeckLevel: Int32) -> Void {
     let textMessage = this.GetMordeakTextForLevel(joyDeckLevel);
     LogChannel(n"JoyDeck", "MORDEAK TECHNICA [Lv." + IntToString(joyDeckLevel) + "]: " + textMessage);
-    this.ShowNotification("Mordeak Technica: " + textMessage);
+    this.SendMordeakText(textMessage);
   }
 
   // ============================================================================
@@ -632,4 +990,25 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
   public func GetUpgradeTiers() -> array<ref<JoyDeckUpgradeTier>> {
     return this.m_upgradeTiers;
   }
+}
+
+// ==============================================================================
+// CRAFTING / RIPPERDOC UPGRADE GATE FOR JOY DECK
+// Joy Deck MUST be upgraded at a ripperdoc, gated by Negotiable Affection
+// Bed Cred levels (T2: 2, T3: 4, T4: 7, T5: 10) unless bypassed in DVRCF settings.
+// ==============================================================================
+
+@wrapMethod(CraftingSystem)
+public final const func CanItemBeUpgraded(itemData: wref<gameItemData>) -> Bool {
+  let canUpgrade = wrappedMethod(itemData);
+  if !canUpgrade || !IsDefined(itemData) || !itemData.HasTag(n"JoyDeck") {
+    return canUpgrade;
+  }
+
+  let joyRipper = JoyDeckRipperSystem.Get(this.GetGameInstance());
+  if !IsDefined(joyRipper) {
+    return canUpgrade;
+  }
+
+  return joyRipper.CanPlayerUpgradeJoyDeckFromQuality(RPGManager.GetItemDataQuality(itemData));
 }
