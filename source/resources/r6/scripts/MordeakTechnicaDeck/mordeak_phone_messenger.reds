@@ -88,13 +88,32 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
     let senders = this.m_phoneSys.GetMordeakSenders();
     let count = ArraySize(texts);
 
+    let hasDeck = this.m_phoneSys.HasJoyDeck();
+    let joyPhase = this.m_phoneSys.GetJoyQuestPhase();
+
     if count == 0 {
-      messenger.AddMessage(
-        "Welcome to Mordeak Technica Joyware Support. Install our chrome and build your Bed Cred on Jig-Jig Street to unlock ripperdoc firmware upgrades. - MT",
-        MessageViewType.Received,
-        "Mordeak Technica",
-        false
-      );
+      if hasDeck {
+        messenger.AddMessage(
+          "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica",
+          MessageViewType.Received,
+          "Mordeak Technica",
+          false
+        );
+      } else if joyPhase == 3 {
+        messenger.AddMessage(
+          "Your package has arrived. Check your H10 apartment.",
+          MessageViewType.Received,
+          "Mordeak Technica",
+          false
+        );
+      } else {
+        messenger.AddMessage(
+          "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT",
+          MessageViewType.Received,
+          "Mordeak Technica",
+          false
+        );
+      }
     } else {
       let i = 0;
       while i < count {
@@ -106,7 +125,13 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
       }
     }
 
-    messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
+    if hasDeck {
+      messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
+    } else if joyPhase == 3 && !this.m_phoneSys.HasRepliedToJoyPhase(3) {
+      messenger.AddReply(3, "Got it. I'll swing by my H10 apartment and see what you left me.", false, true, true);
+    } else if joyPhase <= 2 && !this.m_phoneSys.HasRepliedToJoyPhase(2) {
+      messenger.AddReply(2, "Wait — how do you know where I live? What kind of gift are we talking about?", false, true, true);
+    }
     return true;
   }
 
@@ -115,7 +140,16 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
       return;
     }
 
-    let playerText = "Check my Joy Deck upgrade clearance.";
+    let playerText = "";
+    if replyId == 2 {
+      playerText = "Wait — how do you know where I live? What kind of gift are we talking about?";
+      this.m_phoneSys.MarkRepliedToJoyPhase(2);
+    } else if replyId == 3 {
+      playerText = "Got it. I'll swing by my H10 apartment and see what you left me.";
+      this.m_phoneSys.MarkRepliedToJoyPhase(3);
+    } else {
+      playerText = "Check my Joy Deck upgrade clearance.";
+    }
     this.m_phoneSys.AppendMordeakEntry(playerText, 1);
 
     if IsDefined(this.m_messenger) {
@@ -135,12 +169,21 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
       return;
     }
 
-    let replyText = this.m_phoneSys.BuildMordeakLiveStatusReply();
+    let replyText = "";
+    if replyId == 2 {
+      replyText = "Discretion is our specialty, V. Our courier is already en route to Megabuilding H10 — you'll get a ping the moment the drop is inside your apartment. - MT";
+    } else if replyId == 3 {
+      replyText = "Enjoy the hardware, valued customer. Let us know once you've unpacked it. - MT";
+    } else {
+      replyText = this.m_phoneSys.BuildMordeakLiveStatusReply();
+    }
     this.m_phoneSys.AppendMordeakEntry(replyText, 0);
 
     if IsDefined(this.m_messenger) {
       this.m_messenger.AddMessage(replyText, MessageViewType.Received, "Mordeak Technica", true);
-      this.m_messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
+      if this.m_phoneSys.HasJoyDeck() {
+        this.m_messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
+      }
     }
   }
 }
@@ -208,9 +251,12 @@ public class Echo09ContactHandler extends ContactHandler {
     let senders = this.m_phoneSys.GetEchoSenders();
     let count = ArraySize(texts);
 
+    let hasDeck = this.m_phoneSys.HasBlackDeck();
+    let blackPhase = this.m_phoneSys.GetBlackQuestPhase();
+
     if count == 0 {
       messenger.AddMessage(
-        "[ECHO-09]: Encrypted channel dormant. Complete prior Mordeak cyberdeck progression to establish contact.",
+        this.m_phoneSys.BuildEchoLiveStatusReply(),
         MessageViewType.Received,
         "ECHO-09",
         false
@@ -226,7 +272,27 @@ public class Echo09ContactHandler extends ContactHandler {
       }
     }
 
-    messenger.AddReply(1, "Resend current access point / target coordinates.", true, true, true);
+    if hasDeck {
+      if !this.m_phoneSys.HasRepliedToBlackPhase(7) {
+        messenger.AddReply(7, "Got the Black Deck. What exactly did I just jack into?", false, true, true);
+      } else {
+        messenger.AddReply(1, "Check my Black Deck upgrade clearance.", false, true, true);
+      }
+    } else if blackPhase == 8 && !this.m_phoneSys.HasRepliedToBlackPhase(8) {
+      messenger.AddReply(8, "Got your signal. Ping me once those files finish decoding.", false, true, true);
+    } else if blackPhase == 1 && !this.m_phoneSys.HasRepliedToBlackPhase(1) {
+      messenger.AddReply(11, "Who the hell are you — and why should I chase Vance's trace?", false, true, true);
+    } else if blackPhase == 2 && !this.m_phoneSys.HasRepliedToBlackPhase(2) {
+      messenger.AddReply(12, "Pulled the trace. Heading for Jig-Jig Street next.", false, true, true);
+    } else if blackPhase == 3 && !this.m_phoneSys.HasRepliedToBlackPhase(3) {
+      messenger.AddReply(13, "Got the packet dump. Santo Domingo substation, right?", false, true, true);
+    } else if blackPhase == 4 && !this.m_phoneSys.HasRepliedToBlackPhase(4) {
+      messenger.AddReply(14, "One hop left. Moving on Pacifica Coastview.", false, true, true);
+    } else if blackPhase == 5 && !this.m_phoneSys.HasRepliedToBlackPhase(5) {
+      messenger.AddReply(15, "Got the lock on Vance. Heading to Coastview Pier.", false, true, true);
+    } else if blackPhase == 6 && !this.m_phoneSys.HasRepliedToBlackPhase(6) {
+      messenger.AddReply(16, "Vance is flatlined. Grabbing the deck now.", false, true, true);
+    }
     return true;
   }
 
@@ -235,7 +301,44 @@ public class Echo09ContactHandler extends ContactHandler {
       return;
     }
 
-    let playerText = "Resend current access point / target coordinates.";
+    let playerText = "";
+    switch replyId {
+      case 8:
+        playerText = "Got your signal. Ping me once those files finish decoding.";
+        this.m_phoneSys.MarkRepliedToBlackPhase(8);
+        break;
+      case 11:
+        playerText = "Who the hell are you — and why should I chase Vance's trace?";
+        this.m_phoneSys.MarkRepliedToBlackPhase(1);
+        break;
+      case 12:
+        playerText = "Pulled the trace. Heading for Jig-Jig Street next.";
+        this.m_phoneSys.MarkRepliedToBlackPhase(2);
+        break;
+      case 13:
+        playerText = "Got the packet dump. Santo Domingo substation, right?";
+        this.m_phoneSys.MarkRepliedToBlackPhase(3);
+        break;
+      case 14:
+        playerText = "One hop left. Moving on Pacifica Coastview.";
+        this.m_phoneSys.MarkRepliedToBlackPhase(4);
+        break;
+      case 15:
+        playerText = "Got the lock on Vance. Heading to Coastview Pier.";
+        this.m_phoneSys.MarkRepliedToBlackPhase(5);
+        break;
+      case 16:
+        playerText = "Vance is flatlined. Grabbing the deck now.";
+        this.m_phoneSys.MarkRepliedToBlackPhase(6);
+        break;
+      case 7:
+        playerText = "Got the Black Deck. What exactly did I just jack into?";
+        this.m_phoneSys.MarkRepliedToBlackPhase(7);
+        break;
+      default:
+        playerText = "Check my Black Deck upgrade clearance.";
+        break;
+    }
     this.m_phoneSys.AppendEchoEntry(playerText, 1);
 
     if IsDefined(this.m_messenger) {
@@ -255,12 +358,43 @@ public class Echo09ContactHandler extends ContactHandler {
       return;
     }
 
-    let replyText = this.m_phoneSys.BuildEchoLiveStatusReply();
+    let replyText = "";
+    switch replyId {
+      case 8:
+        replyText = "[ECHO-09]: Acknowledged. Decryption routines remain active — I will transmit the first relay coordinates as soon as your neural headroom stabilizes.";
+        break;
+      case 11:
+        replyText = "[ECHO-09]: Names mean nothing beyond the Wall. Breach an access point at Kabuki Market and you'll see what Vance stole — and why you want it.";
+        break;
+      case 12:
+        replyText = "[ECHO-09]: Tyger Claws node won't hold you long. Breach an access point on Jig-Jig Street and feed me the dump.";
+        break;
+      case 13:
+        replyText = "[ECHO-09]: Confirmed. Vance's scav crew routed through Rancho Coronado Substation. Breach the relay there to narrow the lock.";
+        break;
+      case 14:
+        replyText = "[ECHO-09]: Final node sits along the Coastview strip outside Dogtown's wall. Crack it and I'll hand you Vance's exact position.";
+        break;
+      case 15:
+        replyText = "[ECHO-09]: Vance is running military-grade ICE. Put him down and pull the prototype off his body.";
+        break;
+      case 16:
+        replyText = "[ECHO-09]: Move fast, V — NetWatch sweepers will be on that pier any minute.";
+        break;
+      case 7:
+        replyText = "[ECHO-09]: Something NetWatch buried for a reason. Upgrade it through Tier 5 at any ripperdoc when your neural port can handle the strain — and watch the backlash.";
+        break;
+      default:
+        replyText = this.m_phoneSys.BuildBlackDeckOwnedStatusReply();
+        break;
+    }
     this.m_phoneSys.AppendEchoEntry(replyText, 0);
 
     if IsDefined(this.m_messenger) {
       this.m_messenger.AddMessage(replyText, MessageViewType.Received, "ECHO-09", true);
-      this.m_messenger.AddReply(1, "Resend current access point / target coordinates.", true, true, true);
+      if this.m_phoneSys.HasBlackDeck() {
+        this.m_messenger.AddReply(1, "Check my Black Deck upgrade clearance.", false, true, true);
+      }
     }
   }
 }
@@ -328,9 +462,12 @@ public class NixContactHandler extends ContactHandler {
     let senders = this.m_phoneSys.GetNixSenders();
     let count = ArraySize(texts);
 
+    let hasDeck = this.m_phoneSys.HasNetDeck();
+    let netPhase = this.m_phoneSys.GetNetQuestPhase();
+
     if count == 0 {
       messenger.AddMessage(
-        "[Nix]: Channel quiet, V. Finish your current Mordeak cyberdeck work and keep building your rep — I'll ping you when a job drops.",
+        this.m_phoneSys.BuildNixLiveStatusReply(),
         MessageViewType.Received,
         "Nix",
         false
@@ -346,7 +483,17 @@ public class NixContactHandler extends ContactHandler {
       }
     }
 
-    messenger.AddReply(1, "Resend Dark Relay coordinates / mission status.", true, true, true);
+    if hasDeck {
+      if !this.m_phoneSys.HasRepliedToNetPhase(4) {
+        messenger.AddReply(4, "Got the Net Deck slotted. Clean pull, Nix.", false, true, true);
+      }
+    } else if netPhase == 1 && !this.m_phoneSys.HasRepliedToNetPhase(1) {
+      messenger.AddReply(11, "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?", false, true, true);
+    } else if netPhase == 2 && !this.m_phoneSys.HasRepliedToNetPhase(2) {
+      messenger.AddReply(12, "NetWatch detail's dealt with. How do I get past their ICE?", false, true, true);
+    } else if netPhase == 3 && !this.m_phoneSys.HasRepliedToNetPhase(3) {
+      messenger.AddReply(13, "Locks popped. Grabbing the deck and daemons now.", false, true, true);
+    }
     return true;
   }
 
@@ -355,7 +502,25 @@ public class NixContactHandler extends ContactHandler {
       return;
     }
 
-    let playerText = "Resend Dark Relay coordinates / mission status.";
+    let playerText = "";
+    switch replyId {
+      case 11:
+        playerText = "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?";
+        this.m_phoneSys.MarkRepliedToNetPhase(1);
+        break;
+      case 12:
+        playerText = "NetWatch detail's dealt with. How do I get past their ICE?";
+        this.m_phoneSys.MarkRepliedToNetPhase(2);
+        break;
+      case 13:
+        playerText = "Locks popped. Grabbing the deck and daemons now.";
+        this.m_phoneSys.MarkRepliedToNetPhase(3);
+        break;
+      default:
+        playerText = "Got the Net Deck slotted. Clean pull, Nix.";
+        this.m_phoneSys.MarkRepliedToNetPhase(4);
+        break;
+    }
     this.m_phoneSys.AppendNixEntry(playerText, 1);
 
     if IsDefined(this.m_messenger) {
@@ -375,12 +540,25 @@ public class NixContactHandler extends ContactHandler {
       return;
     }
 
-    let replyText = this.m_phoneSys.BuildNixLiveStatusReply();
+    let replyText = "";
+    switch replyId {
+      case 11:
+        replyText = "[Nix]: Three-agent NetWatch field detail holding the relay warehouse. Drop 'em quiet or loud — your call — then crack their terminal to pop the main server rack.";
+        break;
+      case 12:
+        replyText = "[Nix]: Jack into any Access Point inside the Northside relay perimeter, or step right up to their marked relay terminal and let your personal link chew through the locks.";
+        break;
+      case 13:
+        replyText = "[Nix]: Grab everything out of that server rack and ghost before NetWatch traces the ping. Catch you on the net.";
+        break;
+      default:
+        replyText = "[Nix]: Told you it was worth the heat. Upgrade that chassis through Tier 5 at any ripperdoc when you're ready to run the whole grid.";
+        break;
+    }
     this.m_phoneSys.AppendNixEntry(replyText, 0);
 
     if IsDefined(this.m_messenger) {
       this.m_messenger.AddMessage(replyText, MessageViewType.Received, "Nix", true);
-      this.m_messenger.AddReply(1, "Resend Dark Relay coordinates / mission status.", true, true, true);
     }
   }
 }
@@ -670,8 +848,257 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   }
 
   // ============================================================================
-  // CONTACT UNLOCK STATE (Hidden in phone book until first message received)
+  // CONTACT UNLOCK & CONVERSATION STATE
   // ============================================================================
+
+  public func HasJoyDeck() -> Bool {
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      if quests.GetFact(n"mordeak_joy_deck_unlocked") > 0 || quests.GetFact(n"mordeak_qc_phase") >= 4 {
+        return true;
+      }
+    }
+
+    let player = GetPlayer(game);
+    let ts = GameInstance.GetTransactionSystem(game);
+    if IsDefined(player) && IsDefined(ts) {
+      let owned: array<wref<gameItemData>>;
+      ts.GetItemListByTag(player, n"JoyDeck", owned);
+      if ArraySize(owned) > 0 {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public func GetJoyQuestPhase() -> Int32 {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    return IsDefined(quests) ? quests.GetFact(n"mordeak_qc_phase") : 0;
+  }
+
+  public func HasRepliedToJoyPhase(phase: Int32) -> Bool {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return false;
+    }
+    if phase == 2 {
+      return quests.GetFact(n"mordeak_mt_replied_phase2") > 0;
+    }
+    if phase == 3 {
+      return quests.GetFact(n"mordeak_mt_replied_phase3") > 0;
+    }
+    return false;
+  }
+
+  public func MarkRepliedToJoyPhase(phase: Int32) -> Void {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return;
+    }
+    if phase == 2 {
+      quests.SetFact(n"mordeak_mt_replied_phase2", 1);
+    } else if phase == 3 {
+      quests.SetFact(n"mordeak_mt_replied_phase3", 1);
+    }
+  }
+
+  public func GetBlackQuestPhase() -> Int32 {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    return IsDefined(quests) ? quests.GetFact(n"mordeak_bd_quest_phase") : 0;
+  }
+
+  public func HasNetDeck() -> Bool {
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      if quests.GetFact(n"mordeak_net_deck_unlocked") > 0 || quests.GetFact(n"mordeak_nd_quest_phase") >= 4 {
+        return true;
+      }
+    }
+
+    let player = GetPlayer(game);
+    let ts = GameInstance.GetTransactionSystem(game);
+    if IsDefined(player) && IsDefined(ts) {
+      let owned: array<wref<gameItemData>>;
+      ts.GetItemListByTag(player, n"NetDeck", owned);
+      if ArraySize(owned) > 0 {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public func GetNetQuestPhase() -> Int32 {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    return IsDefined(quests) ? quests.GetFact(n"mordeak_nd_quest_phase") : 0;
+  }
+
+  public func HasRepliedToNetPhase(phase: Int32) -> Bool {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return false;
+    }
+    switch phase {
+      case 1: return quests.GetFact(n"mordeak_nix_replied_p1") > 0;
+      case 2: return quests.GetFact(n"mordeak_nix_replied_p2") > 0;
+      case 3: return quests.GetFact(n"mordeak_nix_replied_p3") > 0;
+      case 4: return quests.GetFact(n"mordeak_nix_replied_p4") > 0;
+      default: return false;
+    }
+  }
+
+  public func MarkRepliedToNetPhase(phase: Int32) -> Void {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return;
+    }
+    switch phase {
+      case 1: quests.SetFact(n"mordeak_nix_replied_p1", 1); break;
+      case 2: quests.SetFact(n"mordeak_nix_replied_p2", 1); break;
+      case 3: quests.SetFact(n"mordeak_nix_replied_p3", 1); break;
+      case 4: quests.SetFact(n"mordeak_nix_replied_p4", 1); break;
+    }
+  }
+
+  public func HasBlackDeck() -> Bool {
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      if quests.GetFact(n"mordeak_black_deck_unlocked") > 0 || quests.GetFact(n"mordeak_bd_quest_phase") == 7 {
+        return true;
+      }
+    }
+
+    let player = GetPlayer(game);
+    let ts = GameInstance.GetTransactionSystem(game);
+    if IsDefined(player) && IsDefined(ts) {
+      let owned: array<wref<gameItemData>>;
+      ts.GetItemListByTag(player, n"BlackDeck", owned);
+      if ArraySize(owned) > 0 {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public func HasRepliedToBlackPhase(phase: Int32) -> Bool {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return false;
+    }
+    switch phase {
+      case 1: return quests.GetFact(n"mordeak_echo_replied_p1") > 0;
+      case 2: return quests.GetFact(n"mordeak_echo_replied_p2") > 0;
+      case 3: return quests.GetFact(n"mordeak_echo_replied_p3") > 0;
+      case 4: return quests.GetFact(n"mordeak_echo_replied_p4") > 0;
+      case 5: return quests.GetFact(n"mordeak_echo_replied_p5") > 0;
+      case 6: return quests.GetFact(n"mordeak_echo_replied_p6") > 0;
+      case 7: return quests.GetFact(n"mordeak_echo_replied_p7") > 0;
+      case 8: return quests.GetFact(n"mordeak_echo_replied_decoding") > 0;
+      default: return false;
+    }
+  }
+
+  public func MarkRepliedToBlackPhase(phase: Int32) -> Void {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return;
+    }
+    switch phase {
+      case 1: quests.SetFact(n"mordeak_echo_replied_p1", 1); break;
+      case 2: quests.SetFact(n"mordeak_echo_replied_p2", 1); break;
+      case 3: quests.SetFact(n"mordeak_echo_replied_p3", 1); break;
+      case 4: quests.SetFact(n"mordeak_echo_replied_p4", 1); break;
+      case 5: quests.SetFact(n"mordeak_echo_replied_p5", 1); break;
+      case 6: quests.SetFact(n"mordeak_echo_replied_p6", 1); break;
+      case 7: quests.SetFact(n"mordeak_echo_replied_p7", 1); break;
+      case 8: quests.SetFact(n"mordeak_echo_replied_decoding", 1); break;
+    }
+  }
+
+  private func GetHighestOwnedDeckTier(tag: CName) -> Int32 {
+    let game = this.GetGameInstance();
+    let player = GetPlayer(game);
+    let ts = GameInstance.GetTransactionSystem(game);
+    if !IsDefined(player) || !IsDefined(ts) {
+      return 0;
+    }
+
+    let owned: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, tag, owned);
+    let best = 0;
+    let i = 0;
+    while i < ArraySize(owned) {
+      let tier = this.QualityToTier(RPGManager.GetItemDataQuality(owned[i]));
+      if tier > best {
+        best = tier;
+      }
+      i += 1;
+    }
+    return best;
+  }
+
+  private func QualityToTier(quality: gamedataQuality) -> Int32 {
+    switch quality {
+      case gamedataQuality.Common:
+      case gamedataQuality.CommonPlus:
+        return 1;
+      case gamedataQuality.Uncommon:
+      case gamedataQuality.UncommonPlus:
+        return 2;
+      case gamedataQuality.Rare:
+      case gamedataQuality.RarePlus:
+        return 3;
+      case gamedataQuality.Epic:
+      case gamedataQuality.EpicPlus:
+        return 4;
+      case gamedataQuality.Legendary:
+      case gamedataQuality.LegendaryPlus:
+      case gamedataQuality.LegendaryPlusPlus:
+        return 5;
+      default:
+        return 1;
+    }
+  }
+
+  public func BuildBlackDeckOwnedStatusReply() -> String {
+    let tier = this.GetHighestOwnedDeckTier(n"BlackDeck");
+    if tier >= 5 {
+      return "[ECHO-09]: Tier 5 (Legendary) Black Deck verified. THE BLACKWALL protocol is fully unshackled — tread carefully, V.";
+    }
+    if tier <= 0 {
+      return "[ECHO-09]: Black Deck hardware not detected in active inventory. Retrieve it from stash before attempting ripperdoc upgrades.";
+    }
+
+    let nextTier = tier + 1;
+    let reqLvl = 40;
+    let reqCred = 30;
+    let costLabel = "3x";
+    if nextTier == 3 {
+      reqLvl = 45; reqCred = 38; costLabel = "4x";
+    } else if nextTier == 4 {
+      reqLvl = 50; reqCred = 45; costLabel = "5x";
+    } else if nextTier == 5 {
+      reqLvl = 55; reqCred = 50; costLabel = "6x";
+    }
+
+    let game = this.GetGameInstance();
+    let player = GetPlayer(game);
+    let stats = GameInstance.GetStatsSystem(game);
+    let curLvl = 1;
+    let curCred = 1;
+    if IsDefined(player) && IsDefined(stats) {
+      let statsID = Cast<StatsObjectID>(player.GetEntityID());
+      curLvl = Cast<Int32>(stats.GetStatValue(statsID, gamedataStatType.Level));
+      curCred = Cast<Int32>(stats.GetStatValue(statsID, gamedataStatType.StreetCred));
+    }
+
+    if curLvl >= reqLvl && curCred >= reqCred {
+      return "[ECHO-09]: Tier " + IntToString(tier) + " Black Deck cleared for Tier " + IntToString(nextTier) + " ripperdoc upgrade (Lv." + IntToString(curLvl) + "/" + IntToString(reqLvl) + ", Street Cred " + IntToString(curCred) + "/" + IntToString(reqCred) + ", " + costLabel + " component cost).";
+    }
+    return "[ECHO-09]: Tier " + IntToString(tier) + " Black Deck requires Level " + IntToString(reqLvl) + " (Current: " + IntToString(curLvl) + ") and Street Cred " + IntToString(reqCred) + " (Current: " + IntToString(curCred) + ") for Tier " + IntToString(nextTier) + " ripperdoc upgrade (" + costLabel + " component cost).";
+  }
 
   private func IsContactUnlocked(contactHash: Int32) -> Bool {
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
