@@ -15,6 +15,9 @@ import MordeakTechnica.Settings.*
 public class QuickHackData {
   public let name: String;
   public let actionName: CName;
+  public let actionNameT3: CName;
+  public let actionNameT4: CName;
+  public let actionNameT5: CName;
   public let cost: Float;
   public let minLevel: Int32;
   public let cooldown: Float;
@@ -23,14 +26,14 @@ public class QuickHackData {
 public class MordeakQHRemoveStatModsCallback extends DelayCallback {
   private let m_game: GameInstance;
   private let m_entityID: EntityID;
-  private let m_modifiers: array<ref<gameStatModifierData_Deprecated>>;
+  private let m_modifiers: array<ref<gameStatModifierData>>;
 
-  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData_Deprecated>>) -> ref<MordeakQHRemoveStatModsCallback> {
-    let cb = new MordeakQHRemoveStatModsCallback();
-    cb.m_game = game;
-    cb.m_entityID = entityID;
-    cb.m_modifiers = modifiers;
-    return cb;
+  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData>>) -> ref<MordeakQHRemoveStatModsCallback> {
+    let callback = new MordeakQHRemoveStatModsCallback();
+    callback.m_game = game;
+    callback.m_entityID = entityID;
+    callback.m_modifiers = modifiers;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -70,24 +73,36 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
   }
 
   private func Initialize() -> Void {
-    this.RegisterQuickHack("SkimLedger", n"Mordeak_SkimLedger", 2.0, 15, 45.0);
-    this.RegisterQuickHack("DollhouseLoop", n"Mordeak_DollhouseLoop", 3.0, 18, 60.0);
-    this.RegisterQuickHack("FrictionBurn", n"Mordeak_FrictionBurn", 4.0, 20, 50.0);
-    this.RegisterQuickHack("DeadZonePing", n"Mordeak_DeadZonePing", 2.0, 16, 55.0);
-    this.RegisterQuickHack("BadBatch", n"Mordeak_BadBatch", 4.0, 22, 65.0);
-    this.RegisterQuickHack("AlibiSpoof", n"Mordeak_AlibiSpoof", 5.0, 25, 90.0);
-    this.RegisterQuickHack("BlackoutTab", n"Mordeak_BlackoutTab", 6.0, 25, 120.0);
-    this.RegisterQuickHack("ChromeTax", n"Mordeak_ChromeTax", 3.0, 21, 70.0);
-    this.RegisterQuickHack("PhantomPulse", n"Mordeak_PhantomPulse", 1.0, 12, 40.0);
-    this.RegisterQuickHack("SiphonCharge", n"Mordeak_SiphonCharge", 2.0, 17, 55.0);
-    this.RegisterQuickHack("BlackMarketSpoof", n"Mordeak_BlackMarketSpoof", 3.0, 19, 50.0);
-    this.RegisterQuickHack("VelvetLocking", n"Mordeak_VelvetLocking", 4.0, 23, 75.0);
+    this.RegisterQuickHack("SkimLedger", n"Mordeak_SkimLedger", n"Mordeak_SkimLedger_T3", n"Mordeak_SkimLedger_T4", n"Mordeak_SkimLedger_T5", 2.0, 15, 45.0);
+    this.RegisterQuickHack("DollhouseLoop", n"Mordeak_DollhouseLoop", n"Mordeak_DollhouseLoop_T3", n"Mordeak_DollhouseLoop_T4", n"Mordeak_DollhouseLoop_T5", 3.0, 18, 60.0);
+    this.RegisterQuickHack("FrictionBurn", n"Mordeak_FrictionBurn", n"Mordeak_FrictionBurn_T3", n"Mordeak_FrictionBurn_T4", n"Mordeak_FrictionBurn_T5", 4.0, 20, 50.0);
+    this.RegisterQuickHack("DeadZonePing", n"Mordeak_DeadZonePing", n"Mordeak_DeadZonePing_T3", n"Mordeak_DeadZonePing_T4", n"Mordeak_DeadZonePing_T5", 2.0, 16, 55.0);
+    this.RegisterQuickHack("BadBatch", n"Mordeak_BadBatch", n"Mordeak_BadBatch_T3", n"Mordeak_BadBatch_T4", n"Mordeak_BadBatch_T5", 4.0, 22, 65.0);
+    this.RegisterQuickHack("AlibiSpoof", n"Mordeak_AlibiSpoof", n"Mordeak_AlibiSpoof_T3", n"Mordeak_AlibiSpoof_T4", n"Mordeak_AlibiSpoof_T5", 5.0, 25, 90.0);
+    this.RegisterQuickHack("BlackoutTab", n"Mordeak_BlackoutTab", n"Mordeak_BlackoutTab_T3", n"Mordeak_BlackoutTab_T4", n"Mordeak_BlackoutTab_T5", 6.0, 25, 120.0);
+    this.RegisterQuickHack("ChromeTax", n"Mordeak_ChromeTax", n"Mordeak_ChromeTax_T3", n"Mordeak_ChromeTax_T4", n"Mordeak_ChromeTax_T5", 3.0, 21, 70.0);
+    this.RegisterQuickHack("PhantomPulse", n"Mordeak_PhantomPulse", n"Mordeak_PhantomPulse_T3", n"Mordeak_PhantomPulse_T4", n"Mordeak_PhantomPulse_T5", 1.0, 12, 40.0);
+    this.RegisterQuickHack("SiphonCharge", n"Mordeak_SiphonCharge", n"Mordeak_SiphonCharge_T3", n"Mordeak_SiphonCharge_T4", n"Mordeak_SiphonCharge_T5", 2.0, 17, 55.0);
+    this.RegisterQuickHack("BlackMarketSpoof", n"Mordeak_BlackMarketSpoof", n"Mordeak_BlackMarketSpoof_T3", n"Mordeak_BlackMarketSpoof_T4", n"Mordeak_BlackMarketSpoof_T5", 3.0, 19, 50.0);
+    this.RegisterQuickHack("VelvetLocking", n"Mordeak_VelvetLocking", n"Mordeak_VelvetLocking_T3", n"Mordeak_VelvetLocking_T4", n"Mordeak_VelvetLocking_T5", 4.0, 23, 75.0);
   }
 
-  private func RegisterQuickHack(name: String, actionName: CName, cost: Float, minLevel: Int32, cooldown: Float) -> Void {
+  private func RegisterQuickHack(
+    name: String,
+    actionName: CName,
+    actionNameT3: CName,
+    actionNameT4: CName,
+    actionNameT5: CName,
+    cost: Float,
+    minLevel: Int32,
+    cooldown: Float
+  ) -> Void {
     let data = new QuickHackData();
     data.name = name;
     data.actionName = actionName;
+    data.actionNameT3 = actionNameT3;
+    data.actionNameT4 = actionNameT4;
+    data.actionNameT5 = actionNameT5;
     data.cost = cost;
     data.minLevel = minLevel;
     data.cooldown = cooldown;
@@ -112,12 +127,37 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
   public func GetQuickHackByActionName(actionName: CName) -> ref<QuickHackData> {
     let i = 0;
     while i < ArraySize(this.m_quickhacks) {
-      if Equals(this.m_quickhacks[i].actionName, actionName) {
-        return this.m_quickhacks[i];
+      let qh = this.m_quickhacks[i];
+      if Equals(qh.actionName, actionName)
+        || Equals(qh.actionNameT3, actionName)
+        || Equals(qh.actionNameT4, actionName)
+        || Equals(qh.actionNameT5, actionName) {
+        return qh;
       }
       i += 1;
     }
     return null;
+  }
+
+  public func GetQuickHackTierForActionName(actionName: CName) -> Int32 {
+    let i = 0;
+    while i < ArraySize(this.m_quickhacks) {
+      let qh = this.m_quickhacks[i];
+      if Equals(qh.actionName, actionName) {
+        return 2;
+      }
+      if Equals(qh.actionNameT3, actionName) {
+        return 3;
+      }
+      if Equals(qh.actionNameT4, actionName) {
+        return 4;
+      }
+      if Equals(qh.actionNameT5, actionName) {
+        return 5;
+      }
+      i += 1;
+    }
+    return 2;
   }
 
   public func CanExecute(player: wref<PlayerPuppet>, quickhackName: String) -> Bool {
@@ -144,23 +184,24 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     return level >= qh.minLevel && ram >= qh.cost;
   }
 
-  // Called automatically when any Mordeak quickhack finishes uploading via native scanner
+  // Called automatically when any Mordeak quickhack (Tier 2-5) finishes uploading via native scanner
   public func HandleNativeQuickHackAction(player: wref<PlayerPuppet>, target: wref<NPCPuppet>, actionName: CName) -> Bool {
     let qh = this.GetQuickHackByActionName(actionName);
     if !IsDefined(qh) {
       return false;
     }
-    return this.ExecuteQuickHackPayload(player, target, qh.name);
+    let tier = this.GetQuickHackTierForActionName(actionName);
+    return this.ExecuteQuickHackPayload(player, target, qh.name, tier);
   }
 
-  // Direct API entry point (checks requirements & consumes RAM)
+  // Direct API entry point (checks requirements & consumes RAM; defaults to Tier 3)
   public func ExecuteQuickHack(player: wref<PlayerPuppet>, target: wref<NPCPuppet>, quickhackName: String) -> Bool {
     if !this.CanExecute(player, quickhackName) {
       return false;
     }
 
     let qh = this.GetQuickHackByName(quickhackName);
-    let success = this.ExecuteQuickHackPayload(player, target, quickhackName);
+    let success = this.ExecuteQuickHackPayload(player, target, quickhackName, 3);
     if success && IsDefined(qh) {
       let settings = MordeakDeckSettings.Get(this.GetGameInstance());
       if !IsDefined(settings) || settings.enforceRequirements {
@@ -170,7 +211,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     return success;
   }
 
-  private func ExecuteQuickHackPayload(player: wref<PlayerPuppet>, target: wref<NPCPuppet>, quickhackName: String) -> Bool {
+  private func ExecuteQuickHackPayload(player: wref<PlayerPuppet>, target: wref<NPCPuppet>, quickhackName: String, tier: Int32) -> Bool {
     if !IsDefined(player) {
       return false;
     }
@@ -182,45 +223,49 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 
     switch quickhackName {
       case "SkimLedger":
-        return this.ExecuteSkimLedger(target, player);
+        return this.ExecuteSkimLedger(target, player, tier);
       case "DollhouseLoop":
-        return this.ExecuteDollhouseLoop(target, player);
+        return this.ExecuteDollhouseLoop(target, player, tier);
       case "FrictionBurn":
-        return this.ExecuteFrictionBurn(target, player);
+        return this.ExecuteFrictionBurn(target, player, tier);
       case "DeadZonePing":
-        return this.ExecuteDeadZonePing(player);
+        return this.ExecuteDeadZonePing(player, tier);
       case "BadBatch":
-        return this.ExecuteBadBatch(target, player);
+        return this.ExecuteBadBatch(target, player, tier);
       case "AlibiSpoof":
-        return this.ExecuteAlibiSpoof(player);
+        return this.ExecuteAlibiSpoof(player, tier);
       case "BlackoutTab":
-        return this.ExecuteBlackoutTab(target, player);
+        return this.ExecuteBlackoutTab(target, player, tier);
       case "ChromeTax":
-        return this.ExecuteChromeTax(target, player);
+        return this.ExecuteChromeTax(target, player, tier);
       case "PhantomPulse":
-        return this.ExecutePhantomPulse(target, player);
+        return this.ExecutePhantomPulse(target, player, tier);
       case "SiphonCharge":
-        return this.ExecuteSiphonCharge(target, player);
+        return this.ExecuteSiphonCharge(target, player, tier);
       case "BlackMarketSpoof":
-        return this.ExecuteBlackMarketSpoof(target, player);
+        return this.ExecuteBlackMarketSpoof(target, player, tier);
       case "VelvetLocking":
-        return this.ExecuteVelvetLocking(target, player);
+        return this.ExecuteVelvetLocking(target, player, tier);
     }
     return false;
   }
 
   // ============================================================================
-  // 12 CUSTOM QUICKHACK IMPLEMENTATIONS
+  // 12 CUSTOM QUICKHACK IMPLEMENTATIONS (Scaled by Tier 2 / 3 / 4 / 5)
   // ============================================================================
 
-  // 1. SKIM LEDGER: Silently siphons 35% of target's scaled wealth (+50% with VelvetTouch)
-  private func ExecuteSkimLedger(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 1. SKIM LEDGER: Silently siphons 25%/35%/45%/55% of target's scaled wealth (+50% with VelvetTouch)
+  private func ExecuteSkimLedger(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
 
     let targetWealth = this.EstimateNPCWealth(target);
-    let ratio = TweakDBInterface.GetFloat(t"MordeakTechnica.QuickHacks.SkimLedger.siphonRatio", 0.35);
+    let baseRatio = TweakDBInterface.GetFloat(t"MordeakTechnica.QuickHacks.SkimLedger.siphonRatio", 0.35);
+    let ratio = baseRatio + (Cast<Float>(tier - 3) * 0.10);
+    if ratio < 0.20 {
+      ratio = 0.20;
+    }
     let siphonAmount = Cast<Int32>(Cast<Float>(targetWealth) * ratio);
     if siphonAmount < 50 {
       siphonAmount = 50;
@@ -237,8 +282,8 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     return true;
   }
 
-  // 2. DOLLHOUSE LOOP: Memory Wipe + Blind + Cripple Movement (NeverLock: stealth damage boost)
-  private func ExecuteDollhouseLoop(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 2. DOLLHOUSE LOOP: Memory Wipe + Blind + Cripple Movement (T4+: +Weapon Glitch; NeverLock: 10s-25s cloak)
+  private func ExecuteDollhouseLoop(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
@@ -246,19 +291,23 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipe");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
+    if tier >= 4 {
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.WeaponMalfunction");
+    }
     NPCPuppet.ChangeHighLevelState(target, gamedataNPCHighLevelState.Relaxed);
 
     if this.PlayerHasCyberware(player, "NeverLock", n"mordeak_cw_neverlock") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let dur = 10.0 + (Cast<Float>(tier - 2) * 5.0);
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.35));
-      ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 5.0));
-      this.ApplyTimedStatModifiers(player, mods, 15.0);
+      ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 3.0 + Cast<Float>(tier - 2)));
+      this.ApplyTimedStatModifiers(player, mods, dur);
     }
     return true;
   }
 
-  // 3. FRICTION BURN: Thermal + Chemical DoT + Weapon Glitch (RawDog: elemental immunity)
-  private func ExecuteFrictionBurn(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 3. FRICTION BURN: Thermal + Chemical DoT + Weapon Glitch (T4+: +Overload; RawDog: 6s-12s elemental immunity)
+  private func ExecuteFrictionBurn(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
@@ -266,52 +315,58 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Overheat");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Poisoned");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.WeaponMalfunction");
+    if tier >= 4 {
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Overload");
+    }
 
     if this.PlayerHasCyberware(player, "RawDog", n"mordeak_cw_rawdog") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let dur = 6.0 + (Cast<Float>(tier - 2) * 2.0);
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.ThermalResistance, gameStatModifierType.Additive, 100.0));
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.ChemicalResistance, gameStatModifierType.Additive, 100.0));
-      this.ApplyTimedStatModifiers(player, mods, 8.0);
+      this.ApplyTimedStatModifiers(player, mods, dur);
     }
     return true;
   }
 
-  // 4. DEAD-ZONE PING: Pings NPCs & devices (30m, 45m with NeverLock) + hides from cameras 10s
-  private func ExecuteDeadZonePing(player: wref<PlayerPuppet>) -> Bool {
-    let range = 30.0;
+  // 4. DEAD-ZONE PING: Pings NPCs & devices (24m/30m/38m/48m, 1.5x with NeverLock) + camera cloak (8s-16s)
+  private func ExecuteDeadZonePing(player: wref<PlayerPuppet>, tier: Int32) -> Bool {
+    let range = 24.0 + (Cast<Float>(tier - 2) * 8.0);
     if this.PlayerHasCyberware(player, "NeverLock", n"mordeak_cw_neverlock") {
       let mult = TweakDBInterface.GetFloat(t"MordeakTechnica.QuickHacks.DeadZonePing.synergyRadiusMultiplier", 1.5);
       range = range * mult;
     }
 
-    let npcs = this.GetNearbyNPCs(player, range, 24);
+    let maxTargets = 16 + ((tier - 2) * 4);
+    let npcs = this.GetNearbyNPCs(player, range, maxTargets);
     let i = 0;
     while i < ArraySize(npcs) {
       StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.Ping");
       i += 1;
     }
 
-    let devices = this.GetNearbyDevices(player, range, 24);
+    let devices = this.GetNearbyDevices(player, range, maxTargets);
     let j = 0;
     while j < ArraySize(devices) {
       StatusEffectHelper.ApplyStatusEffect(devices[j], t"BaseStatusEffect.Ping");
       j += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let cloakDur = 8.0 + (Cast<Float>(tier - 2) * 2.5);
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.15));
-    this.ApplyTimedStatModifiers(player, mods, 10.0);
+    this.ApplyTimedStatModifiers(player, mods, cloakDur);
     return true;
   }
 
-  // 5. BAD BATCH: Spreads Blind + Weapon Glitch + Contagion within 6m (SmoothSkin/RawDog: speed + stamina)
-  private func ExecuteBadBatch(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 5. BAD BATCH: Spreads Blind + Weapon Glitch + Contagion (5m/6.5m/8m/10m, 4/6/8/10 targets)
+  private func ExecuteBadBatch(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
 
-    let radius = TweakDBInterface.GetFloat(t"MordeakTechnica.QuickHacks.BadBatch.spreadRadius", 6.0);
-    let maxTargets = TweakDBInterface.GetInt(t"MordeakTechnica.QuickHacks.BadBatch.maxTargets", 8);
+    let radius = 5.0 + (Cast<Float>(tier - 2) * 1.6);
+    let maxTargets = 4 + ((tier - 2) * 2);
     let origin = target.GetWorldPosition();
 
     // Always hit primary target
@@ -335,20 +390,21 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 
     if this.PlayerHasCyberware(player, "SmoothSkin", n"mordeak_cw_smoothskin")
       || this.PlayerHasCyberware(player, "RawDog", n"mordeak_cw_rawdog") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MaxSpeed, gameStatModifierType.Multiplier, 1.25));
-      this.ApplyTimedStatModifiers(player, mods, 8.0);
+      this.ApplyTimedStatModifiers(player, mods, 6.0 + (Cast<Float>(tier - 2) * 2.0));
       this.ModifyStatPool(player, gamedataStatPoolType.Stamina, Cast<Float>(affectedCount) * 15.0, true);
     }
     return true;
   }
 
-  // 6. ALIBI SPOOF: Halts active netrunner trace + drops nearby enemies out of combat
-  private func ExecuteAlibiSpoof(player: wref<PlayerPuppet>) -> Bool {
+  // 6. ALIBI SPOOF: Halts active netrunner trace + resets enemies in 30m/40m/50m/65m
+  private func ExecuteAlibiSpoof(player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
 
     let hasNeverLock = this.PlayerHasCyberware(player, "NeverLock", n"mordeak_cw_neverlock");
-    let nearby = this.GetNearbyNPCs(player, 50.0, 24);
+    let radius = 30.0 + (Cast<Float>(tier - 2) * 11.5);
+    let nearby = this.GetNearbyNPCs(player, radius, 16 + ((tier - 2) * 4));
     let i = 0;
     while i < ArraySize(nearby) {
       if !nearby[i].IsBoss() {
@@ -361,14 +417,14 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       i += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.20));
-    this.ApplyTimedStatModifiers(player, mods, 10.0);
+    this.ApplyTimedStatModifiers(player, mods, 8.0 + (Cast<Float>(tier - 2) * 2.5));
     return true;
   }
 
-  // 7. BLACKOUT TAB: Non-lethal memory-wiped knockout (excludes bosses; VelvetTouch stealth bonus)
-  private func ExecuteBlackoutTab(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 7. BLACKOUT TAB: Non-lethal memory-wiped knockout (T5: also clears active trace; VelvetTouch: 10s-25s cloak)
+  private func ExecuteBlackoutTab(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) || target.IsBoss() {
       return false;
     }
@@ -377,16 +433,20 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     NPCPuppet.ChangeHighLevelState(target, gamedataNPCHighLevelState.Relaxed);
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Unconscious");
 
+    if tier >= 5 {
+      StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+    }
+
     if this.PlayerHasCyberware(player, "VelvetTouch", n"mordeak_cw_velvettouch") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.35));
-      this.ApplyTimedStatModifiers(player, mods, 15.0);
+      this.ApplyTimedStatModifiers(player, mods, 10.0 + (Cast<Float>(tier - 2) * 5.0));
     }
     return true;
   }
 
-  // 8. CHROME TAX: Disables enemy cyberware + grants bonus components (2x combo with SkimLedger)
-  private func ExecuteChromeTax(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 8. CHROME TAX: Disables enemy cyberware + tiered components (1-4x, doubled on SkimLedger combo + scaled Eddies)
+  private func ExecuteChromeTax(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
@@ -394,21 +454,35 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.CyberwareMalfunction");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
 
-    let isCombo = target.GetEntityID() == this.m_lastSkimmedTargetID;
-    let componentQty = isCombo ? 4 : 2;
+    let isCombo = Equals(target.GetEntityID(), this.m_lastSkimmedTargetID);
+    let baseQty = tier - 1;
+    if baseQty < 1 {
+      baseQty = 1;
+    }
+    let componentQty = isCombo ? baseQty * 2 : baseQty;
+
+    let matID = t"Items.UncommonMaterial1";
+    if tier == 3 {
+      matID = t"Items.RareMaterial1";
+    } else if tier == 4 {
+      matID = t"Items.EpicMaterial1";
+    } else if tier >= 5 {
+      matID = t"Items.LegendaryMaterial1";
+    }
 
     let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
     if IsDefined(ts) {
-      ts.GiveItem(player, ItemID.FromTDBID(t"Items.EpicMaterial1"), componentQty);
+      ts.GiveItem(player, ItemID.FromTDBID(matID), componentQty);
       if isCombo {
-        ts.GiveItem(player, MarketSystem.Money(), 400);
+        let comboEddies = 200 + ((tier - 2) * 150);
+        ts.GiveItem(player, MarketSystem.Money(), comboEddies);
       }
     }
     return true;
   }
 
-  // 9. PHANTOM PULSE: Auditory panic distraction (NeverLock: spreads to up to 5 nearby enemies)
-  private func ExecutePhantomPulse(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 9. PHANTOM PULSE: Auditory panic distraction (NeverLock: spreads to 3/5/7/9 enemies in 8m-16m)
+  private func ExecutePhantomPulse(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
@@ -417,7 +491,9 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     NPCPuppet.ChangeHighLevelState(target, gamedataNPCHighLevelState.Relaxed);
 
     if this.PlayerHasCyberware(player, "NeverLock", n"mordeak_cw_neverlock") {
-      let nearby = this.GetNearbyNPCs(player, 10.0, 5);
+      let range = 8.0 + (Cast<Float>(tier - 2) * 2.5);
+      let maxTargets = 3 + ((tier - 2) * 2);
+      let nearby = this.GetNearbyNPCs(player, range, maxTargets);
       let i = 0;
       while i < ArraySize(nearby) {
         if nearby[i].GetEntityID() != target.GetEntityID() && !nearby[i].IsBoss() {
@@ -430,58 +506,64 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     return true;
   }
 
-  // 10. SIPHON CHARGE: Drains target stamina/weapon, restores +4 RAM & +20% HP (RawDog: +30% melee)
-  private func ExecuteSiphonCharge(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 10. SIPHON CHARGE: Drains stamina/weapon, restores 2/3/4/5 RAM & 12%/16%/20%/25% HP (RawDog: melee boost)
+  private func ExecuteSiphonCharge(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
 
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.WeaponMalfunction");
-    this.ModifyStatPool(target, gamedataStatPoolType.Stamina, -35.0, true);
+    this.ModifyStatPool(target, gamedataStatPoolType.Stamina, -25.0 - (Cast<Float>(tier - 2) * 8.0), true);
 
-    let restoreRam = Cast<Float>(TweakDBInterface.GetInt(t"MordeakTechnica.QuickHacks.SiphonCharge.restoreRam", 4));
-    let restoreHpPct = TweakDBInterface.GetFloat(t"MordeakTechnica.QuickHacks.SiphonCharge.restoreHealthRatio", 0.20) * 100.0;
+    let restoreRam = Cast<Float>(tier);
+    let restoreHpPct = 12.0 + (Cast<Float>(tier - 2) * 4.5);
     this.ModifyStatPool(player, gamedataStatPoolType.Memory, restoreRam, false);
     this.ModifyStatPool(player, gamedataStatPoolType.Health, restoreHpPct, true);
 
     if this.PlayerHasCyberware(player, "RawDog", n"mordeak_cw_rawdog") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
-      ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Strength, gameStatModifierType.Additive, 4.0));
-      this.ApplyTimedStatModifiers(player, mods, 10.0);
+      let mods: array<ref<gameStatModifierData>>;
+      ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Strength, gameStatModifierType.Additive, 2.0 + Cast<Float>(tier - 1)));
+      this.ApplyTimedStatModifiers(player, mods, 8.0 + (Cast<Float>(tier - 2) * 2.0));
     }
     return true;
   }
 
-  // 11. BLACK-MARKET SPOOF: Flags target hostile to all local factions (Madness; SmoothSkin: stealth)
-  private func ExecuteBlackMarketSpoof(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 11. BLACK-MARKET SPOOF: Flags target hostile (Madness; T5: +Overheat; SmoothSkin: 12s-26s stealth)
+  private func ExecuteBlackMarketSpoof(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) || target.IsBoss() {
       return false;
     }
 
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Madness");
+    if tier >= 5 {
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Overheat");
+    }
 
     if this.PlayerHasCyberware(player, "SmoothSkin", n"mordeak_cw_smoothskin") {
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.15));
-      this.ApplyTimedStatModifiers(player, mods, 20.0);
+      this.ApplyTimedStatModifiers(player, mods, 12.0 + (Cast<Float>(tier - 2) * 4.5));
     }
     return true;
   }
 
-  // 12. VELVET LOCKING: Non-lethal motor freeze (VelvetTouch: blind + silent takedown cloak)
-  private func ExecuteVelvetLocking(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
+  // 12. VELVET LOCKING: Non-lethal motor freeze (T4+: +Cyberware Malfunction; VelvetTouch: blind + 8s-16s cloak)
+  private func ExecuteVelvetLocking(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, tier: Int32) -> Bool {
     if !IsDefined(target) || !ScriptedPuppet.IsAlive(target) {
       return false;
     }
 
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipe");
+    if tier >= 4 {
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.CyberwareMalfunction");
+    }
 
     if this.PlayerHasCyberware(player, "VelvetTouch", n"mordeak_cw_velvettouch") {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
-      let mods: array<ref<gameStatModifierData_Deprecated>>;
+      let mods: array<ref<gameStatModifierData>>;
       ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.20));
-      this.ApplyTimedStatModifiers(player, mods, 10.0);
+      this.ApplyTimedStatModifiers(player, mods, 8.0 + (Cast<Float>(tier - 2) * 2.5));
     }
     return true;
   }
@@ -567,7 +649,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 
   private func ApplyTimedStatModifiers(
     player: wref<PlayerPuppet>,
-    modifiers: array<ref<gameStatModifierData_Deprecated>>,
+    modifiers: array<ref<gameStatModifierData>>,
     duration: Float
   ) -> Void {
     let game = this.GetGameInstance();

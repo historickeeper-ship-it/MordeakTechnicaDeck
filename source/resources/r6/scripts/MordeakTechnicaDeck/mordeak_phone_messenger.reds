@@ -390,12 +390,12 @@ public class NixContactHandler extends ContactHandler {
 // ==============================================================================
 
 public class MordeakPhoneSystem extends ScriptableSystem {
-  public persistent let m_mordeakTexts: array<String>;
-  public persistent let m_mordeakSenders: array<Int32>;
-  public persistent let m_echoTexts: array<String>;
-  public persistent let m_echoSenders: array<Int32>;
-  public persistent let m_nixTexts: array<String>;
-  public persistent let m_nixSenders: array<Int32>;
+  private let m_mordeakTexts: array<String>;
+  private let m_mordeakSenders: array<Int32>;
+  private let m_echoTexts: array<String>;
+  private let m_echoSenders: array<Int32>;
+  private let m_nixTexts: array<String>;
+  private let m_nixSenders: array<Int32>;
 
   private let m_mordeakDelegate: ref<MordeakPhoneReplyDelegate>;
   private let m_echoDelegate: ref<MordeakPhoneReplyDelegate>;
@@ -498,6 +498,12 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendMordeakSMS(body: String) -> Void {
     LogChannel(n"MordeakPhone", "[Mordeak Technica] " + body);
     this.AppendMordeakEntry(body, 0);
+    this.MarkContactUnlocked(84210701);
+
+    let player = GetPlayer(this.GetGameInstance());
+    if IsDefined(player) {
+      this.EnsureContactRegistered(player, 84210701, false);
+    }
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -515,6 +521,12 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendEcho09SMS(body: String) -> Void {
     LogChannel(n"MordeakPhone", "[ECHO-09] " + body);
     this.AppendEchoEntry(body, 0);
+    this.MarkContactUnlocked(84210702);
+
+    let player = GetPlayer(this.GetGameInstance());
+    if IsDefined(player) {
+      this.EnsureContactRegistered(player, 84210702, false);
+    }
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -532,6 +544,12 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendNixSMS(body: String) -> Void {
     LogChannel(n"MordeakPhone", "[Nix] " + body);
     this.AppendNixEntry(body, 0);
+    this.MarkContactUnlocked(84210703);
+
+    let player = GetPlayer(this.GetGameInstance());
+    if IsDefined(player) {
+      this.EnsureContactRegistered(player, 84210703, false);
+    }
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -651,6 +669,47 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   }
 
   // ============================================================================
+  // CONTACT UNLOCK STATE (Hidden in phone book until first message received)
+  // ============================================================================
+
+  private func IsContactUnlocked(contactHash: Int32) -> Bool {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return false;
+    }
+
+    if contactHash == 84210701 {
+      return quests.GetFact(n"mordeak_contact_mt_unlocked") > 0
+        || quests.GetFact(n"mordeak_qc_phase") >= 2
+        || quests.GetFact(n"mordeak_joy_deck_unlocked") > 0;
+    }
+    if contactHash == 84210702 {
+      return quests.GetFact(n"mordeak_contact_echo_unlocked") > 0
+        || quests.GetFact(n"mordeak_bd_quest_phase") >= 1;
+    }
+    if contactHash == 84210703 {
+      return quests.GetFact(n"mordeak_contact_nix_unlocked") > 0
+        || quests.GetFact(n"mordeak_nd_quest_phase") >= 1;
+    }
+    return false;
+  }
+
+  private func MarkContactUnlocked(contactHash: Int32) -> Void {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if !IsDefined(quests) {
+      return;
+    }
+
+    if contactHash == 84210701 {
+      quests.SetFact(n"mordeak_contact_mt_unlocked", 1);
+    } else if contactHash == 84210702 {
+      quests.SetFact(n"mordeak_contact_echo_unlocked", 1);
+    } else if contactHash == 84210703 {
+      quests.SetFact(n"mordeak_contact_nix_unlocked", 1);
+    }
+  }
+
+  // ============================================================================
   // NIGHTLYNOW CORE BRIDGE (With automatic no-op fallback if not installed)
   // ============================================================================
 
@@ -668,42 +727,71 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return;
     }
 
-    if !IsDefined(this.m_mordeakContact) {
-      this.m_mordeakContact = MordeakTechnicaContactHandler.Create(this);
+    // Only restore contacts that have already messaged V in this playthrough
+    if this.IsContactUnlocked(84210701) {
+      this.EnsureContactRegistered(player, 84210701, true);
     }
-    if !IsDefined(this.m_echoContact) {
-      this.m_echoContact = Echo09ContactHandler.Create(this);
+    if this.IsContactUnlocked(84210702) {
+      this.EnsureContactRegistered(player, 84210702, true);
     }
-    if !IsDefined(this.m_nixContact) {
-      this.m_nixContact = NixContactHandler.Create(this);
-    }
-
-    if !holoSystem.IsContact(this.m_mordeakContact.GetHash()) {
-      holoSystem.AddContact(this.m_mordeakContact);
-      if this.GetMordeakMessageCount() == 0 {
-        holoSystem.MarkContactRead(this.m_mordeakContact.GetHash());
-      }
-    }
-    if !holoSystem.IsContact(this.m_echoContact.GetHash()) {
-      holoSystem.AddContact(this.m_echoContact);
-      if this.GetEchoMessageCount() == 0 {
-        holoSystem.MarkContactRead(this.m_echoContact.GetHash());
-      }
-    }
-    if !holoSystem.IsContact(this.m_nixContact.GetHash()) {
-      holoSystem.AddContact(this.m_nixContact);
-      if this.GetNixMessageCount() == 0 {
-        holoSystem.MarkContactRead(this.m_nixContact.GetHash());
-      }
+    if this.IsContactUnlocked(84210703) {
+      this.EnsureContactRegistered(player, 84210703, true);
     }
 
     this.m_contactsRegistered = true;
-    LogChannel(n"MordeakPhone", "Registered Mordeak Technica, ECHO-09 & Nix contacts with NightlyNow Core HoloSystem.");
+    LogChannel(n"MordeakPhone", "Synced unlocked Mordeak contacts with NightlyNow Core HoloSystem.");
   }
 
   @if(!ModuleExists("NightlyNow.Holo"))
   private func RegisterHoloContacts(player: ref<PlayerPuppet>) -> Void {
     this.m_contactsRegistered = true;
+  }
+
+  @if(ModuleExists("NightlyNow.Holo"))
+  private func EnsureContactRegistered(player: ref<PlayerPuppet>, contactHash: Int32, markReadIfEmpty: Bool) -> Void {
+    let holoSystem = HoloSystem.Get(player);
+    if !IsDefined(holoSystem) {
+      return;
+    }
+
+    if contactHash == 84210701 {
+      if !IsDefined(this.m_mordeakContact) {
+        this.m_mordeakContact = MordeakTechnicaContactHandler.Create(this);
+      }
+      if !holoSystem.IsContact(this.m_mordeakContact.GetHash()) {
+        holoSystem.AddContact(this.m_mordeakContact);
+        if markReadIfEmpty && this.GetMordeakMessageCount() == 0 {
+          holoSystem.MarkContactRead(this.m_mordeakContact.GetHash());
+        }
+        holoSystem.RefreshPhoneContacts();
+      }
+    } else if contactHash == 84210702 {
+      if !IsDefined(this.m_echoContact) {
+        this.m_echoContact = Echo09ContactHandler.Create(this);
+      }
+      if !holoSystem.IsContact(this.m_echoContact.GetHash()) {
+        holoSystem.AddContact(this.m_echoContact);
+        if markReadIfEmpty && this.GetEchoMessageCount() == 0 {
+          holoSystem.MarkContactRead(this.m_echoContact.GetHash());
+        }
+        holoSystem.RefreshPhoneContacts();
+      }
+    } else if contactHash == 84210703 {
+      if !IsDefined(this.m_nixContact) {
+        this.m_nixContact = NixContactHandler.Create(this);
+      }
+      if !holoSystem.IsContact(this.m_nixContact.GetHash()) {
+        holoSystem.AddContact(this.m_nixContact);
+        if markReadIfEmpty && this.GetNixMessageCount() == 0 {
+          holoSystem.MarkContactRead(this.m_nixContact.GetHash());
+        }
+        holoSystem.RefreshPhoneContacts();
+      }
+    }
+  }
+
+  @if(!ModuleExists("NightlyNow.Holo"))
+  private func EnsureContactRegistered(player: ref<PlayerPuppet>, contactHash: Int32, markReadIfEmpty: Bool) -> Void {
   }
 
   @if(ModuleExists("NightlyNow.Holo"))
@@ -736,7 +824,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return false;
     }
 
-    this.EnsureContactsRegistered(player);
+    this.EnsureContactRegistered(player, contactHash, false);
 
     let holoSystem = HoloSystem.Get(player);
     if !IsDefined(holoSystem) {

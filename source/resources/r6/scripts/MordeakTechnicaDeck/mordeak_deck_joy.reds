@@ -33,14 +33,14 @@ public class JoyDeckCooldownEntry {
 public class JoyDeckRemoveStatModsCallback extends DelayCallback {
   private let m_game: GameInstance;
   private let m_entityID: EntityID;
-  private let m_modifiers: array<ref<gameStatModifierData_Deprecated>>;
+  private let m_modifiers: array<ref<gameStatModifierData>>;
 
-  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData_Deprecated>>) -> ref<JoyDeckRemoveStatModsCallback> {
-    let cb = new JoyDeckRemoveStatModsCallback();
-    cb.m_game = game;
-    cb.m_entityID = entityID;
-    cb.m_modifiers = modifiers;
-    return cb;
+  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData>>) -> ref<JoyDeckRemoveStatModsCallback> {
+    let callback = new JoyDeckRemoveStatModsCallback();
+    callback.m_game = game;
+    callback.m_entityID = entityID;
+    callback.m_modifiers = modifiers;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -66,13 +66,13 @@ public class JoyDeckRestoreAttitudeCallback extends DelayCallback {
   private let m_restoreGroup: Bool;
 
   public static func Create(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>, originalGroup: CName, originalAttitude: EAIAttitude, restoreGroup: Bool) -> ref<JoyDeckRestoreAttitudeCallback> {
-    let cb = new JoyDeckRestoreAttitudeCallback();
-    cb.m_npc = npc;
-    cb.m_player = player;
-    cb.m_originalGroup = originalGroup;
-    cb.m_originalAttitude = originalAttitude;
-    cb.m_restoreGroup = restoreGroup;
-    return cb;
+    let callback = new JoyDeckRestoreAttitudeCallback();
+    callback.m_npc = npc;
+    callback.m_player = player;
+    callback.m_originalGroup = originalGroup;
+    callback.m_originalAttitude = originalAttitude;
+    callback.m_restoreGroup = restoreGroup;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -103,10 +103,10 @@ public class JoyDeckExpireEconomyBuffCallback extends DelayCallback {
   private let m_buffTag: CName;
 
   public static func Create(deck: wref<JoyDeck>, buffTag: CName) -> ref<JoyDeckExpireEconomyBuffCallback> {
-    let cb = new JoyDeckExpireEconomyBuffCallback();
-    cb.m_deck = deck;
-    cb.m_buffTag = buffTag;
-    return cb;
+    let callback = new JoyDeckExpireEconomyBuffCallback();
+    callback.m_deck = deck;
+    callback.m_buffTag = buffTag;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -339,7 +339,7 @@ public class JoyDeck extends ScriptableSystem {
 
   // 1. SWEET TALK: +3 Cool for dialogue checks + 20% lower visibility for 30s
   private func ExecuteSweetTalk(player: wref<PlayerPuppet>) -> Bool {
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 3.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.80));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
@@ -351,18 +351,21 @@ public class JoyDeck extends ScriptableSystem {
     NPCPuppet.ChangeHighLevelState(target, gamedataNPCHighLevelState.Relaxed);
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 5.0));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
     return true;
   }
 
-  // 3. NEGOTIABLE TERMS: 20% cheaper vendor buys & 20% higher sell payouts for 120s
+  // 3. NEGOTIABLE TERMS: 20% cheaper vendor buys & +4 Cool for 120s
   private func ExecuteNegotiableTerms(player: wref<PlayerPuppet>) -> Bool {
-    this.m_buyPriceMultiplier = 0.80;
-    if this.m_sellPriceMultiplier < 1.20 {
-      this.m_sellPriceMultiplier = 1.20;
+    if this.m_buyPriceMultiplier > 0.80 {
+      this.m_buyPriceMultiplier = 0.80;
     }
+
+    let mods: array<ref<gameStatModifierData>>;
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 4.0));
+    this.ApplyTimedStatModifiers(player, mods, 120.0);
 
     GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
       JoyDeckExpireEconomyBuffCallback.Create(this, n"NegotiableTerms"),
@@ -395,7 +398,7 @@ public class JoyDeck extends ScriptableSystem {
       quests.SetFact(n"mordeak_jigji_secret_gigs", 1);
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.15));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 5.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
@@ -413,8 +416,9 @@ public class JoyDeck extends ScriptableSystem {
     return true;
   }
 
-  // 7. DESIRE MACHINE: +50% sell/payout value for 120s + Street Cred XP
+  // 7. DESIRE MACHINE: 35% vendor discount for 120s + Eddie dividend + Street Cred XP
   private func ExecuteDesireMachine(player: wref<PlayerPuppet>) -> Bool {
+    this.m_buyPriceMultiplier = 0.65;
     this.m_sellPriceMultiplier = 1.50;
 
     GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
@@ -422,6 +426,12 @@ public class JoyDeck extends ScriptableSystem {
       120.0,
       false
     );
+
+    // Grant high-roller Eddie dividend
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if IsDefined(ts) {
+      ts.GiveItem(player, MarketSystem.Money(), 500);
+    }
 
     // Grant Street Cred XP
     let devData = PlayerDevelopmentSystem.GetData(player);
@@ -450,7 +460,7 @@ public class JoyDeck extends ScriptableSystem {
   private func ExecuteNegotiableFate(player: wref<PlayerPuppet>) -> Bool {
     let stats = GameInstance.GetStatsSystem(this.GetGameInstance());
     let statsID = Cast<StatsObjectID>(player.GetEntityID());
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
 
     let attrTypes: array<gamedataStatType> = [
       gamedataStatType.Strength,
@@ -494,7 +504,7 @@ public class JoyDeck extends ScriptableSystem {
 
   private func ApplyTimedStatModifiers(
     player: wref<PlayerPuppet>,
-    modifiers: array<ref<gameStatModifierData_Deprecated>>,
+    modifiers: array<ref<gameStatModifierData>>,
     duration: Float
   ) -> Void {
     let game = this.GetGameInstance();
@@ -694,11 +704,11 @@ public class JoyDeck extends ScriptableSystem {
 
   public func ClearEconomyBuff(buffTag: CName) -> Void {
     if Equals(buffTag, n"NegotiableTerms") {
-      this.m_buyPriceMultiplier = 1.0;
-      if this.m_sellPriceMultiplier <= 1.20 {
-        this.m_sellPriceMultiplier = 1.0;
+      if this.m_buyPriceMultiplier >= 0.80 {
+        this.m_buyPriceMultiplier = 1.0;
       }
     } else if Equals(buffTag, n"DesireMachine") {
+      this.m_buyPriceMultiplier = 1.0;
       this.m_sellPriceMultiplier = 1.0;
     }
   }
@@ -745,20 +755,6 @@ public final static func GetBuyPrice(vendorObject: wref<GameObject>, itemID: Ite
   let joyDeck = JoyDeck.Get(vendorObject.GetGame());
   if IsDefined(joyDeck) {
     let mult = joyDeck.GetBuyPriceMultiplier();
-    if mult != 1.0 {
-      let adjusted = Cast<Int32>(Cast<Float>(basePrice) * mult);
-      return adjusted > 1 ? adjusted : 1;
-    }
-  }
-  return basePrice;
-}
-
-@wrapMethod(RPGManager)
-public final static func CalculateSellPrice(gameInstance: GameInstance, object: wref<GameObject>, itemID: ItemID) -> Int32 {
-  let basePrice = wrappedMethod(gameInstance, object, itemID);
-  let joyDeck = JoyDeck.Get(gameInstance);
-  if IsDefined(joyDeck) {
-    let mult = joyDeck.GetSellPriceMultiplier();
     if mult != 1.0 {
       let adjusted = Cast<Int32>(Cast<Float>(basePrice) * mult);
       return adjusted > 1 ? adjusted : 1;

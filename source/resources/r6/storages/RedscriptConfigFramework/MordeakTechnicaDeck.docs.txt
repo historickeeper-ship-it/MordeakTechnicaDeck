@@ -6,14 +6,14 @@
 [line]
 [size=5][b][color=#ff4db8]1. Overview[/color][/b][/size]
 
-[b]Mordeak Technica Deck[/b] expands Cyberpunk 2077 with three Tier 1-5 upgradeable cyberdecks, 28 tier-unlocked active skills, 12 custom quickhacks with cyberware synergies, three dedicated deck unlock quests, 48 world quickhack caches across Night City, the Badlands, and Dogtown, and full in-game configuration through [b]Redscript Configuration Framework (F8)[/b].
+[b]Mordeak Technica Deck[/b] expands Cyberpunk 2077 with three Tier 1-5 upgradeable cyberdecks, 28 tier-unlocked active skills, 12 tiered custom quickhacks (Tier 2-5) with cyberware synergies, three dedicated deck unlock quests, 6 Night City & Dogtown netrunner/tech vendors, and full in-game configuration through [b]Redscript Configuration Framework (F8)[/b].
 
 [list]
 [*][b]3 Upgradeable Cyberdecks (Tier 1 -> Tier 5):[/b] [color=#ff4db8]Joy Deck[/color], [color=#00e5ff]Net Deck[/color], and [color=#ff3333]Black Deck[/color] — unlocked through dedicated narrative quests and upgradeable natively at ripperdocs from Common to Legendary to unlock new active skills at every tier.
 [*][b]28 Active Deck Skills:[/b] Trigger any unlocked skill from the [b]Joy Deck[/b], [b]Net Deck[/b], or [b]Black Deck[/b] tabs in this menu ([b]F8[/b]). Single-target abilities automatically lock onto the NPC or device under your crosshair.
-[*][b]12 Custom Quickhacks:[/b] Fully plug-and-play on [b]any default/vanilla cyberdeck[/b] or Mordeak cyberdeck, with bonus synergies for Mordeak cyberware ([i]Velvet Touch[/i], [i]NeverLock[/i], [i]RawDog[/i], [i]SmoothSkin[/i]).
+[*][b]12 Tiered Custom Quickhacks (Tier 2 -> Tier 5):[/b] Fully plug-and-play on [b]any default/vanilla cyberdeck[/b] or Mordeak cyberdeck across Uncommon (T2), Rare (T3), Epic (T4), and Legendary (T5), with tier-scaled effects, prices, and bonus synergies for Mordeak cyberware ([i]Velvet Touch[/i], [i]NeverLock[/i], [i]RawDog[/i], [i]SmoothSkin[/i]).
 [*][b]3 Deck Unlock Quests (Quest Rewards Only):[/b] None of the three cyberdecks can be bought at vendors or ripperdocs — they unlock strictly through their dedicated quests in sequential order ([color=#ff4db8]Joy Deck[/color] -> [color=#00e5ff]Net Deck[/color] -> [color=#ff3333]Black Deck[/color]). Watch for incoming messages and map markers [i](details omitted to avoid spoilers)[/i].
-[*][b]48 World Quickhack Caches:[/b] 6 collectible quickhack shards in every major region (Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Badlands, Dogtown) with 75m proximity loot mappins.
+[*][b]6 Netrunner & Tech Vendors:[/b] Tiered quickhacks stocked individually across Kabuki, Japantown, Vista del Rey, Coastview, Downtown, and Dogtown Stadium with level-gated tiers and dynamic pricing.
 [/list]
 
 [line]
@@ -63,29 +63,29 @@ Every Mordeak deck starts at [b]Tier 1 (Common)[/b] and upgrades natively at rip
 [quote]WARNING: Activating THE BLACKWALL permanently marks your save state (mordeak_blackwall_liberated = 1). Use with caution.[/quote]
 
 [line]
-[size=5][b][color=#ff4db8]3. 12 Custom Quickhacks & Cyberware Synergies[/color][/b][/size]
+[size=5][b][color=#ff4db8]3. 12 Tiered Custom Quickhacks (Tier 2 - Tier 5) & Synergies[/color][/b][/size]
 
 [quote]Not ready to part with your favorite stock chrome, valued customer? Every Mordeak Technica quickhack is fully plug-and-play with any default or vanilla cyberdeck — slip our Joyware programs straight into the deck you already wear and let the velvet do the talking.[/quote]
 
-Buy programs from [b]Kabuki Netrunners[/b] or [b]Japantown / Jig-Jig Street Netrunners[/b] (who also sell the [b]Complete Quickhack Suite[/b] bundle for 50,000 Eddies base), or hunt them down across [b]48 collectible world caches[/b]. Acquiring your first Mordeak quickhack awards [b]+75 Street Cred XP[/b]; collecting all 12 awards [b]+500 Street Cred XP[/b].
+Every quickhack comes in [b]4 tiers[/b] ([b]Tier 2 Uncommon[/b], [b]Tier 3 Rare[/b], [b]Tier 4 Epic[/b], and [b]Tier 5 Legendary[/b]) with faster uploads, stronger scaled effects, and tiered pricing ([b]1,500–4,000[/b] Eddies at T2 up to [b]9,000–22,500[/b] at T5). Buy individual programs from [b]6 Night City & Dogtown netrunner/tech vendors[/b] ([b]Kabuki[/b], [b]Japantown[/b], [b]Vista del Rey[/b], [b]Coastview[/b], [b]Downtown[/b], and [b]Dogtown Stadium[/b] — T3 unlocks at Lv.20, T4 at Lv.30, T5 at Lv.40) or earn high-tier drops via quest progression. Acquiring your first Mordeak quickhack awards [b]+75 Street Cred XP[/b]; collecting all 12 (at any tier) awards [b]+500 Street Cred XP[/b].
 
 [list]
-[*][b]Phantom Pulse[/b] (Covert, Uncommon, 1 RAM): Auditory panic distraction (Blind + combat drop). [i]NeverLock synergy:[/i] spreads to up to 5 enemies in 10m.
-[*][b]Skim Ledger[/b] (Covert, Rare, 2 RAM): Silently siphons 35% of target's scaled Eddies without alert. [i]Velvet Touch synergy:[/i] +50% payout. Sets up the [b]Chrome Tax[/b] combo.
-[*][b]Dead-Zone Ping[/b] (Covert, Rare, 2 RAM): Pings NPCs & devices within 30m and masks V (0.15x visibility, 10s). [i]NeverLock synergy:[/i] extends range to 45m.
-[*][b]Siphon Charge[/b] (Combat, Rare, 2 RAM): Glitches weapon, drains 35% stamina, restores +4 RAM & +20% HP. [i]RawDog synergy:[/i] +4 Body melee boost for 10s.
-[*][b]Dollhouse Loop[/b] (Control, Rare, 3 RAM): Memory Wipe + Blind + Cripple Movement. [i]NeverLock synergy:[/i] stealth cloak & +5 Cool for 15s.
-[*][b]Black-Market Spoof[/b] (Utility, Rare, 3 RAM): Tags non-boss target as stolen Arasaka tech (Madness). [i]SmoothSkin synergy:[/i] 0.15x visibility for 20s.
-[*][b]Chrome Tax[/b] (Utility, Epic, 3 RAM): Cyberware Malfunction + Cripple Movement + 2 Epic crafting components. [i]Skim Ledger Combo:[/i] doubles components and awards +400 Eddies.
-[*][b]Friction Burn[/b] (Combat, Epic, 4 RAM): Thermal + Chemical DoT (Overheat + Poisoned) + Weapon Glitch. [i]RawDog synergy:[/i] +100% Thermal & Chemical resistance for 8s.
-[*][b]Bad Batch[/b] (Combat, Epic, 4 RAM): Spreads Blind, Weapon Glitch, and Contagion within 6m (up to 8 targets). [i]SmoothSkin / RawDog synergy:[/i] +25% speed & stamina restore per target.
-[*][b]Velvet Locking[/b] (Control, Epic, 4 RAM): Non-lethal freeze (Cripple Movement + Memory Wipe). [i]Velvet Touch synergy:[/i] adds Blind & 0.20x visibility for silent grab setup.
-[*][b]Alibi Spoof[/b] (Covert, Legendary, 5 RAM): Halts active netrunner trace and resets up to 24 enemies in 50m to Relaxed + Memory Wipe. [i]NeverLock synergy:[/i] pings nearby enemies.
-[*][b]Blackout Tab[/b] (Control, Legendary, 6 RAM): Non-lethal memory-wiped knockout (Unconscious, excludes bosses). [i]Velvet Touch synergy:[/i] 0.35x visibility for 15s.
+[*][b]Phantom Pulse[/b] (Covert, 1 RAM, 1,500–9,000 Eddies T2–T5): Auditory panic distraction (Blind + combat drop). [i]NeverLock synergy:[/i] spreads to 3–9 enemies in 8–16m.
+[*][b]Skim Ledger[/b] (Covert, 2 RAM, 2,000–12,000 Eddies T2–T5): Silently siphons 25%–55% of target's scaled Eddies without alert. [i]Velvet Touch synergy:[/i] +50% payout. Sets up the [b]Chrome Tax[/b] combo.
+[*][b]Siphon Charge[/b] (Combat, 2 RAM, 2,000–12,000 Eddies T2–T5): Glitches weapon, drains stamina, restores 2–5 RAM & 12%–25% HP. [i]RawDog synergy:[/i] scaled Body melee boost.
+[*][b]Dead-Zone Ping[/b] (Covert, 2 RAM, 2,200–13,000 Eddies T2–T5): Pings NPCs & devices within 24–48m and masks V (0.15x visibility, 8–16s). [i]NeverLock synergy:[/i] 1.5x range.
+[*][b]Black-Market Spoof[/b] (Utility, 3 RAM, 2,200–13,000 Eddies T2–T5): Tags non-boss target as stolen Arasaka tech (Madness; +Overheat at T5). [i]SmoothSkin synergy:[/i] 0.15x visibility for 12–26s.
+[*][b]Dollhouse Loop[/b] (Control, 3 RAM, 2,500–14,500 Eddies T2–T5): Memory Wipe + Blind + Cripple Movement (+Weapon Glitch at T4+). [i]NeverLock synergy:[/i] stealth cloak & Cool boost for 10–25s.
+[*][b]Chrome Tax[/b] (Utility, 3 RAM, 2,800–16,000 Eddies T2–T5): Cyberware Malfunction + Cripple Movement + 1–4 tier-matched crafting components. [i]Skim Ledger Combo:[/i] doubles components and awards scaled Eddies.
+[*][b]Friction Burn[/b] (Combat, 4 RAM, 3,000–17,000 Eddies T2–T5): Thermal + Chemical DoT (Overheat + Poisoned) + Weapon Glitch (+Overload at T4+). [i]RawDog synergy:[/i] +100% Thermal & Chemical resistance for 6–12s.
+[*][b]Bad Batch[/b] (Combat, 4 RAM, 3,200–18,000 Eddies T2–T5): Spreads Blind, Weapon Glitch, and Contagion within 5–10m (4–10 targets). [i]SmoothSkin / RawDog synergy:[/i] +25% speed & stamina restore per target.
+[*][b]Velvet Locking[/b] (Control, 4 RAM, 3,400–19,000 Eddies T2–T5): Non-lethal freeze (Cripple Movement + Memory Wipe; +Cyberware Malfunction at T4+). [i]Velvet Touch synergy:[/i] adds Blind & 0.20x visibility for 8–16s.
+[*][b]Alibi Spoof[/b] (Covert, 5 RAM, 3,800–21,000 Eddies T2–T5): Halts active netrunner trace and resets enemies in 30–65m to Relaxed + Memory Wipe. [i]NeverLock synergy:[/i] pings nearby enemies.
+[*][b]Blackout Tab[/b] (Control, 6 RAM, 4,000–22,500 Eddies T2–T5): Non-lethal memory-wiped knockout (Unconscious, excludes bosses; clears trace at T5). [i]Velvet Touch synergy:[/i] 0.35x visibility for 10–25s.
 [/list]
 
 [line]
-[size=5][b][color=#ff4db8]4. Quests, Ripperdocs & World Caches[/color][/b][/size]
+[size=5][b][color=#ff4db8]4. Quests, Ripperdocs & Vendors[/color][/b][/size]
 
 [size=4][b]Deck Unlock Quests (Spoiler-Free)[/b][/size]
 [list]
@@ -94,11 +94,11 @@ Buy programs from [b]Kabuki Netrunners[/b] or [b]Japantown / Jig-Jig Street Netr
 [*]Lost track of an active objective? Use the [b]Replay Active Quest Objective[/b] button inside the deck's tab in this menu ([b]F8[/b]) at any time, or toggle individual unlock quests in [b]Rippers & Features[/b].
 [/list]
 
-[size=4][b]Ripperdocs, Vendors & 48 World Caches[/b][/size]
+[size=4][b]Ripperdocs & Vendors[/b][/size]
 [list]
-[*][b]8 Supported Ripperdocs:[/b] Fingers (Japantown), Charles Bucks (Kabuki), West Wind Estate (Pacifica), Nomad Camp (Badlands), Arroyo (Santo Domingo), Wellsprings (Heywood), Downtown (City Center), and EBM Petrochem Stadium (Dogtown).
-[*][b]Dynamic Quickhack Pricing:[/b] Scales automatically by player level (1.30x under Lv.15, 1.15x Lv.15-19, 1.00x Lv.20-24, 0.85x at Lv.25+) multiplied by your [b]Eddie Cost Multiplier[/b].
-[*][b]48 Collectible Caches:[/b] 6 hidden quickhack shards in each of the 8 regions — Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Badlands, and Dogtown — revealed by 75m proximity loot mappins and saved permanently to your playthrough.
+[*][b]8 Supported Ripperdocs (Deck Upgrades Only):[/b] Fingers (Japantown), Charles Bucks (Kabuki), West Wind Estate (Pacifica), Nomad Camp (Badlands), Arroyo (Santo Domingo), Wellsprings (Heywood), Downtown (City Center), and EBM Petrochem Stadium (Dogtown). None of the 3 decks are sold at ripperdocs — they unlock via quests and upgrade natively through Tier 5.
+[*][b]6 Netrunner & Tech Vendors (Tiered Quickhacks):[/b] Kabuki Market (Watson), Japantown (Westbrook), Vista del Rey (Heywood), Coastview (Pacifica), Downtown (City Center), and EBM Petrochem Stadium (Dogtown) — all sell individual Tier 2–5 quickhacks (T3 unlocks at Lv.20, T4 at Lv.30, T5 at Lv.40; no quickhack packs).
+[*][b]Dynamic Quickhack Pricing:[/b] Scales automatically by tier (1,500–4,000 at T2 up to 9,000–22,500 at T5) and player level (1.30x under Lv.15, 1.15x Lv.15-19, 1.00x Lv.20-24, 0.85x at Lv.25+) multiplied by your [b]Eddie Cost Multiplier[/b].
 [/list]
 
 [line]
@@ -176,5 +176,6 @@ Game.AddToInventory("Items.Mordeak_JoyDeck", 1)
 Game.AddToInventory("Items.Mordeak_NetDeck", 1)
 Game.AddToInventory("Items.Mordeak_BlackDeck", 1)
 
--- Complete Quickhack Suite (all 12 custom quickhacks)
-Game.AddToInventory("Items.Mordeak_QuickhackSuite_Complete", 1)[/code]
+-- Tier 5 Legendary Quickhack Examples (omit suffix for T2, or use _Rare / _Epic / _Legendary)
+Game.AddToInventory("Items.Mordeak_SkimLedgerProgram_Legendary", 1)
+Game.AddToInventory("Items.Mordeak_AlibiSpoofProgram_Legendary", 1)[/code]

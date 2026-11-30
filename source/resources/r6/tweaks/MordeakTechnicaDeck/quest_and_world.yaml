@@ -1,6 +1,5 @@
-# Mordeak Technica Deck - Quest ("Valued Customer") & World Spawn Data (TweakXL)
-# Replaces legacy mordeak_quest_joy_deck.xml and world spawn coordinates from
-# mordeak_shards_locations.xml.
+﻿# Mordeak Technica Deck - Quest Data (TweakXL)
+# Quest configuration and NPC records for Joy Deck, Net Deck, and Black Deck quests.
 
 # ==============================================================================
 # QUEST DELIVERY PACKAGE ITEM
@@ -55,189 +54,6 @@ MordeakTechnica.Quest.ValuedCustomer.h10AltPosition2:
   z: 28.5
 
 # ==============================================================================
-# WORLD SHARD SPAWN COORDINATES (48 Caches across 8 Night City, Badlands & Dogtown Zones)
-# ==============================================================================
-
-MordeakTechnica.WorldSpawns.mappinRevealRadius: 75.0
-MordeakTechnica.WorldSpawns.mappinHideRadius: 95.0
-MordeakTechnica.WorldSpawns.pickupRadius: 3.5
-
-# Aligned 1:1 across CachePositions, CacheProgramNames, and CacheZones (48 total)
-MordeakTechnica.WorldSpawns.CacheProgramNames:
-  # 1. Watson (Kabuki & Little China)
-  - "PhantomPulse"
-  - "SkimLedger"
-  - "DeadZonePing"
-  - "SiphonCharge"
-  - "DollhouseLoop"
-  - "BlackMarketSpoof"
-  # 2. Westbrook (Japantown, Jig-Jig Street, Charter Hill & North Oak)
-  - "SkimLedger"
-  - "DollhouseLoop"
-  - "VelvetLocking"
-  - "AlibiSpoof"
-  - "ChromeTax"
-  - "BlackoutTab"
-  # 3. City Center (Corpo Plaza & Downtown)
-  - "ChromeTax"
-  - "FrictionBurn"
-  - "BadBatch"
-  - "VelvetLocking"
-  - "AlibiSpoof"
-  - "BlackoutTab"
-  # 4. Heywood (The Glen, Vista del Rey & Wellsprings)
-  - "PhantomPulse"
-  - "SkimLedger"
-  - "SiphonCharge"
-  - "DeadZonePing"
-  - "FrictionBurn"
-  - "BadBatch"
-  # 5. Santo Domingo (Arroyo & Rancho Coronado)
-  - "PhantomPulse"
-  - "SiphonCharge"
-  - "FrictionBurn"
-  - "ChromeTax"
-  - "BadBatch"
-  - "BlackMarketSpoof"
-  # 6. Pacifica (Coastview & West Wind Estate)
-  - "DeadZonePing"
-  - "DollhouseLoop"
-  - "BlackMarketSpoof"
-  - "VelvetLocking"
-  - "AlibiSpoof"
-  - "BlackoutTab"
-  # 7. Badlands (Nomad Outskirts & Biotechnica Flats)
-  - "PhantomPulse"
-  - "SiphonCharge"
-  - "DeadZonePing"
-  - "FrictionBurn"
-  - "ChromeTax"
-  - "AlibiSpoof"
-  # 8. Dogtown (EBM Petrochem Stadium & Terra Cognita)
-  - "SkimLedger"
-  - "DollhouseLoop"
-  - "BadBatch"
-  - "VelvetLocking"
-  - "BlackMarketSpoof"
-  - "BlackoutTab"
-
-MordeakTechnica.WorldSpawns.CacheZones:
-  # Watson
-  - "Watson - Kabuki Market"
-  - "Watson - Kabuki Roundabout"
-  - "Watson - Lizzie's Alley"
-  - "Watson - Little China"
-  - "Watson - Northside Industrial"
-  - "Watson - Watson Docks"
-  # Westbrook
-  - "Westbrook - Jig-Jig Street South"
-  - "Westbrook - Jig-Jig Arcade"
-  - "Westbrook - Cherry Blossom Market"
-  - "Westbrook - Japantown Pachinko"
-  - "Westbrook - Charter Hill"
-  - "Westbrook - North Oak Overlook"
-  # City Center
-  - "City Center - Corpo Plaza"
-  - "City Center - Downtown Canal"
-  - "City Center - Reconciliation Park"
-  - "City Center - Downtown Skyway"
-  - "City Center - Arasaka Waterfront"
-  - "City Center - Memorial Plaza"
-  # Heywood
-  - "Heywood - The Glen Plaza"
-  - "Heywood - El Coyote Cojo Alley"
-  - "Heywood - Vista del Rey"
-  - "Heywood - Wellsprings Promenade"
-  - "Heywood - Heywood Pump Station"
-  - "Heywood - Valentino Turf"
-  # Santo Domingo
-  - "Santo Domingo - Arroyo Yard"
-  - "Santo Domingo - Red Dirt Bar"
-  - "Santo Domingo - Rancho Coronado"
-  - "Santo Domingo - Petrochem Dam"
-  - "Santo Domingo - Arroyo Substation"
-  - "Santo Domingo - Rancho Suburbs"
-  # Pacifica
-  - "Pacifica - Grand Imperial Mall"
-  - "Pacifica - Coastview Strip"
-  - "Pacifica - Pacifica Pier"
-  - "Pacifica - Batty's Hotel"
-  - "Pacifica - West Wind Estate"
-  - "Pacifica - Pacifica Rollercoaster"
-  # Badlands
-  - "Badlands - Sunset Motel"
-  - "Badlands - Nomad Outskirts"
-  - "Badlands - Solar Farm Relay"
-  - "Badlands - Biotechnica Flats"
-  - "Badlands - Rocky Ridge"
-  - "Badlands - Border Checkpoint"
-  # Dogtown
-  - "Dogtown - EBM Petrochem Stadium"
-  - "Dogtown - Heavy Hearts Plaza"
-  - "Dogtown - Luxor Wellness Spa"
-  - "Dogtown - Terra Cognita"
-  - "Dogtown - Kress Street"
-  - "Dogtown - Airdrop Sector"
-
-MordeakTechnica.WorldSpawns.CachePositions:
-  # Watson
-  - { x: -1179.0, y: 2037.0, z: 22.0 }
-  - { x: -1195.0, y: 1742.0, z: 18.0 }
-  - { x: -1208.0, y: 1572.0, z: 23.0 }
-  - { x: -1545.0, y: 1218.0, z: 18.0 }
-  - { x: -1490.0, y: 2415.0, z: 18.0 }
-  - { x: -1735.0, y: 1880.0, z: 18.0 }
-  # Westbrook
-  - { x: -673.0, y: 811.0, z: 20.0 }
-  - { x: -642.0, y: 895.0, z: 20.0 }
-  - { x: -660.0, y: 1180.0, z: 32.0 }
-  - { x: -715.0, y: 1345.0, z: 24.0 }
-  - { x: -225.0, y: 355.0, z: 56.0 }
-  - { x: 420.0, y: 1265.0, z: 155.0 }
-  # City Center
-  - { x: -1565.0, y: 165.0, z: 8.0 }
-  - { x: -1895.0, y: 120.0, z: 8.0 }
-  - { x: -1420.0, y: -295.0, z: 8.0 }
-  - { x: -1960.0, y: -310.0, z: 22.0 }
-  - { x: -2135.0, y: 465.0, z: 10.0 }
-  - { x: -1635.0, y: -85.0, z: 10.0 }
-  # Heywood
-  - { x: -1510.0, y: -1040.0, z: 24.0 }
-  - { x: -1240.0, y: -985.0, z: 12.0 }
-  - { x: -1035.0, y: -1245.0, z: 22.0 }
-  - { x: -2150.0, y: -840.0, z: 10.0 }
-  - { x: -1865.0, y: -1290.0, z: 12.0 }
-  - { x: -1120.0, y: -1480.0, z: 18.0 }
-  # Santo Domingo
-  - { x: -610.0, y: -1720.0, z: 14.0 }
-  - { x: -455.0, y: -2060.0, z: 18.0 }
-  - { x: 112.0, y: -2140.0, z: 25.0 }
-  - { x: 380.0, y: -1680.0, z: 35.0 }
-  - { x: -190.0, y: -2380.0, z: 16.0 }
-  - { x: 460.0, y: -2490.0, z: 22.0 }
-  # Pacifica
-  - { x: -1955.0, y: -1935.0, z: 12.0 }
-  - { x: -1784.0, y: -1934.0, z: 25.0 }
-  - { x: -2040.0, y: -1820.0, z: 12.0 }
-  - { x: -1695.0, y: -2210.0, z: 24.0 }
-  - { x: -2180.0, y: -2340.0, z: 20.0 }
-  - { x: -2495.0, y: -2160.0, z: 14.0 }
-  # Badlands
-  - { x: 1655.0, y: -765.0, z: 49.0 }
-  - { x: 2250.0, y: -1550.0, z: 56.0 }
-  - { x: 1120.0, y: -3050.0, z: 52.0 }
-  - { x: -850.0, y: -3420.0, z: 14.0 }
-  - { x: 2540.0, y: -255.0, z: 72.0 }
-  - { x: -1620.0, y: -4120.0, z: 58.0 }
-  # Dogtown
-  - { x: -1755.0, y: -2510.0, z: 48.0 }
-  - { x: -1895.0, y: -2640.0, z: 38.0 }
-  - { x: -2075.0, y: -2810.0, z: 35.0 }
-  - { x: -2260.0, y: -2690.0, z: 30.0 }
-  - { x: -1620.0, y: -2760.0, z: 42.0 }
-  - { x: -2135.0, y: -2960.0, z: 34.0 }
-
-# ==============================================================================
 # BLACK DECK UNLOCK QUEST: "Signal Beyond the Wall" (Triggered by Dog Eat Dog)
 # 4 Access Point clue locations -> Kill & Loot target carrying Tier 1 Black Deck
 # ==============================================================================
@@ -281,7 +97,7 @@ MordeakTechnica.Quest.BlackDeck.targetPosition:
   z: 12.0
 
 # ==============================================================================
-# NET DECK UNLOCK QUEST: "Dark Relay" (Level 20 — Nix / Confiscated NetWatch Hardware)
+# NET DECK UNLOCK QUEST: "Dark Relay" (Level 20 â€” Nix / Confiscated NetWatch Hardware)
 # Clear 3-agent NetWatch relay detail -> Crack high-level terminal -> Loot Server Rack
 # ==============================================================================
 

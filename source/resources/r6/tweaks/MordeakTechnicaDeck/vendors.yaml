@@ -1,128 +1,612 @@
 # Mordeak Technica Deck - Vendor Stock Injections (TweakXL)
-# Injects the 12 Mordeak Technica quickhack programs and Complete Quickhack Suite
-# into vanilla Night City netrunner shops using !append.
-# Note: None of the 3 Mordeak cyberdecks (Joy, Net, Black) are sold at vendors
-# or ripperdocs — all 3 are quest rewards only, unlocked in order: Joy -> Net -> Black.
+# Injects all 12 Mordeak Technica quickhack programs across Tier 2 (Uncommon),
+# Tier 3 (Rare), Tier 4 (Epic), and Tier 5 (Legendary) into 6 Night City & Dogtown
+# netrunner/tech vendors using !append.
+# Higher quickhack tiers unlock automatically in vendor stock as V levels up:
+#   - Tier 2 (Uncommon): Level 1+
+#   - Tier 3 (Rare):     Level 20+
+#   - Tier 4 (Epic):     Level 30+
+#   - Tier 5 (Legendary): Level 40+
+# Note: None of the 3 Mordeak cyberdecks (Joy, Net, Black) or quickhack bundles
+# are sold at vendors — cyberdecks are quest rewards only (Joy -> Net -> Black).
 
 # ==============================================================================
-# SHARED VENDOR ITEM TEMPLATES
+# LEVEL PREREQUISITES FOR TIERED QUICKHACK VENDOR STOCK
 # ==============================================================================
 
-MordeakTechnica.VendorItems.PhantomPulse:
+MordeakTechnica.VendorPrereqs.Tier3Level:
+  $type: gamedataStatPrereq_Record
+  prereqClassName: StatPrereq
+  statType: Level
+  comparisonType: GreaterOrEqual
+  valueToCheck: 20.0
+
+MordeakTechnica.VendorPrereqs.Tier4Level:
+  $type: gamedataStatPrereq_Record
+  prereqClassName: StatPrereq
+  statType: Level
+  comparisonType: GreaterOrEqual
+  valueToCheck: 30.0
+
+MordeakTechnica.VendorPrereqs.Tier5Level:
+  $type: gamedataStatPrereq_Record
+  prereqClassName: StatPrereq
+  statType: Level
+  comparisonType: GreaterOrEqual
+  valueToCheck: 40.0
+
+# ==============================================================================
+# TIERED VENDOR ITEM TEMPLATES (12 Quickhacks x 4 Tiers = 48 Entries)
+# ==============================================================================
+
+# 1. Phantom Pulse
+MordeakTechnica.VendorItems.PhantomPulse_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_PhantomPulseProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.PhantomPulse_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_PhantomPulseProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.PhantomPulse_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_PhantomPulseProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.PhantomPulse_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_PhantomPulseProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.SkimLedger:
+# 2. Skim Ledger
+MordeakTechnica.VendorItems.SkimLedger_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_SkimLedgerProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SkimLedger_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SkimLedgerProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SkimLedger_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SkimLedgerProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SkimLedger_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SkimLedgerProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.DeadZonePing:
+# 3. Dead-Zone Ping
+MordeakTechnica.VendorItems.DeadZonePing_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_DeadZonePingProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DeadZonePing_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DeadZonePingProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DeadZonePing_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DeadZonePingProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DeadZonePing_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DeadZonePingProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.SiphonCharge:
+# 4. Siphon Charge
+MordeakTechnica.VendorItems.SiphonCharge_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_SiphonChargeProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SiphonCharge_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SiphonChargeProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SiphonCharge_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SiphonChargeProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.SiphonCharge_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_SiphonChargeProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.DollhouseLoop:
+# 5. Dollhouse Loop
+MordeakTechnica.VendorItems.DollhouseLoop_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_DollhouseLoopProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DollhouseLoop_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DollhouseLoopProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DollhouseLoop_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DollhouseLoopProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.DollhouseLoop_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_DollhouseLoopProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.BlackMarketSpoof:
+# 6. Black-Market Spoof
+MordeakTechnica.VendorItems.BlackMarketSpoof_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_BlackMarketSpoofProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackMarketSpoof_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackMarketSpoofProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackMarketSpoof_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackMarketSpoofProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackMarketSpoof_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackMarketSpoofProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.FrictionBurn:
+# 7. Friction Burn
+MordeakTechnica.VendorItems.FrictionBurn_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_FrictionBurnProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.FrictionBurn_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_FrictionBurnProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.FrictionBurn_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_FrictionBurnProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.FrictionBurn_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_FrictionBurnProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.ChromeTax:
+# 8. Chrome Tax
+MordeakTechnica.VendorItems.ChromeTax_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_ChromeTaxProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.ChromeTax_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_ChromeTaxProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.ChromeTax_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_ChromeTaxProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.ChromeTax_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_ChromeTaxProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.BadBatch:
+# 9. Bad Batch
+MordeakTechnica.VendorItems.BadBatch_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_BadBatchProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BadBatch_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BadBatchProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BadBatch_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BadBatchProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BadBatch_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BadBatchProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.VelvetLocking:
+# 10. Velvet Locking
+MordeakTechnica.VendorItems.VelvetLocking_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_VelvetLockingProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.VelvetLocking_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_VelvetLockingProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.VelvetLocking_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_VelvetLockingProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.VelvetLocking_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_VelvetLockingProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.AlibiSpoof:
+# 11. Alibi Spoof
+MordeakTechnica.VendorItems.AlibiSpoof_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_AlibiSpoofProgram
-  quantity:
-    - Vendors.Always_Present
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.AlibiSpoof_T3:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_AlibiSpoofProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.AlibiSpoof_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_AlibiSpoofProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.AlibiSpoof_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_AlibiSpoofProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
-MordeakTechnica.VendorItems.BlackoutTab:
+# 12. Blackout Tab
+MordeakTechnica.VendorItems.BlackoutTab_T2:
   $type: gamedataVendorItem_Record
   item: Items.Mordeak_BlackoutTabProgram
-  quantity:
-    - Vendors.Always_Present
-
-MordeakTechnica.VendorItems.QuickhackSuite:
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackoutTab_T3:
   $type: gamedataVendorItem_Record
-  item: Items.Mordeak_QuickhackSuite_Complete
-  quantity:
-    - Vendors.Always_Present
+  item: Items.Mordeak_BlackoutTabProgram_Rare
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier3Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackoutTab_T4:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackoutTabProgram_Epic
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier4Level ]
+  quantity: [ Vendors.Always_Present ]
+MordeakTechnica.VendorItems.BlackoutTab_T5:
+  $type: gamedataVendorItem_Record
+  item: Items.Mordeak_BlackoutTabProgram_Legendary
+  generationPrereqs: [ MordeakTechnica.VendorPrereqs.Tier5Level ]
+  quantity: [ Vendors.Always_Present ]
 
 # ==============================================================================
-# NETRUNNER VENDORS (Quickhack Programs & Suite Bundle Only)
-# Cyberdecks (Joy, Net, Black) cannot be purchased — quest rewards only.
+# 6 NIGHT CITY & DOGTOWN NETRUNNER / TECH VENDORS
+# (Individual Tier 2-5 Quickhacks Only — No Quickhack Packs & No Cyberdecks)
 # ==============================================================================
 
-# Watson - Kabuki Netrunner (Yoko Tsuru)
+# 1. Watson - Kabuki Market Netrunner (Yoko Tsuru)
 Vendors.wat_kab_netrunner_01:
   itemStock:
-    - !append MordeakTechnica.VendorItems.PhantomPulse
-    - !append MordeakTechnica.VendorItems.SkimLedger
-    - !append MordeakTechnica.VendorItems.DeadZonePing
-    - !append MordeakTechnica.VendorItems.SiphonCharge
-    - !append MordeakTechnica.VendorItems.DollhouseLoop
-    - !append MordeakTechnica.VendorItems.BlackMarketSpoof
-    - !append MordeakTechnica.VendorItems.FrictionBurn
-    - !append MordeakTechnica.VendorItems.ChromeTax
-    - !append MordeakTechnica.VendorItems.BadBatch
-    - !append MordeakTechnica.VendorItems.VelvetLocking
-    - !append MordeakTechnica.VendorItems.AlibiSpoof
-    - !append MordeakTechnica.VendorItems.BlackoutTab
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
 
-# Westbrook - Japantown / Jig-Jig Street Netrunner
+# 2. Westbrook - Japantown / Jig-Jig Street Netrunner (Chang Hoon Nam)
 Vendors.wbr_jpn_netrunner_01:
   itemStock:
-    - !append MordeakTechnica.VendorItems.PhantomPulse
-    - !append MordeakTechnica.VendorItems.SkimLedger
-    - !append MordeakTechnica.VendorItems.DeadZonePing
-    - !append MordeakTechnica.VendorItems.SiphonCharge
-    - !append MordeakTechnica.VendorItems.DollhouseLoop
-    - !append MordeakTechnica.VendorItems.BlackMarketSpoof
-    - !append MordeakTechnica.VendorItems.FrictionBurn
-    - !append MordeakTechnica.VendorItems.ChromeTax
-    - !append MordeakTechnica.VendorItems.BadBatch
-    - !append MordeakTechnica.VendorItems.VelvetLocking
-    - !append MordeakTechnica.VendorItems.AlibiSpoof
-    - !append MordeakTechnica.VendorItems.BlackoutTab
-    - !append MordeakTechnica.VendorItems.QuickhackSuite
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
+
+# 3. Heywood - Vista del Rey Netrunner
+Vendors.hey_rey_netrunner_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
+
+# 4. Pacifica - Coastview Cyberware / Netrunner Shop
+Vendors.pac_cvi_cyberware_store_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
+
+# 5. City Center - Downtown Tech / Netrunner Shop
+Vendors.cct_dtn_cyber_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
+
+# 6. Dogtown - EBM Petrochem Stadium Netrunner ("Cracked Decks", Sammy Taylor)
+Vendors.cz_con_netrunner_01:
+  itemStock:
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T2
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T3
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T4
+    - !append MordeakTechnica.VendorItems.PhantomPulse_T5
+    - !append MordeakTechnica.VendorItems.SkimLedger_T2
+    - !append MordeakTechnica.VendorItems.SkimLedger_T3
+    - !append MordeakTechnica.VendorItems.SkimLedger_T4
+    - !append MordeakTechnica.VendorItems.SkimLedger_T5
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T2
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T3
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T4
+    - !append MordeakTechnica.VendorItems.DeadZonePing_T5
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T2
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T3
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T4
+    - !append MordeakTechnica.VendorItems.SiphonCharge_T5
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T2
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T3
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T4
+    - !append MordeakTechnica.VendorItems.DollhouseLoop_T5
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T2
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T3
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T4
+    - !append MordeakTechnica.VendorItems.BlackMarketSpoof_T5
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T2
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T3
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T4
+    - !append MordeakTechnica.VendorItems.FrictionBurn_T5
+    - !append MordeakTechnica.VendorItems.ChromeTax_T2
+    - !append MordeakTechnica.VendorItems.ChromeTax_T3
+    - !append MordeakTechnica.VendorItems.ChromeTax_T4
+    - !append MordeakTechnica.VendorItems.ChromeTax_T5
+    - !append MordeakTechnica.VendorItems.BadBatch_T2
+    - !append MordeakTechnica.VendorItems.BadBatch_T3
+    - !append MordeakTechnica.VendorItems.BadBatch_T4
+    - !append MordeakTechnica.VendorItems.BadBatch_T5
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T2
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T3
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T4
+    - !append MordeakTechnica.VendorItems.VelvetLocking_T5
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T2
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T3
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T4
+    - !append MordeakTechnica.VendorItems.AlibiSpoof_T5
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T2
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T3
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T4
+    - !append MordeakTechnica.VendorItems.BlackoutTab_T5
 
 # ==============================================================================
 # RIPPERDOC VENDORS

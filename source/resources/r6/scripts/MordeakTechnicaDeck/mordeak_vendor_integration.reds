@@ -1,9 +1,8 @@
 // Mordeak Technica - Vendor Integration & Dynamic Pricing System
 // Companion script to r6/tweaks/MordeakTechnicaDeck/vendors.yaml.
 // Vendor stock injection is handled natively by TweakXL (!append on Vendors.*).
-// This system applies level-based dynamic pricing to Mordeak quickhack programs,
-// supports redeeming the Complete Quickhack Suite bundle, and tracks collection
-// milestones (awarding Street Cred XP).
+// This system applies level-based dynamic pricing to all 48 tiered Mordeak quickhack
+// programs (12 quickhacks x Tier 2/3/4/5) and tracks collection milestones.
 
 module MordeakTechnica.Vendors
 
@@ -16,6 +15,9 @@ import MordeakTechnica.Settings.*
 public class MordeakVendorShardEntry {
   public let shardName: String;
   public let itemTDBID: TweakDBID;
+  public let itemT3TDBID: TweakDBID;
+  public let itemT4TDBID: TweakDBID;
+  public let itemT5TDBID: TweakDBID;
   public let basePrice: Int32;
 }
 
@@ -26,7 +28,6 @@ public class MordeakVendorShardEntry {
 public class MordeakVendorIntegration extends ScriptableSystem {
   private let m_kabukiVendorID: TweakDBID;
   private let m_jigJigVendorID: TweakDBID;
-  private let m_suiteBundleID: TweakDBID;
   private let m_shards: array<ref<MordeakVendorShardEntry>>;
 
   public static func Get(game: GameInstance) -> ref<MordeakVendorIntegration> {
@@ -36,7 +37,6 @@ public class MordeakVendorIntegration extends ScriptableSystem {
   private func OnAttach() -> Void {
     this.m_kabukiVendorID = t"Vendors.wat_kab_netrunner_01";
     this.m_jigJigVendorID = t"Vendors.wbr_jpn_netrunner_01";
-    this.m_suiteBundleID = t"Items.Mordeak_QuickhackSuite_Complete";
     ArrayClear(this.m_shards);
     this.InitializeCatalog();
   }
@@ -46,31 +46,118 @@ public class MordeakVendorIntegration extends ScriptableSystem {
   }
 
   private func InitializeCatalog() -> Void {
-    // Tier 1 (Uncommon)
-    this.RegisterEntry("PhantomPulse", t"Items.Mordeak_PhantomPulseProgram", 2000);
-
-    // Tier 2 (Rare)
-    this.RegisterEntry("SkimLedger", t"Items.Mordeak_SkimLedgerProgram", 5000);
-    this.RegisterEntry("DeadZonePing", t"Items.Mordeak_DeadZonePingProgram", 5500);
-    this.RegisterEntry("SiphonCharge", t"Items.Mordeak_SiphonChargeProgram", 5000);
-    this.RegisterEntry("DollhouseLoop", t"Items.Mordeak_DollhouseLoopProgram", 6000);
-    this.RegisterEntry("BlackMarketSpoof", t"Items.Mordeak_BlackMarketSpoofProgram", 5500);
-
-    // Tier 3 (Epic)
-    this.RegisterEntry("FrictionBurn", t"Items.Mordeak_FrictionBurnProgram", 8500);
-    this.RegisterEntry("ChromeTax", t"Items.Mordeak_ChromeTaxProgram", 8000);
-    this.RegisterEntry("BadBatch", t"Items.Mordeak_BadBatchProgram", 9000);
-    this.RegisterEntry("VelvetLocking", t"Items.Mordeak_VelvetLockingProgram", 9500);
-
-    // Tier 4 (Legendary)
-    this.RegisterEntry("AlibiSpoof", t"Items.Mordeak_AlibiSpoofProgram", 15000);
-    this.RegisterEntry("BlackoutTab", t"Items.Mordeak_BlackoutTabProgram", 16000);
+    this.RegisterEntry(
+      "PhantomPulse",
+      t"Items.Mordeak_PhantomPulseProgram",
+      t"Items.Mordeak_PhantomPulseProgram_Rare",
+      t"Items.Mordeak_PhantomPulseProgram_Epic",
+      t"Items.Mordeak_PhantomPulseProgram_Legendary",
+      1500
+    );
+    this.RegisterEntry(
+      "SkimLedger",
+      t"Items.Mordeak_SkimLedgerProgram",
+      t"Items.Mordeak_SkimLedgerProgram_Rare",
+      t"Items.Mordeak_SkimLedgerProgram_Epic",
+      t"Items.Mordeak_SkimLedgerProgram_Legendary",
+      2000
+    );
+    this.RegisterEntry(
+      "SiphonCharge",
+      t"Items.Mordeak_SiphonChargeProgram",
+      t"Items.Mordeak_SiphonChargeProgram_Rare",
+      t"Items.Mordeak_SiphonChargeProgram_Epic",
+      t"Items.Mordeak_SiphonChargeProgram_Legendary",
+      2000
+    );
+    this.RegisterEntry(
+      "DeadZonePing",
+      t"Items.Mordeak_DeadZonePingProgram",
+      t"Items.Mordeak_DeadZonePingProgram_Rare",
+      t"Items.Mordeak_DeadZonePingProgram_Epic",
+      t"Items.Mordeak_DeadZonePingProgram_Legendary",
+      2200
+    );
+    this.RegisterEntry(
+      "BlackMarketSpoof",
+      t"Items.Mordeak_BlackMarketSpoofProgram",
+      t"Items.Mordeak_BlackMarketSpoofProgram_Rare",
+      t"Items.Mordeak_BlackMarketSpoofProgram_Epic",
+      t"Items.Mordeak_BlackMarketSpoofProgram_Legendary",
+      2200
+    );
+    this.RegisterEntry(
+      "DollhouseLoop",
+      t"Items.Mordeak_DollhouseLoopProgram",
+      t"Items.Mordeak_DollhouseLoopProgram_Rare",
+      t"Items.Mordeak_DollhouseLoopProgram_Epic",
+      t"Items.Mordeak_DollhouseLoopProgram_Legendary",
+      2500
+    );
+    this.RegisterEntry(
+      "ChromeTax",
+      t"Items.Mordeak_ChromeTaxProgram",
+      t"Items.Mordeak_ChromeTaxProgram_Rare",
+      t"Items.Mordeak_ChromeTaxProgram_Epic",
+      t"Items.Mordeak_ChromeTaxProgram_Legendary",
+      2800
+    );
+    this.RegisterEntry(
+      "FrictionBurn",
+      t"Items.Mordeak_FrictionBurnProgram",
+      t"Items.Mordeak_FrictionBurnProgram_Rare",
+      t"Items.Mordeak_FrictionBurnProgram_Epic",
+      t"Items.Mordeak_FrictionBurnProgram_Legendary",
+      3000
+    );
+    this.RegisterEntry(
+      "BadBatch",
+      t"Items.Mordeak_BadBatchProgram",
+      t"Items.Mordeak_BadBatchProgram_Rare",
+      t"Items.Mordeak_BadBatchProgram_Epic",
+      t"Items.Mordeak_BadBatchProgram_Legendary",
+      3200
+    );
+    this.RegisterEntry(
+      "VelvetLocking",
+      t"Items.Mordeak_VelvetLockingProgram",
+      t"Items.Mordeak_VelvetLockingProgram_Rare",
+      t"Items.Mordeak_VelvetLockingProgram_Epic",
+      t"Items.Mordeak_VelvetLockingProgram_Legendary",
+      3400
+    );
+    this.RegisterEntry(
+      "AlibiSpoof",
+      t"Items.Mordeak_AlibiSpoofProgram",
+      t"Items.Mordeak_AlibiSpoofProgram_Rare",
+      t"Items.Mordeak_AlibiSpoofProgram_Epic",
+      t"Items.Mordeak_AlibiSpoofProgram_Legendary",
+      3800
+    );
+    this.RegisterEntry(
+      "BlackoutTab",
+      t"Items.Mordeak_BlackoutTabProgram",
+      t"Items.Mordeak_BlackoutTabProgram_Rare",
+      t"Items.Mordeak_BlackoutTabProgram_Epic",
+      t"Items.Mordeak_BlackoutTabProgram_Legendary",
+      4000
+    );
   }
 
-  private func RegisterEntry(shardName: String, itemTDBID: TweakDBID, basePrice: Int32) -> Void {
+  private func RegisterEntry(
+    shardName: String,
+    itemT2: TweakDBID,
+    itemT3: TweakDBID,
+    itemT4: TweakDBID,
+    itemT5: TweakDBID,
+    basePrice: Int32
+  ) -> Void {
     let entry = new MordeakVendorShardEntry();
     entry.shardName = shardName;
-    entry.itemTDBID = itemTDBID;
+    entry.itemTDBID = itemT2;
+    entry.itemT3TDBID = itemT3;
+    entry.itemT4TDBID = itemT4;
+    entry.itemT5TDBID = itemT5;
     entry.basePrice = basePrice;
     ArrayPush(this.m_shards, entry);
   }
@@ -80,13 +167,13 @@ public class MordeakVendorIntegration extends ScriptableSystem {
   // ============================================================================
 
   public func IsMordeakQuickhackItem(itemTDBID: TweakDBID) -> Bool {
-    if itemTDBID == this.m_suiteBundleID {
-      return true;
-    }
-
     let i = 0;
     while i < ArraySize(this.m_shards) {
-      if this.m_shards[i].itemTDBID == itemTDBID {
+      let s = this.m_shards[i];
+      if Equals(itemTDBID, s.itemTDBID)
+        || Equals(itemTDBID, s.itemT3TDBID)
+        || Equals(itemTDBID, s.itemT4TDBID)
+        || Equals(itemTDBID, s.itemT5TDBID) {
         return true;
       }
       i += 1;
@@ -148,38 +235,8 @@ public class MordeakVendorIntegration extends ScriptableSystem {
   }
 
   // ============================================================================
-  // COMPLETE QUICKHACK SUITE BUNDLE & COLLECTION MILESTONES
+  // COLLECTION MILESTONES (Counts any tier T2-T5 owned per quickhack)
   // ============================================================================
-
-  public func RedeemCompleteSuiteBundle(player: wref<PlayerPuppet>) -> Bool {
-    if !IsDefined(player) {
-      return false;
-    }
-
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-    if !IsDefined(ts) {
-      return false;
-    }
-
-    let bundleItemID = ItemID.FromTDBID(this.m_suiteBundleID);
-    if ts.GetItemQuantity(player, bundleItemID) <= 0 {
-      return false;
-    }
-
-    let i = 0;
-    while i < ArraySize(this.m_shards) {
-      let progID = ItemID.FromTDBID(this.m_shards[i].itemTDBID);
-      if ts.GetItemQuantity(player, progID) <= 0 {
-        ts.GiveItem(player, progID, 1);
-      }
-      i += 1;
-    }
-
-    ts.RemoveItem(player, bundleItemID, 1);
-    this.ShowNotification("Mordeak Technica Complete Quickhack Suite unpacked: all 12 programs installed.");
-    this.CheckCollectionMilestones(player);
-    return true;
-  }
 
   public func CheckCollectionMilestones(player: wref<PlayerPuppet>) -> Void {
     if !IsDefined(player) {
@@ -196,7 +253,11 @@ public class MordeakVendorIntegration extends ScriptableSystem {
     let ownedCount = 0;
     let i = 0;
     while i < ArraySize(this.m_shards) {
-      if ts.GetItemQuantity(player, ItemID.FromTDBID(this.m_shards[i].itemTDBID)) > 0 {
+      let s = this.m_shards[i];
+      if ts.GetItemQuantity(player, ItemID.FromTDBID(s.itemTDBID)) > 0
+        || ts.GetItemQuantity(player, ItemID.FromTDBID(s.itemT3TDBID)) > 0
+        || ts.GetItemQuantity(player, ItemID.FromTDBID(s.itemT4TDBID)) > 0
+        || ts.GetItemQuantity(player, ItemID.FromTDBID(s.itemT5TDBID)) > 0 {
         ownedCount += 1;
       }
       i += 1;
@@ -238,7 +299,7 @@ public class MordeakVendorIntegration extends ScriptableSystem {
 }
 
 // ==============================================================================
-// DYNAMIC PRICING HOOK (Applies level scaling to Mordeak quickhacks at vendors)
+// DYNAMIC PRICING HOOK (Applies level scaling to tiered Mordeak quickhacks)
 // ==============================================================================
 
 @wrapMethod(MarketSystem)

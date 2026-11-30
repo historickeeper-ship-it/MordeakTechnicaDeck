@@ -18,9 +18,9 @@ import MordeakTechnica.Vendors.*
 public class MordeakNixStatusReplyDelegate extends MordeakPhoneReplyDelegate {
   private let m_quest: wref<MordeakNetDeckQuest>;
 
-  public static func Create(quest: ref<MordeakNetDeckQuest>) -> ref<MordeakNixStatusReplyDelegate> {
+  public static func Create(questSys: ref<MordeakNetDeckQuest>) -> ref<MordeakNixStatusReplyDelegate> {
     let d = new MordeakNixStatusReplyDelegate();
-    d.m_quest = quest;
+    d.m_quest = questSys;
     return d;
   }
 
@@ -51,10 +51,10 @@ public enum MordeakNetQuestPhase {
 public class MordeakNetQuestTickCallback extends DelayCallback {
   private let m_quest: wref<MordeakNetDeckQuest>;
 
-  public static func Create(quest: ref<MordeakNetDeckQuest>) -> ref<MordeakNetQuestTickCallback> {
-    let cb = new MordeakNetQuestTickCallback();
-    cb.m_quest = quest;
-    return cb;
+  public static func Create(questSys: ref<MordeakNetDeckQuest>) -> ref<MordeakNetQuestTickCallback> {
+    let callback = new MordeakNetQuestTickCallback();
+    callback.m_quest = questSys;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -84,7 +84,9 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   // Spawned NetWatch security detail tracking (Codeware DynamicEntitySystem)
   private let m_squadSpawnRequested: Bool;
   private let m_expectedGuardCount: Int32;
+  private let m_leadEntityID: EntityID;
   private let m_guardEntityIDs: array<EntityID>;
+  private let m_guardInitialized: array<Bool>;
   private let m_guardNPCs: array<wref<NPCPuppet>>;
 
   // In-world terminal direct breach progress (2 ticks / ~6s standing at marked terminal)
@@ -101,12 +103,12 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     this.m_expectedGuardCount = 3;
     this.m_terminalBreachTicks = 0;
     ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
     this.m_phase = MordeakNetQuestPhase.Inactive;
 
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
-    this.RegisterDynamicEntityListener();
 
     let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
     if IsDefined(phoneSys) {
@@ -129,6 +131,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     this.UnregisterHackingListener();
     this.UnregisterActiveMappin();
     ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
   }
 
@@ -177,13 +180,6 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   private func UnregisterHackingListener() -> Void {
     if IsDefined(this.m_hackingBB) && IsDefined(this.m_hackingStateHandle) {
       this.m_hackingBB.UnregisterListenerInt(GetAllBlackboardDefs().HackingMinigame.State, this.m_hackingStateHandle);
-    }
-  }
-
-  private func RegisterDynamicEntityListener() -> Void {
-    let dynSys = GameInstance.GetDynamicEntitySystem(this.GetGameInstance());
-    if IsDefined(dynSys) {
-      dynSys.RegisterListener(n"MordeakTechnica.Quests.NetDeck", this, n"OnGuardEntityEvent");
     }
   }
 
@@ -339,9 +335,24 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       if !anyDefined {
         this.m_squadSpawnRequested = false;
         ArrayClear(this.m_guardEntityIDs);
+        ArrayClear(this.m_guardInitialized);
         ArrayClear(this.m_guardNPCs);
       }
       return;
+    }
+
+    // Resolve and initialize each spawned NetWatch agent as soon as it streams in
+    let game = this.GetGameInstance();
+    let idx = 0;
+    while idx < ArraySize(this.m_guardEntityIDs) {
+      if idx < ArraySize(this.m_guardInitialized) && !this.m_guardInitialized[idx] && EntityID.IsDefined(this.m_guardEntityIDs[idx]) {
+        let spawnedNpc = GameInstance.FindEntityByID(game, this.m_guardEntityIDs[idx]) as NPCPuppet;
+        if IsDefined(spawnedNpc) {
+          this.m_guardInitialized[idx] = true;
+          this.InitializeSpawnedGuard(spawnedNpc, player, Equals(this.m_guardEntityIDs[idx], this.m_leadEntityID));
+        }
+      }
+      idx += 1;
     }
 
     // Wait until all spawned agents have registered before checking clear condition
@@ -366,37 +377,35 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   private func SpawnNetWatchSquad(center: Vector4) -> Void {
-    let dynSys = GameInstance.GetDynamicEntitySystem(this.GetGameInstance());
+    let dynSys = GameInstance.GetDynamicEntitySystem();
     if !IsDefined(dynSys) {
       return;
     }
 
     this.m_squadSpawnRequested = true;
     ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
 
     // 1. NetWatch Field Lead (Elite) at relay core
-    this.SpawnSingleGuard(
+    this.m_leadEntityID = this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchLead",
-      center,
-      [n"MordeakNetDeckGuard", n"MordeakNetDeckLead"]
+      center
     );
 
     // 2. Flanking NetWatch Security Agent (East)
     this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchAgent",
-      new Vector4(center.X + 6.0, center.Y - 4.0, center.Z, 1.0),
-      [n"MordeakNetDeckGuard"]
+      new Vector4(center.X + 6.0, center.Y - 4.0, center.Z, 1.0)
     );
 
     // 3. Flanking NetWatch Security Agent (West)
     this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchAgent",
-      new Vector4(center.X - 6.0, center.Y + 4.0, center.Z, 1.0),
-      [n"MordeakNetDeckGuard"]
+      new Vector4(center.X - 6.0, center.Y + 4.0, center.Z, 1.0)
     );
 
     LogChannel(n"NetDeckQuest", "Requested DynamicEntitySystem spawn for 3-agent NetWatch relay detail.");
@@ -405,9 +414,8 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   private func SpawnSingleGuard(
     dynSys: ref<DynamicEntitySystem>,
     recordID: TweakDBID,
-    pos: Vector4,
-    tags: array<CName>
-  ) -> Void {
+    pos: Vector4
+  ) -> EntityID {
     let spec = new DynamicEntitySpec();
     spec.recordID = recordID;
     spec.position = pos;
@@ -415,32 +423,18 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     spec.persistState = false;
     spec.persistSpawn = false;
     spec.alwaysSpawned = false;
-    spec.tags = tags;
+    spec.tags = [n"MordeakNetDeckGuard"];
 
     let entityID = dynSys.CreateEntity(spec);
     ArrayPush(this.m_guardEntityIDs, entityID);
+    ArrayPush(this.m_guardInitialized, false);
+    return entityID;
   }
 
-  protected cb func OnGuardEntityEvent(event: ref<DynamicEntityEvent>) -> Void {
-    if !ArrayContains(event.tags, n"MordeakNetDeckGuard") || !event.IsSpawned() {
-      return;
-    }
-
-    let game = this.GetGameInstance();
-    let dynSys = GameInstance.GetDynamicEntitySystem(game);
-    if !IsDefined(dynSys) {
-      return;
-    }
-
-    let npc = dynSys.GetEntity(event.entityID) as NPCPuppet;
-    if !IsDefined(npc) {
-      return;
-    }
-
+  private func InitializeSpawnedGuard(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>, isLead: Bool) -> Void {
     ArrayPush(this.m_guardNPCs, npc);
 
     // Make NetWatch detail hostile to V
-    let player = GetPlayer(game);
     if IsDefined(player) {
       let npcAtt = npc.GetAttitudeAgent();
       let playerAtt = player.GetAttitudeAgent();
@@ -450,8 +444,8 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
 
     // Add bonus quickhack components on the Field Lead
-    if ArrayContains(event.tags, n"MordeakNetDeckLead") {
-      let ts = GameInstance.GetTransactionSystem(game);
+    if isLead {
+      let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
       if IsDefined(ts) {
         ts.GiveItem(npc, ItemID.FromTDBID(t"Items.QuickHackEpicMaterial1"), 3);
       }
@@ -573,10 +567,10 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         ts.GiveItem(player, netDeckID, 1);
       }
 
-      // High-tier confiscated quickhacks (Epic Chrome Tax, Epic Friction Burn, Legendary Alibi Spoof)
-      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_ChromeTaxProgram");
-      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_FrictionBurnProgram");
-      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_AlibiSpoofProgram");
+      // High-tier confiscated quickhacks (Tier 4 Epic Chrome Tax, Tier 4 Epic Friction Burn, Tier 5 Legendary Alibi Spoof)
+      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_ChromeTaxProgram_Epic");
+      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_FrictionBurnProgram_Epic");
+      this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_AlibiSpoofProgram_Legendary");
 
       // Bonus server rack quickhack components
       ts.GiveItem(player, ItemID.FromTDBID(t"Items.QuickHackEpicMaterial1"), 5);
@@ -630,12 +624,18 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   // ============================================================================
 
   private func GetWarehousePosition() -> Vector4 {
-    let v3 = TweakDBInterface.GetVector3(t"MordeakTechnica.Quest.NetDeck.warehousePosition", new Vector3(-1490.0, 2415.0, 18.0));
+    let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.NetDeck.warehousePosition"));
+    if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
+      return new Vector4(-1490.0, 2415.0, 18.0, 1.0);
+    }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
 
   private func GetServerRackPosition() -> Vector4 {
-    let v3 = TweakDBInterface.GetVector3(t"MordeakTechnica.Quest.NetDeck.serverRackPosition", new Vector3(-1483.0, 2420.0, 18.0));
+    let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.NetDeck.serverRackPosition"));
+    if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
+      return new Vector4(-1483.0, 2420.0, 18.0, 1.0);
+    }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
 
@@ -753,6 +753,10 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   public func RepeatCurrentObjective() -> Void {
+    if Equals(this.m_phase, MordeakNetQuestPhase.Inactive) {
+      this.ShowQuickFeedback("No active Net Deck quest objective yet.");
+      return;
+    }
     this.SendNixText(this.GetCurrentObjectiveMessage());
   }
 

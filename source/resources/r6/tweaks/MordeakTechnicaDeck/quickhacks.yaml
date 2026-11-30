@@ -1,88 +1,277 @@
 # Mordeak Technica Deck - Custom Quickhack Programs & Actions (TweakXL)
-# Native Cyberpunk 2077 2.x TweakDB records replacing legacy custom YAML/XML.
+# Native Cyberpunk 2077 2.x TweakDB records with full Tier 2 -> Tier 5 progression
+# (Tier 2 Uncommon, Tier 3 Rare, Tier 4 Epic, Tier 5 Legendary) for all 12 programs.
+# Prices scale cleanly by tier, upload speed improves at higher tiers, and
+# mordeak_quickhacks_system.reds scales every payload effect by tier.
 # All displayName / localizedDescription keys map to ArchiveXL onscreens.json.
 
 # ==============================================================================
-# PRICE STAT MODIFIERS
+# TIERED PRICE STAT MODIFIERS (Tier 2 Uncommon -> Tier 5 Legendary)
 # ==============================================================================
 
-Price.Mordeak_Quickhack_PhantomPulse:
+# 1. Phantom Pulse (1,500 / 3,000 / 5,500 / 9,000)
+Price.Mordeak_Quickhack_PhantomPulse_T2:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 2000.0
-
-Price.Mordeak_Quickhack_SkimLedger:
+  value: 1500.0
+Price.Mordeak_Quickhack_PhantomPulse_T3:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 5000.0
-
-Price.Mordeak_Quickhack_SiphonCharge:
-  $type: gamedataConstantStatModifier_Record
-  statType: BaseStats.Price
-  modifierType: Additive
-  value: 5000.0
-
-Price.Mordeak_Quickhack_DeadZonePing:
+  value: 3000.0
+Price.Mordeak_Quickhack_PhantomPulse_T4:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
   value: 5500.0
-
-Price.Mordeak_Quickhack_BlackMarketSpoof:
-  $type: gamedataConstantStatModifier_Record
-  statType: BaseStats.Price
-  modifierType: Additive
-  value: 5500.0
-
-Price.Mordeak_Quickhack_DollhouseLoop:
-  $type: gamedataConstantStatModifier_Record
-  statType: BaseStats.Price
-  modifierType: Additive
-  value: 6000.0
-
-Price.Mordeak_Quickhack_ChromeTax:
-  $type: gamedataConstantStatModifier_Record
-  statType: BaseStats.Price
-  modifierType: Additive
-  value: 8000.0
-
-Price.Mordeak_Quickhack_FrictionBurn:
-  $type: gamedataConstantStatModifier_Record
-  statType: BaseStats.Price
-  modifierType: Additive
-  value: 8500.0
-
-Price.Mordeak_Quickhack_BadBatch:
+Price.Mordeak_Quickhack_PhantomPulse_T5:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
   value: 9000.0
 
-Price.Mordeak_Quickhack_VelvetLocking:
+# 2. Skim Ledger (2,000 / 4,000 / 7,500 / 12,000)
+Price.Mordeak_Quickhack_SkimLedger_T2:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 9500.0
-
-Price.Mordeak_Quickhack_AlibiSpoof:
+  value: 2000.0
+Price.Mordeak_Quickhack_SkimLedger_T3:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 15000.0
+  value: 4000.0
+Price.Mordeak_Quickhack_SkimLedger_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 7500.0
+Price.Mordeak_Quickhack_SkimLedger_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 12000.0
 
-Price.Mordeak_Quickhack_BlackoutTab:
+# 3. Siphon Charge (2,000 / 4,000 / 7,500 / 12,000)
+Price.Mordeak_Quickhack_SiphonCharge_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2000.0
+Price.Mordeak_Quickhack_SiphonCharge_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 4000.0
+Price.Mordeak_Quickhack_SiphonCharge_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 7500.0
+Price.Mordeak_Quickhack_SiphonCharge_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 12000.0
+
+# 4. Dead-Zone Ping (2,200 / 4,500 / 8,000 / 13,000)
+Price.Mordeak_Quickhack_DeadZonePing_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2200.0
+Price.Mordeak_Quickhack_DeadZonePing_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 4500.0
+Price.Mordeak_Quickhack_DeadZonePing_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8000.0
+Price.Mordeak_Quickhack_DeadZonePing_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 13000.0
+
+# 5. Black-Market Spoof (2,200 / 4,500 / 8,000 / 13,000)
+Price.Mordeak_Quickhack_BlackMarketSpoof_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2200.0
+Price.Mordeak_Quickhack_BlackMarketSpoof_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 4500.0
+Price.Mordeak_Quickhack_BlackMarketSpoof_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8000.0
+Price.Mordeak_Quickhack_BlackMarketSpoof_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 13000.0
+
+# 6. Dollhouse Loop (2,500 / 5,000 / 9,000 / 14,500)
+Price.Mordeak_Quickhack_DollhouseLoop_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2500.0
+Price.Mordeak_Quickhack_DollhouseLoop_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5000.0
+Price.Mordeak_Quickhack_DollhouseLoop_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 9000.0
+Price.Mordeak_Quickhack_DollhouseLoop_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 14500.0
+
+# 7. Chrome Tax (2,800 / 5,600 / 10,000 / 16,000)
+Price.Mordeak_Quickhack_ChromeTax_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 2800.0
+Price.Mordeak_Quickhack_ChromeTax_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 5600.0
+Price.Mordeak_Quickhack_ChromeTax_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 10000.0
+Price.Mordeak_Quickhack_ChromeTax_T5:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
   value: 16000.0
 
-Price.Mordeak_QuickhackSuite_Complete:
+# 8. Friction Burn (3,000 / 6,000 / 10,500 / 17,000)
+Price.Mordeak_Quickhack_FrictionBurn_T2:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 50000.0
+  value: 3000.0
+Price.Mordeak_Quickhack_FrictionBurn_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 6000.0
+Price.Mordeak_Quickhack_FrictionBurn_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 10500.0
+Price.Mordeak_Quickhack_FrictionBurn_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 17000.0
+
+# 9. Bad Batch (3,200 / 6,400 / 11,500 / 18,000)
+Price.Mordeak_Quickhack_BadBatch_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 3200.0
+Price.Mordeak_Quickhack_BadBatch_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 6400.0
+Price.Mordeak_Quickhack_BadBatch_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 11500.0
+Price.Mordeak_Quickhack_BadBatch_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 18000.0
+
+# 10. Velvet Locking (3,400 / 6,800 / 12,000 / 19,000)
+Price.Mordeak_Quickhack_VelvetLocking_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 3400.0
+Price.Mordeak_Quickhack_VelvetLocking_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 6800.0
+Price.Mordeak_Quickhack_VelvetLocking_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 12000.0
+Price.Mordeak_Quickhack_VelvetLocking_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 19000.0
+
+# 11. Alibi Spoof (3,800 / 7,600 / 13,500 / 21,000)
+Price.Mordeak_Quickhack_AlibiSpoof_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 3800.0
+Price.Mordeak_Quickhack_AlibiSpoof_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 7600.0
+Price.Mordeak_Quickhack_AlibiSpoof_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 13500.0
+Price.Mordeak_Quickhack_AlibiSpoof_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 21000.0
+
+# 12. Blackout Tab (4,000 / 8,000 / 14,500 / 22,500)
+Price.Mordeak_Quickhack_BlackoutTab_T2:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 4000.0
+Price.Mordeak_Quickhack_BlackoutTab_T3:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 8000.0
+Price.Mordeak_Quickhack_BlackoutTab_T4:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 14500.0
+Price.Mordeak_Quickhack_BlackoutTab_T5:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Price
+  modifierType: Additive
+  value: 22500.0
 
 # ==============================================================================
 # QUICKHACK UI ICON & SCANNER INTERACTION RECORDS
@@ -222,7 +411,7 @@ Interactions.Mordeak_VelvetLocking:
   actionIcon: UIIcon.Mordeak_VelvetLocking
 
 # ==============================================================================
-# 1. SKIM LEDGER (Covert / Utility - Rare)
+# 1. SKIM LEDGER (Covert / Utility — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_SkimLedgerHack:
@@ -243,25 +432,82 @@ QuickHack.Mordeak_SkimLedgerHack:
           modifierType: Additive
           value: 2.0
 
-Items.Mordeak_SkimLedgerProgram:
+QuickHack.Mordeak_SkimLedgerHack_T3:
+  $base: QuickHack.Mordeak_SkimLedgerHack
+  actionName: Mordeak_SkimLedger_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.2
+
+QuickHack.Mordeak_SkimLedgerHack_T4:
+  $base: QuickHack.Mordeak_SkimLedgerHack
+  actionName: Mordeak_SkimLedger_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_SkimLedgerHack_T5:
+  $base: QuickHack.Mordeak_SkimLedgerHack
+  actionName: Mordeak_SkimLedger_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.5
+
+Items.Mordeak_SkimLedgerProgram_Base:
   $base: Items.PingLvl3Program
   displayName: LocKey#mordeak_qh_skim_ledger_name
   localizedDescription: LocKey#mordeak_qh_skim_ledger_desc
   icon: UIIcon.Mordeak_SkimLedger
   iconPath: Mordeak_SkimLedger
-  quality: Quality.Rare
-  buyPrice:
-    - Price.Mordeak_Quickhack_SkimLedger
-  objectActions:
-    - QuickHack.Mordeak_SkimLedgerHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Covert
     - !append NegotiableAffection
 
+Items.Mordeak_SkimLedgerProgram:
+  $base: Items.Mordeak_SkimLedgerProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_SkimLedger_T2
+  objectActions:
+    - QuickHack.Mordeak_SkimLedgerHack
+  nextUpgradeItem: Items.Mordeak_SkimLedgerProgram_Rare
+
+Items.Mordeak_SkimLedgerProgram_Rare:
+  $base: Items.Mordeak_SkimLedgerProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_SkimLedger_T3
+  objectActions:
+    - QuickHack.Mordeak_SkimLedgerHack_T3
+  nextUpgradeItem: Items.Mordeak_SkimLedgerProgram_Epic
+
+Items.Mordeak_SkimLedgerProgram_Epic:
+  $base: Items.Mordeak_SkimLedgerProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_SkimLedger_T4
+  objectActions:
+    - QuickHack.Mordeak_SkimLedgerHack_T4
+  nextUpgradeItem: Items.Mordeak_SkimLedgerProgram_Legendary
+
+Items.Mordeak_SkimLedgerProgram_Legendary:
+  $base: Items.Mordeak_SkimLedgerProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_SkimLedger_T5
+  objectActions:
+    - QuickHack.Mordeak_SkimLedgerHack_T5
+
 # ==============================================================================
-# 2. DOLLHOUSE LOOP (Control / Stealth - Rare)
+# 2. DOLLHOUSE LOOP (Control / Stealth — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_DollhouseLoopHack:
@@ -282,25 +528,82 @@ QuickHack.Mordeak_DollhouseLoopHack:
           modifierType: Additive
           value: 3.0
 
-Items.Mordeak_DollhouseLoopProgram:
+QuickHack.Mordeak_DollhouseLoopHack_T3:
+  $base: QuickHack.Mordeak_DollhouseLoopHack
+  actionName: Mordeak_DollhouseLoop_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.6
+
+QuickHack.Mordeak_DollhouseLoopHack_T4:
+  $base: QuickHack.Mordeak_DollhouseLoopHack
+  actionName: Mordeak_DollhouseLoop_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.2
+
+QuickHack.Mordeak_DollhouseLoopHack_T5:
+  $base: QuickHack.Mordeak_DollhouseLoopHack
+  actionName: Mordeak_DollhouseLoop_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.8
+
+Items.Mordeak_DollhouseLoopProgram_Base:
   $base: Items.MemoryWipeLvl3Program
   displayName: LocKey#mordeak_qh_dollhouse_loop_name
   localizedDescription: LocKey#mordeak_qh_dollhouse_loop_desc
   icon: UIIcon.Mordeak_DollhouseLoop
   iconPath: Mordeak_DollhouseLoop
-  quality: Quality.Rare
-  buyPrice:
-    - Price.Mordeak_Quickhack_DollhouseLoop
-  objectActions:
-    - QuickHack.Mordeak_DollhouseLoopHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Control
     - !append NeverLockSynergy
 
+Items.Mordeak_DollhouseLoopProgram:
+  $base: Items.Mordeak_DollhouseLoopProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_DollhouseLoop_T2
+  objectActions:
+    - QuickHack.Mordeak_DollhouseLoopHack
+  nextUpgradeItem: Items.Mordeak_DollhouseLoopProgram_Rare
+
+Items.Mordeak_DollhouseLoopProgram_Rare:
+  $base: Items.Mordeak_DollhouseLoopProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_DollhouseLoop_T3
+  objectActions:
+    - QuickHack.Mordeak_DollhouseLoopHack_T3
+  nextUpgradeItem: Items.Mordeak_DollhouseLoopProgram_Epic
+
+Items.Mordeak_DollhouseLoopProgram_Epic:
+  $base: Items.Mordeak_DollhouseLoopProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_DollhouseLoop_T4
+  objectActions:
+    - QuickHack.Mordeak_DollhouseLoopHack_T4
+  nextUpgradeItem: Items.Mordeak_DollhouseLoopProgram_Legendary
+
+Items.Mordeak_DollhouseLoopProgram_Legendary:
+  $base: Items.Mordeak_DollhouseLoopProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_DollhouseLoop_T5
+  objectActions:
+    - QuickHack.Mordeak_DollhouseLoopHack_T5
+
 # ==============================================================================
-# 3. FRICTION BURN (Combat / Thermal+Chemical - Epic)
+# 3. FRICTION BURN (Combat / Thermal+Chemical — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_FrictionBurnHack:
@@ -311,7 +614,7 @@ QuickHack.Mordeak_FrictionBurnHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.0
+      value: 2.2
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -321,25 +624,82 @@ QuickHack.Mordeak_FrictionBurnHack:
           modifierType: Additive
           value: 4.0
 
-Items.Mordeak_FrictionBurnProgram:
+QuickHack.Mordeak_FrictionBurnHack_T3:
+  $base: QuickHack.Mordeak_FrictionBurnHack
+  actionName: Mordeak_FrictionBurn_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_FrictionBurnHack_T4:
+  $base: QuickHack.Mordeak_FrictionBurnHack
+  actionName: Mordeak_FrictionBurn_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.6
+
+QuickHack.Mordeak_FrictionBurnHack_T5:
+  $base: QuickHack.Mordeak_FrictionBurnHack
+  actionName: Mordeak_FrictionBurn_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.3
+
+Items.Mordeak_FrictionBurnProgram_Base:
   $base: Items.OverheatLvl4Program
   displayName: LocKey#mordeak_qh_friction_burn_name
   localizedDescription: LocKey#mordeak_qh_friction_burn_desc
   icon: UIIcon.Mordeak_FrictionBurn
   iconPath: Mordeak_FrictionBurn
-  quality: Quality.Epic
-  buyPrice:
-    - Price.Mordeak_Quickhack_FrictionBurn
-  objectActions:
-    - QuickHack.Mordeak_FrictionBurnHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Combat
     - !append RawDogSynergy
 
+Items.Mordeak_FrictionBurnProgram:
+  $base: Items.Mordeak_FrictionBurnProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_FrictionBurn_T2
+  objectActions:
+    - QuickHack.Mordeak_FrictionBurnHack
+  nextUpgradeItem: Items.Mordeak_FrictionBurnProgram_Rare
+
+Items.Mordeak_FrictionBurnProgram_Rare:
+  $base: Items.Mordeak_FrictionBurnProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_FrictionBurn_T3
+  objectActions:
+    - QuickHack.Mordeak_FrictionBurnHack_T3
+  nextUpgradeItem: Items.Mordeak_FrictionBurnProgram_Epic
+
+Items.Mordeak_FrictionBurnProgram_Epic:
+  $base: Items.Mordeak_FrictionBurnProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_FrictionBurn_T4
+  objectActions:
+    - QuickHack.Mordeak_FrictionBurnHack_T4
+  nextUpgradeItem: Items.Mordeak_FrictionBurnProgram_Legendary
+
+Items.Mordeak_FrictionBurnProgram_Legendary:
+  $base: Items.Mordeak_FrictionBurnProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_FrictionBurn_T5
+  objectActions:
+    - QuickHack.Mordeak_FrictionBurnHack_T5
+
 # ==============================================================================
-# 4. DEAD-ZONE PING (Covert / Recon - Rare)
+# 4. DEAD-ZONE PING (Covert / Recon — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_DeadZonePingHack:
@@ -350,7 +710,7 @@ QuickHack.Mordeak_DeadZonePingHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 1.5
+      value: 1.6
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -360,25 +720,82 @@ QuickHack.Mordeak_DeadZonePingHack:
           modifierType: Additive
           value: 2.0
 
-Items.Mordeak_DeadZonePingProgram:
+QuickHack.Mordeak_DeadZonePingHack_T3:
+  $base: QuickHack.Mordeak_DeadZonePingHack
+  actionName: Mordeak_DeadZonePing_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.3
+
+QuickHack.Mordeak_DeadZonePingHack_T4:
+  $base: QuickHack.Mordeak_DeadZonePingHack
+  actionName: Mordeak_DeadZonePing_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.0
+
+QuickHack.Mordeak_DeadZonePingHack_T5:
+  $base: QuickHack.Mordeak_DeadZonePingHack
+  actionName: Mordeak_DeadZonePing_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 0.8
+
+Items.Mordeak_DeadZonePingProgram_Base:
   $base: Items.PingLvl3Program
   displayName: LocKey#mordeak_qh_deadzone_ping_name
   localizedDescription: LocKey#mordeak_qh_deadzone_ping_desc
   icon: UIIcon.Mordeak_DeadZonePing
   iconPath: Mordeak_DeadZonePing
-  quality: Quality.Rare
-  buyPrice:
-    - Price.Mordeak_Quickhack_DeadZonePing
-  objectActions:
-    - QuickHack.Mordeak_DeadZonePingHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Covert
     - !append NeverLockSynergy
 
+Items.Mordeak_DeadZonePingProgram:
+  $base: Items.Mordeak_DeadZonePingProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_DeadZonePing_T2
+  objectActions:
+    - QuickHack.Mordeak_DeadZonePingHack
+  nextUpgradeItem: Items.Mordeak_DeadZonePingProgram_Rare
+
+Items.Mordeak_DeadZonePingProgram_Rare:
+  $base: Items.Mordeak_DeadZonePingProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_DeadZonePing_T3
+  objectActions:
+    - QuickHack.Mordeak_DeadZonePingHack_T3
+  nextUpgradeItem: Items.Mordeak_DeadZonePingProgram_Epic
+
+Items.Mordeak_DeadZonePingProgram_Epic:
+  $base: Items.Mordeak_DeadZonePingProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_DeadZonePing_T4
+  objectActions:
+    - QuickHack.Mordeak_DeadZonePingHack_T4
+  nextUpgradeItem: Items.Mordeak_DeadZonePingProgram_Legendary
+
+Items.Mordeak_DeadZonePingProgram_Legendary:
+  $base: Items.Mordeak_DeadZonePingProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_DeadZonePing_T5
+  objectActions:
+    - QuickHack.Mordeak_DeadZonePingHack_T5
+
 # ==============================================================================
-# 5. BAD BATCH (Combat / Contagion - Epic)
+# 5. BAD BATCH (Combat / Contagion — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_BadBatchHack:
@@ -389,7 +806,7 @@ QuickHack.Mordeak_BadBatchHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.5
+      value: 2.6
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -399,25 +816,82 @@ QuickHack.Mordeak_BadBatchHack:
           modifierType: Additive
           value: 4.0
 
-Items.Mordeak_BadBatchProgram:
+QuickHack.Mordeak_BadBatchHack_T3:
+  $base: QuickHack.Mordeak_BadBatchHack
+  actionName: Mordeak_BadBatch_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.2
+
+QuickHack.Mordeak_BadBatchHack_T4:
+  $base: QuickHack.Mordeak_BadBatchHack
+  actionName: Mordeak_BadBatch_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_BadBatchHack_T5:
+  $base: QuickHack.Mordeak_BadBatchHack
+  actionName: Mordeak_BadBatch_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.5
+
+Items.Mordeak_BadBatchProgram_Base:
   $base: Items.ContagionLvl4Program
   displayName: LocKey#mordeak_qh_bad_batch_name
   localizedDescription: LocKey#mordeak_qh_bad_batch_desc
   icon: UIIcon.Mordeak_BadBatch
   iconPath: Mordeak_BadBatch
-  quality: Quality.Epic
-  buyPrice:
-    - Price.Mordeak_Quickhack_BadBatch
-  objectActions:
-    - QuickHack.Mordeak_BadBatchHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Combat
     - !append Contagion
 
+Items.Mordeak_BadBatchProgram:
+  $base: Items.Mordeak_BadBatchProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_BadBatch_T2
+  objectActions:
+    - QuickHack.Mordeak_BadBatchHack
+  nextUpgradeItem: Items.Mordeak_BadBatchProgram_Rare
+
+Items.Mordeak_BadBatchProgram_Rare:
+  $base: Items.Mordeak_BadBatchProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_BadBatch_T3
+  objectActions:
+    - QuickHack.Mordeak_BadBatchHack_T3
+  nextUpgradeItem: Items.Mordeak_BadBatchProgram_Epic
+
+Items.Mordeak_BadBatchProgram_Epic:
+  $base: Items.Mordeak_BadBatchProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_BadBatch_T4
+  objectActions:
+    - QuickHack.Mordeak_BadBatchHack_T4
+  nextUpgradeItem: Items.Mordeak_BadBatchProgram_Legendary
+
+Items.Mordeak_BadBatchProgram_Legendary:
+  $base: Items.Mordeak_BadBatchProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_BadBatch_T5
+  objectActions:
+    - QuickHack.Mordeak_BadBatchHack_T5
+
 # ==============================================================================
-# 6. ALIBI SPOOF (Covert / Trace Reset - Legendary)
+# 6. ALIBI SPOOF (Covert / Trace Reset — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_AlibiSpoofHack:
@@ -428,7 +902,7 @@ QuickHack.Mordeak_AlibiSpoofHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.0
+      value: 2.3
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -438,25 +912,82 @@ QuickHack.Mordeak_AlibiSpoofHack:
           modifierType: Additive
           value: 5.0
 
-Items.Mordeak_AlibiSpoofProgram:
+QuickHack.Mordeak_AlibiSpoofHack_T3:
+  $base: QuickHack.Mordeak_AlibiSpoofHack
+  actionName: Mordeak_AlibiSpoof_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+
+QuickHack.Mordeak_AlibiSpoofHack_T4:
+  $base: QuickHack.Mordeak_AlibiSpoofHack
+  actionName: Mordeak_AlibiSpoof_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.7
+
+QuickHack.Mordeak_AlibiSpoofHack_T5:
+  $base: QuickHack.Mordeak_AlibiSpoofHack
+  actionName: Mordeak_AlibiSpoof_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.4
+
+Items.Mordeak_AlibiSpoofProgram_Base:
   $base: Items.MemoryWipeLvl4Program
   displayName: LocKey#mordeak_qh_alibi_spoof_name
   localizedDescription: LocKey#mordeak_qh_alibi_spoof_desc
   icon: UIIcon.Mordeak_AlibiSpoof
   iconPath: Mordeak_AlibiSpoof
-  quality: Quality.Legendary
-  buyPrice:
-    - Price.Mordeak_Quickhack_AlibiSpoof
-  objectActions:
-    - QuickHack.Mordeak_AlibiSpoofHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Covert
     - !append TraceReset
 
+Items.Mordeak_AlibiSpoofProgram:
+  $base: Items.Mordeak_AlibiSpoofProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_AlibiSpoof_T2
+  objectActions:
+    - QuickHack.Mordeak_AlibiSpoofHack
+  nextUpgradeItem: Items.Mordeak_AlibiSpoofProgram_Rare
+
+Items.Mordeak_AlibiSpoofProgram_Rare:
+  $base: Items.Mordeak_AlibiSpoofProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_AlibiSpoof_T3
+  objectActions:
+    - QuickHack.Mordeak_AlibiSpoofHack_T3
+  nextUpgradeItem: Items.Mordeak_AlibiSpoofProgram_Epic
+
+Items.Mordeak_AlibiSpoofProgram_Epic:
+  $base: Items.Mordeak_AlibiSpoofProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_AlibiSpoof_T4
+  objectActions:
+    - QuickHack.Mordeak_AlibiSpoofHack_T4
+  nextUpgradeItem: Items.Mordeak_AlibiSpoofProgram_Legendary
+
+Items.Mordeak_AlibiSpoofProgram_Legendary:
+  $base: Items.Mordeak_AlibiSpoofProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_AlibiSpoof_T5
+  objectActions:
+    - QuickHack.Mordeak_AlibiSpoofHack_T5
+
 # ==============================================================================
-# 7. BLACKOUT TAB (Control / Ultimate - Legendary)
+# 7. BLACKOUT TAB (Control / Ultimate — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_BlackoutTabHack:
@@ -467,7 +998,7 @@ QuickHack.Mordeak_BlackoutTabHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 3.0
+      value: 3.2
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -477,25 +1008,82 @@ QuickHack.Mordeak_BlackoutTabHack:
           modifierType: Additive
           value: 6.0
 
-Items.Mordeak_BlackoutTabProgram:
+QuickHack.Mordeak_BlackoutTabHack_T3:
+  $base: QuickHack.Mordeak_BlackoutTabHack
+  actionName: Mordeak_BlackoutTab_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.8
+
+QuickHack.Mordeak_BlackoutTabHack_T4:
+  $base: QuickHack.Mordeak_BlackoutTabHack
+  actionName: Mordeak_BlackoutTab_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.4
+
+QuickHack.Mordeak_BlackoutTabHack_T5:
+  $base: QuickHack.Mordeak_BlackoutTabHack
+  actionName: Mordeak_BlackoutTab_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.0
+
+Items.Mordeak_BlackoutTabProgram_Base:
   $base: Items.SystemCollapseLvl4Program
   displayName: LocKey#mordeak_qh_blackout_tab_name
   localizedDescription: LocKey#mordeak_qh_blackout_tab_desc
   icon: UIIcon.Mordeak_BlackoutTab
   iconPath: Mordeak_BlackoutTab
-  quality: Quality.Legendary
-  buyPrice:
-    - Price.Mordeak_Quickhack_BlackoutTab
-  objectActions:
-    - QuickHack.Mordeak_BlackoutTabHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Control
     - !append Ultimate
 
+Items.Mordeak_BlackoutTabProgram:
+  $base: Items.Mordeak_BlackoutTabProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackoutTab_T2
+  objectActions:
+    - QuickHack.Mordeak_BlackoutTabHack
+  nextUpgradeItem: Items.Mordeak_BlackoutTabProgram_Rare
+
+Items.Mordeak_BlackoutTabProgram_Rare:
+  $base: Items.Mordeak_BlackoutTabProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackoutTab_T3
+  objectActions:
+    - QuickHack.Mordeak_BlackoutTabHack_T3
+  nextUpgradeItem: Items.Mordeak_BlackoutTabProgram_Epic
+
+Items.Mordeak_BlackoutTabProgram_Epic:
+  $base: Items.Mordeak_BlackoutTabProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackoutTab_T4
+  objectActions:
+    - QuickHack.Mordeak_BlackoutTabHack_T4
+  nextUpgradeItem: Items.Mordeak_BlackoutTabProgram_Legendary
+
+Items.Mordeak_BlackoutTabProgram_Legendary:
+  $base: Items.Mordeak_BlackoutTabProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackoutTab_T5
+  objectActions:
+    - QuickHack.Mordeak_BlackoutTabHack_T5
+
 # ==============================================================================
-# 8. CHROME TAX (Utility / Debuff - Epic)
+# 8. CHROME TAX (Utility / Debuff — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_ChromeTaxHack:
@@ -506,7 +1094,7 @@ QuickHack.Mordeak_ChromeTaxHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.0
+      value: 2.2
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -516,25 +1104,82 @@ QuickHack.Mordeak_ChromeTaxHack:
           modifierType: Additive
           value: 3.0
 
-Items.Mordeak_ChromeTaxProgram:
+QuickHack.Mordeak_ChromeTaxHack_T3:
+  $base: QuickHack.Mordeak_ChromeTaxHack
+  actionName: Mordeak_ChromeTax_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_ChromeTaxHack_T4:
+  $base: QuickHack.Mordeak_ChromeTaxHack
+  actionName: Mordeak_ChromeTax_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.6
+
+QuickHack.Mordeak_ChromeTaxHack_T5:
+  $base: QuickHack.Mordeak_ChromeTaxHack
+  actionName: Mordeak_ChromeTax_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.3
+
+Items.Mordeak_ChromeTaxProgram_Base:
   $base: Items.DisableCyberwareLvl4Program
   displayName: LocKey#mordeak_qh_chrome_tax_name
   localizedDescription: LocKey#mordeak_qh_chrome_tax_desc
   icon: UIIcon.Mordeak_ChromeTax
   iconPath: Mordeak_ChromeTax
-  quality: Quality.Epic
-  buyPrice:
-    - Price.Mordeak_Quickhack_ChromeTax
-  objectActions:
-    - QuickHack.Mordeak_ChromeTaxHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Utility
     - !append Debuff
 
+Items.Mordeak_ChromeTaxProgram:
+  $base: Items.Mordeak_ChromeTaxProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_ChromeTax_T2
+  objectActions:
+    - QuickHack.Mordeak_ChromeTaxHack
+  nextUpgradeItem: Items.Mordeak_ChromeTaxProgram_Rare
+
+Items.Mordeak_ChromeTaxProgram_Rare:
+  $base: Items.Mordeak_ChromeTaxProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_ChromeTax_T3
+  objectActions:
+    - QuickHack.Mordeak_ChromeTaxHack_T3
+  nextUpgradeItem: Items.Mordeak_ChromeTaxProgram_Epic
+
+Items.Mordeak_ChromeTaxProgram_Epic:
+  $base: Items.Mordeak_ChromeTaxProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_ChromeTax_T4
+  objectActions:
+    - QuickHack.Mordeak_ChromeTaxHack_T4
+  nextUpgradeItem: Items.Mordeak_ChromeTaxProgram_Legendary
+
+Items.Mordeak_ChromeTaxProgram_Legendary:
+  $base: Items.Mordeak_ChromeTaxProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_ChromeTax_T5
+  objectActions:
+    - QuickHack.Mordeak_ChromeTaxHack_T5
+
 # ==============================================================================
-# 9. PHANTOM PULSE (Covert / Distraction - Uncommon)
+# 9. PHANTOM PULSE (Covert / Distraction — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_PhantomPulseHack:
@@ -555,25 +1200,82 @@ QuickHack.Mordeak_PhantomPulseHack:
           modifierType: Additive
           value: 1.0
 
-Items.Mordeak_PhantomPulseProgram:
+QuickHack.Mordeak_PhantomPulseHack_T3:
+  $base: QuickHack.Mordeak_PhantomPulseHack
+  actionName: Mordeak_PhantomPulse_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.2
+
+QuickHack.Mordeak_PhantomPulseHack_T4:
+  $base: QuickHack.Mordeak_PhantomPulseHack
+  actionName: Mordeak_PhantomPulse_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.0
+
+QuickHack.Mordeak_PhantomPulseHack_T5:
+  $base: QuickHack.Mordeak_PhantomPulseHack
+  actionName: Mordeak_PhantomPulse_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 0.8
+
+Items.Mordeak_PhantomPulseProgram_Base:
   $base: Items.WhistleLvl2Program
   displayName: LocKey#mordeak_qh_phantom_pulse_name
   localizedDescription: LocKey#mordeak_qh_phantom_pulse_desc
   icon: UIIcon.Mordeak_PhantomPulse
   iconPath: Mordeak_PhantomPulse
-  quality: Quality.Uncommon
-  buyPrice:
-    - Price.Mordeak_Quickhack_PhantomPulse
-  objectActions:
-    - QuickHack.Mordeak_PhantomPulseHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Covert
     - !append NeverLockSynergy
 
+Items.Mordeak_PhantomPulseProgram:
+  $base: Items.Mordeak_PhantomPulseProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_PhantomPulse_T2
+  objectActions:
+    - QuickHack.Mordeak_PhantomPulseHack
+  nextUpgradeItem: Items.Mordeak_PhantomPulseProgram_Rare
+
+Items.Mordeak_PhantomPulseProgram_Rare:
+  $base: Items.Mordeak_PhantomPulseProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_PhantomPulse_T3
+  objectActions:
+    - QuickHack.Mordeak_PhantomPulseHack_T3
+  nextUpgradeItem: Items.Mordeak_PhantomPulseProgram_Epic
+
+Items.Mordeak_PhantomPulseProgram_Epic:
+  $base: Items.Mordeak_PhantomPulseProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_PhantomPulse_T4
+  objectActions:
+    - QuickHack.Mordeak_PhantomPulseHack_T4
+  nextUpgradeItem: Items.Mordeak_PhantomPulseProgram_Legendary
+
+Items.Mordeak_PhantomPulseProgram_Legendary:
+  $base: Items.Mordeak_PhantomPulseProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_PhantomPulse_T5
+  objectActions:
+    - QuickHack.Mordeak_PhantomPulseHack_T5
+
 # ==============================================================================
-# 10. SIPHON CHARGE (Combat / Utility - Rare)
+# 10. SIPHON CHARGE (Combat / Utility — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_SiphonChargeHack:
@@ -594,25 +1296,82 @@ QuickHack.Mordeak_SiphonChargeHack:
           modifierType: Additive
           value: 2.0
 
-Items.Mordeak_SiphonChargeProgram:
+QuickHack.Mordeak_SiphonChargeHack_T3:
+  $base: QuickHack.Mordeak_SiphonChargeHack
+  actionName: Mordeak_SiphonCharge_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.7
+
+QuickHack.Mordeak_SiphonChargeHack_T4:
+  $base: QuickHack.Mordeak_SiphonChargeHack
+  actionName: Mordeak_SiphonCharge_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.4
+
+QuickHack.Mordeak_SiphonChargeHack_T5:
+  $base: QuickHack.Mordeak_SiphonChargeHack
+  actionName: Mordeak_SiphonCharge_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.1
+
+Items.Mordeak_SiphonChargeProgram_Base:
   $base: Items.WeaponMalfunctionLvl3Program
   displayName: LocKey#mordeak_qh_siphon_charge_name
   localizedDescription: LocKey#mordeak_qh_siphon_charge_desc
   icon: UIIcon.Mordeak_SiphonCharge
   iconPath: Mordeak_SiphonCharge
-  quality: Quality.Rare
-  buyPrice:
-    - Price.Mordeak_Quickhack_SiphonCharge
-  objectActions:
-    - QuickHack.Mordeak_SiphonChargeHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Combat
     - !append RawDogSynergy
 
+Items.Mordeak_SiphonChargeProgram:
+  $base: Items.Mordeak_SiphonChargeProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_SiphonCharge_T2
+  objectActions:
+    - QuickHack.Mordeak_SiphonChargeHack
+  nextUpgradeItem: Items.Mordeak_SiphonChargeProgram_Rare
+
+Items.Mordeak_SiphonChargeProgram_Rare:
+  $base: Items.Mordeak_SiphonChargeProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_SiphonCharge_T3
+  objectActions:
+    - QuickHack.Mordeak_SiphonChargeHack_T3
+  nextUpgradeItem: Items.Mordeak_SiphonChargeProgram_Epic
+
+Items.Mordeak_SiphonChargeProgram_Epic:
+  $base: Items.Mordeak_SiphonChargeProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_SiphonCharge_T4
+  objectActions:
+    - QuickHack.Mordeak_SiphonChargeHack_T4
+  nextUpgradeItem: Items.Mordeak_SiphonChargeProgram_Legendary
+
+Items.Mordeak_SiphonChargeProgram_Legendary:
+  $base: Items.Mordeak_SiphonChargeProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_SiphonCharge_T5
+  objectActions:
+    - QuickHack.Mordeak_SiphonChargeHack_T5
+
 # ==============================================================================
-# 11. BLACK-MARKET SPOOF (Utility / Economy - Rare)
+# 11. BLACK-MARKET SPOOF (Utility / Economy — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_BlackMarketSpoofHack:
@@ -623,7 +1382,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.0
+      value: 2.2
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -633,25 +1392,82 @@ QuickHack.Mordeak_BlackMarketSpoofHack:
           modifierType: Additive
           value: 3.0
 
-Items.Mordeak_BlackMarketSpoofProgram:
+QuickHack.Mordeak_BlackMarketSpoofHack_T3:
+  $base: QuickHack.Mordeak_BlackMarketSpoofHack
+  actionName: Mordeak_BlackMarketSpoof_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_BlackMarketSpoofHack_T4:
+  $base: QuickHack.Mordeak_BlackMarketSpoofHack
+  actionName: Mordeak_BlackMarketSpoof_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.6
+
+QuickHack.Mordeak_BlackMarketSpoofHack_T5:
+  $base: QuickHack.Mordeak_BlackMarketSpoofHack
+  actionName: Mordeak_BlackMarketSpoof_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.3
+
+Items.Mordeak_BlackMarketSpoofProgram_Base:
   $base: Items.MadnessLvl4Program
   displayName: LocKey#mordeak_qh_blackmarket_spoof_name
   localizedDescription: LocKey#mordeak_qh_blackmarket_spoof_desc
   icon: UIIcon.Mordeak_BlackMarketSpoof
   iconPath: Mordeak_BlackMarketSpoof
-  quality: Quality.Rare
-  buyPrice:
-    - Price.Mordeak_Quickhack_BlackMarketSpoof
-  objectActions:
-    - QuickHack.Mordeak_BlackMarketSpoofHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Utility
     - !append SmoothSkinSynergy
 
+Items.Mordeak_BlackMarketSpoofProgram:
+  $base: Items.Mordeak_BlackMarketSpoofProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackMarketSpoof_T2
+  objectActions:
+    - QuickHack.Mordeak_BlackMarketSpoofHack
+  nextUpgradeItem: Items.Mordeak_BlackMarketSpoofProgram_Rare
+
+Items.Mordeak_BlackMarketSpoofProgram_Rare:
+  $base: Items.Mordeak_BlackMarketSpoofProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackMarketSpoof_T3
+  objectActions:
+    - QuickHack.Mordeak_BlackMarketSpoofHack_T3
+  nextUpgradeItem: Items.Mordeak_BlackMarketSpoofProgram_Epic
+
+Items.Mordeak_BlackMarketSpoofProgram_Epic:
+  $base: Items.Mordeak_BlackMarketSpoofProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackMarketSpoof_T4
+  objectActions:
+    - QuickHack.Mordeak_BlackMarketSpoofHack_T4
+  nextUpgradeItem: Items.Mordeak_BlackMarketSpoofProgram_Legendary
+
+Items.Mordeak_BlackMarketSpoofProgram_Legendary:
+  $base: Items.Mordeak_BlackMarketSpoofProgram_Base
+  quality: Quality.Legendary
+  buyPrice:
+    - Price.Mordeak_Quickhack_BlackMarketSpoof_T5
+  objectActions:
+    - QuickHack.Mordeak_BlackMarketSpoofHack_T5
+
 # ==============================================================================
-# 12. VELVET LOCKING (Control / Non-Lethal - Epic)
+# 12. VELVET LOCKING (Control / Non-Lethal — Tier 2 -> Tier 5)
 # ==============================================================================
 
 QuickHack.Mordeak_VelvetLockingHack:
@@ -662,7 +1478,7 @@ QuickHack.Mordeak_VelvetLockingHack:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
       modifierType: Additive
-      value: 2.5
+      value: 2.6
   costs:
     - $type: gamedataStatPoolCost_Record
       statPool: BaseStatPools.Memory
@@ -672,39 +1488,79 @@ QuickHack.Mordeak_VelvetLockingHack:
           modifierType: Additive
           value: 4.0
 
-Items.Mordeak_VelvetLockingProgram:
+QuickHack.Mordeak_VelvetLockingHack_T3:
+  $base: QuickHack.Mordeak_VelvetLockingHack
+  actionName: Mordeak_VelvetLocking_T3
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 2.2
+
+QuickHack.Mordeak_VelvetLockingHack_T4:
+  $base: QuickHack.Mordeak_VelvetLockingHack
+  actionName: Mordeak_VelvetLocking_T4
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.9
+
+QuickHack.Mordeak_VelvetLockingHack_T5:
+  $base: QuickHack.Mordeak_VelvetLockingHack
+  actionName: Mordeak_VelvetLocking_T5
+  activationTime:
+    - $type: gamedataConstantStatModifier_Record
+      statType: BaseStats.QuickHackUpload
+      modifierType: Additive
+      value: 1.5
+
+Items.Mordeak_VelvetLockingProgram_Base:
   $base: Items.LocomotionMalfunctionLvl4Program
   displayName: LocKey#mordeak_qh_velvet_locking_name
   localizedDescription: LocKey#mordeak_qh_velvet_locking_desc
   icon: UIIcon.Mordeak_VelvetLocking
   iconPath: Mordeak_VelvetLocking
-  quality: Quality.Epic
-  buyPrice:
-    - Price.Mordeak_Quickhack_VelvetLocking
-  objectActions:
-    - QuickHack.Mordeak_VelvetLockingHack
   tags:
     - !append MordeakTechnica
     - !append MordeakQuickhack
     - !append Control
     - !append VelvetTouchSynergy
 
-# ==============================================================================
-# COMPLETE QUICKHACK SUITE BUNDLE ITEM
-# ==============================================================================
+Items.Mordeak_VelvetLockingProgram:
+  $base: Items.Mordeak_VelvetLockingProgram_Base
+  quality: Quality.Uncommon
+  buyPrice:
+    - Price.Mordeak_Quickhack_VelvetLocking_T2
+  objectActions:
+    - QuickHack.Mordeak_VelvetLockingHack
+  nextUpgradeItem: Items.Mordeak_VelvetLockingProgram_Rare
 
-Items.Mordeak_QuickhackSuite_Complete:
-  $base: Items.GenericJunkItem
-  displayName: LocKey#mordeak_qh_suite_name
-  localizedDescription: LocKey#mordeak_qh_suite_desc
-  icon: UIIcon.Mordeak_NetDeck
-  iconPath: Mordeak_NetDeck
+Items.Mordeak_VelvetLockingProgram_Rare:
+  $base: Items.Mordeak_VelvetLockingProgram_Base
+  quality: Quality.Rare
+  buyPrice:
+    - Price.Mordeak_Quickhack_VelvetLocking_T3
+  objectActions:
+    - QuickHack.Mordeak_VelvetLockingHack_T3
+  nextUpgradeItem: Items.Mordeak_VelvetLockingProgram_Epic
+
+Items.Mordeak_VelvetLockingProgram_Epic:
+  $base: Items.Mordeak_VelvetLockingProgram_Base
+  quality: Quality.Epic
+  buyPrice:
+    - Price.Mordeak_Quickhack_VelvetLocking_T4
+  objectActions:
+    - QuickHack.Mordeak_VelvetLockingHack_T4
+  nextUpgradeItem: Items.Mordeak_VelvetLockingProgram_Legendary
+
+Items.Mordeak_VelvetLockingProgram_Legendary:
+  $base: Items.Mordeak_VelvetLockingProgram_Base
   quality: Quality.Legendary
   buyPrice:
-    - Price.Mordeak_QuickhackSuite_Complete
-  tags:
-    - !append MordeakTechnica
-    - !append QuickhackBundle
+    - Price.Mordeak_Quickhack_VelvetLocking_T5
+  objectActions:
+    - QuickHack.Mordeak_VelvetLockingHack_T5
 
 # ==============================================================================
 # CUSTOM QUICKHACK METADATA & SYNERGY FLATS (Queryable via TweakDBInterface)

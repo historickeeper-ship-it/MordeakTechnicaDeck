@@ -43,9 +43,9 @@ public class MordeakJoyReminderCallback extends DelayCallback {
   private let m_ripperSys: wref<JoyDeckRipperSystem>;
 
   public static func Create(sys: wref<JoyDeckRipperSystem>) -> ref<MordeakJoyReminderCallback> {
-    let cb = new MordeakJoyReminderCallback();
-    cb.m_ripperSys = sys;
-    return cb;
+    let callback = new MordeakJoyReminderCallback();
+    callback.m_ripperSys = sys;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -861,9 +861,23 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
   public func SendJoyDeckUpgradeStatusText(player: wref<PlayerPuppet>) -> Void {
     let text = this.BuildJoyDeckStatusMessage(player);
-    if NotEquals(text, "") {
-      this.SendMordeakText(text);
+    if Equals(text, "") {
+      return;
     }
+
+    // Do not unlock Mordeak Technica in the phone book before V owns a Joy Deck
+    if this.GetOwnedJoyDeckTier(player) <= 0 {
+      let msg: SimpleScreenMessage;
+      msg.isShown = true;
+      msg.duration = 7.0;
+      msg.message = "Mordeak Technica: " + text;
+      GameInstance.GetBlackboardSystem(this.GetGameInstance())
+        .Get(GetAllBlackboardDefs().UI_Notifications)
+        .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
+      return;
+    }
+
+    this.SendMordeakText(text);
   }
 
   public func GetTierUnlockMordeakText(unlockedTier: Int32, bedCred: Int32) -> String {

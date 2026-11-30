@@ -33,14 +33,14 @@ public class BlackDeckCooldownEntry {
 public class BlackDeckRemoveStatModsCallback extends DelayCallback {
   private let m_game: GameInstance;
   private let m_entityID: EntityID;
-  private let m_modifiers: array<ref<gameStatModifierData_Deprecated>>;
+  private let m_modifiers: array<ref<gameStatModifierData>>;
 
-  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData_Deprecated>>) -> ref<BlackDeckRemoveStatModsCallback> {
-    let cb = new BlackDeckRemoveStatModsCallback();
-    cb.m_game = game;
-    cb.m_entityID = entityID;
-    cb.m_modifiers = modifiers;
-    return cb;
+  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData>>) -> ref<BlackDeckRemoveStatModsCallback> {
+    let callback = new BlackDeckRemoveStatModsCallback();
+    callback.m_game = game;
+    callback.m_entityID = entityID;
+    callback.m_modifiers = modifiers;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -293,14 +293,14 @@ public class BlackDeck extends ScriptableSystem {
     } else {
       let device = target as Device;
       if IsDefined(device) && IsDefined(device.GetDevicePS()) {
-        device.GetDevicePS().TurnOffDevice();
+        this.DisableDevice(device);
       } else {
         this.ShowFeedback(player, "Black ICE requires an NPC or device target.");
         return false;
       }
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 4.0));
     this.ApplyTimedStatModifiers(player, mods, 15.0);
     return true;
@@ -342,10 +342,7 @@ public class BlackDeck extends ScriptableSystem {
     let devices = this.GetNearbyDevices(player, 20.0, 24);
     let j = 0;
     while j < ArraySize(devices) {
-      let ps = devices[j].GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(devices[j]);
       j += 1;
     }
 
@@ -366,7 +363,7 @@ public class BlackDeck extends ScriptableSystem {
 
     let device = target as Device;
     if IsDefined(device) && IsDefined(device.GetDevicePS()) {
-      device.GetDevicePS().TurnOffDevice();
+      this.DisableDevice(device);
       return true;
     }
 
@@ -389,8 +386,8 @@ public class BlackDeck extends ScriptableSystem {
       i += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryInCombatRegenRate, gameStatModifierType.Additive, 4.0));
+    let mods: array<ref<gameStatModifierData>>;
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 4.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 5.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
     return true;
@@ -439,10 +436,7 @@ public class BlackDeck extends ScriptableSystem {
     let devices = this.GetNearbyDevices(player, 30.0, 32);
     let i = 0;
     while i < ArraySize(devices) {
-      let ps = devices[i].GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(devices[i]);
       i += 1;
     }
 
@@ -482,18 +476,15 @@ public class BlackDeck extends ScriptableSystem {
     let devices = this.GetNearbyDevices(player, 35.0, 32);
     let j = 0;
     while j < ArraySize(devices) {
-      let ps = devices[j].GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(devices[j]);
       j += 1;
     }
 
     // Grant temporary Rogue AI overcharge (+12 Max RAM, +8 Int, +4/s RAM regen for 60s)
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 12.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 8.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryInCombatRegenRate, gameStatModifierType.Additive, 4.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 4.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
 
     this.ApplyNeuralBacklash(player, 20.0);
@@ -504,6 +495,17 @@ public class BlackDeck extends ScriptableSystem {
   // ============================================================================
   // ENGINE HELPERS
   // ============================================================================
+
+  private func DisableDevice(device: wref<Device>) -> Void {
+    if !IsDefined(device) {
+      return;
+    }
+    let ps = device.GetDevicePS();
+    if IsDefined(ps) {
+      let offEvt = new SetDeviceOFF();
+      GameInstance.GetPersistencySystem(this.GetGameInstance()).QueuePSEvent(ps.GetID(), ps.GetClassName(), offEvt);
+    }
+  }
 
   private func ApplyNeuralBacklash(player: wref<PlayerPuppet>, healthPercentLoss: Float) -> Void {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
@@ -529,7 +531,7 @@ public class BlackDeck extends ScriptableSystem {
 
   private func ApplyTimedStatModifiers(
     player: wref<PlayerPuppet>,
-    modifiers: array<ref<gameStatModifierData_Deprecated>>,
+    modifiers: array<ref<gameStatModifierData>>,
     duration: Float
   ) -> Void {
     let game = this.GetGameInstance();

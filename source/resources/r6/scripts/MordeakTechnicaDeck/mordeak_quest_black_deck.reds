@@ -16,9 +16,9 @@ import MordeakTechnica.Phone.*
 public class MordeakEchoClueReplyDelegate extends MordeakPhoneReplyDelegate {
   private let m_quest: wref<MordeakBlackDeckQuest>;
 
-  public static func Create(quest: ref<MordeakBlackDeckQuest>) -> ref<MordeakEchoClueReplyDelegate> {
+  public static func Create(questSys: ref<MordeakBlackDeckQuest>) -> ref<MordeakEchoClueReplyDelegate> {
     let d = new MordeakEchoClueReplyDelegate();
-    d.m_quest = quest;
+    d.m_quest = questSys;
     return d;
   }
 
@@ -53,10 +53,10 @@ public enum MordeakBlackQuestPhase {
 public class MordeakBlackQuestTickCallback extends DelayCallback {
   private let m_quest: wref<MordeakBlackDeckQuest>;
 
-  public static func Create(quest: wref<MordeakBlackDeckQuest>) -> ref<MordeakBlackQuestTickCallback> {
-    let cb = new MordeakBlackQuestTickCallback();
-    cb.m_quest = quest;
-    return cb;
+  public static func Create(questSys: wref<MordeakBlackDeckQuest>) -> ref<MordeakBlackQuestTickCallback> {
+    let callback = new MordeakBlackQuestTickCallback();
+    callback.m_quest = questSys;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -85,6 +85,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
   // Spawned boss target tracking (Codeware DynamicEntitySystem)
   private let m_targetSpawnRequested: Bool;
+  private let m_targetInitialized: Bool;
   private let m_targetEntityID: EntityID;
   private let m_targetNPC: wref<NPCPuppet>;
 
@@ -96,11 +97,11 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     this.m_isAttached = true;
     this.m_hasMappin = false;
     this.m_targetSpawnRequested = false;
+    this.m_targetInitialized = false;
     this.m_phase = MordeakBlackQuestPhase.Inactive;
 
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
-    this.RegisterDynamicEntityListener();
 
     let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
     if IsDefined(phoneSys) {
@@ -171,13 +172,6 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   private func UnregisterHackingListener() -> Void {
     if IsDefined(this.m_hackingBB) && IsDefined(this.m_hackingStateHandle) {
       this.m_hackingBB.UnregisterListenerInt(GetAllBlackboardDefs().HackingMinigame.State, this.m_hackingStateHandle);
-    }
-  }
-
-  private func RegisterDynamicEntityListener() -> Void {
-    let dynSys = GameInstance.GetDynamicEntitySystem(this.GetGameInstance());
-    if IsDefined(dynSys) {
-      dynSys.RegisterListener(n"MordeakTechnica.Quests.BlackDeck", this, n"OnTargetEntityEvent");
     }
   }
 
@@ -280,7 +274,10 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     let entries: array<wref<JournalEntry>>;
     journal.GetQuests(context, entries);
 
-    let needle = TweakDBInterface.GetString(t"MordeakTechnica.Quest.BlackDeck.triggerQuestSubstring", "q301");
+    let needle = FromVariant<String>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.BlackDeck.triggerQuestSubstring"));
+    if Equals(needle, "") {
+      needle = "q301";
+    }
     let i = 0;
     while i < ArraySize(entries) {
       if IsDefined(entries[i]) && StrContains(entries[i].GetId(), needle) {
@@ -438,6 +435,15 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     // Spawn target boss once player enters Pacifica Coastview Pier area
     if !this.m_targetSpawnRequested && Vector4.Distance2D(player.GetWorldPosition(), targetPos) <= spawnDist {
       this.SpawnTargetBoss(targetPos);
+      return;
+    }
+
+    // Resolve and initialize spawned target once streamed in
+    if this.m_targetSpawnRequested && !this.m_targetInitialized && EntityID.IsDefined(this.m_targetEntityID) {
+      let npc = GameInstance.FindEntityByID(this.GetGameInstance(), this.m_targetEntityID) as NPCPuppet;
+      if IsDefined(npc) {
+        this.InitializeSpawnedTarget(npc, player);
+      }
     }
 
     // Check if spawned target has been neutralized
@@ -453,12 +459,13 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func SpawnTargetBoss(position: Vector4) -> Void {
-    let dynSys = GameInstance.GetDynamicEntitySystem(this.GetGameInstance());
+    let dynSys = GameInstance.GetDynamicEntitySystem();
     if !IsDefined(dynSys) {
       return;
     }
 
     this.m_targetSpawnRequested = true;
+    this.m_targetInitialized = false;
 
     let spec = new DynamicEntitySpec();
     spec.recordID = t"Character.Mordeak_BlackDeck_Target";
@@ -473,26 +480,11 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     LogChannel(n"BlackDeckQuest", "Requested DynamicEntitySystem spawn for Vektor Vance.");
   }
 
-  protected cb func OnTargetEntityEvent(event: ref<DynamicEntityEvent>) -> Void {
-    if !ArrayContains(event.tags, n"MordeakBlackDeckTarget") || !event.IsSpawned() {
-      return;
-    }
-
-    let game = this.GetGameInstance();
-    let dynSys = GameInstance.GetDynamicEntitySystem(game);
-    if !IsDefined(dynSys) {
-      return;
-    }
-
-    let npc = dynSys.GetEntity(event.entityID) as NPCPuppet;
-    if !IsDefined(npc) {
-      return;
-    }
-
+  private func InitializeSpawnedTarget(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Void {
     this.m_targetNPC = npc;
+    this.m_targetInitialized = true;
 
     // Make Vektor Vance immediately hostile to V
-    let player = GetPlayer(game);
     if IsDefined(player) {
       let npcAtt = npc.GetAttitudeAgent();
       let playerAtt = player.GetAttitudeAgent();
@@ -502,7 +494,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     }
 
     // Place Tier 1 Black Deck in his inventory so it drops as real corpse loot
-    let ts = GameInstance.GetTransactionSystem(game);
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
     if IsDefined(ts) {
       let blackDeckID = ItemID.FromTDBID(t"Items.Mordeak_BlackDeck");
       if ts.GetItemQuantity(npc, blackDeckID) <= 0 {
@@ -590,7 +582,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func GetAccessPointPosition(clueIdx: Int32) -> Vector4 {
-    let positions = TweakDBInterface.GetVector3Array(t"MordeakTechnica.Quest.BlackDeck.accessPointPositions");
+    let positions = FromVariant<array<Vector3>>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.BlackDeck.accessPointPositions"));
     if clueIdx >= 0 && clueIdx < ArraySize(positions) {
       let p = positions[clueIdx];
       return new Vector4(p.X, p.Y, p.Z, 1.0);
@@ -609,7 +601,10 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func GetTargetPosition() -> Vector4 {
-    let v3 = TweakDBInterface.GetVector3(t"MordeakTechnica.Quest.BlackDeck.targetPosition", new Vector3(-2025.0, -1968.0, 12.0));
+    let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.BlackDeck.targetPosition"));
+    if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
+      return new Vector4(-2025.0, -1968.0, 12.0, 1.0);
+    }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
 
@@ -725,6 +720,16 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   public func RepeatCurrentClue() -> Void {
+    if Equals(this.m_phase, MordeakBlackQuestPhase.Inactive) {
+      let msg: SimpleScreenMessage;
+      msg.isShown = true;
+      msg.duration = 6.0;
+      msg.message = "No active Black Deck quest objective yet.";
+      GameInstance.GetBlackboardSystem(this.GetGameInstance())
+        .Get(GetAllBlackboardDefs().UI_Notifications)
+        .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
+      return;
+    }
     this.SendAIText(this.GetCurrentClueMessage());
   }
 

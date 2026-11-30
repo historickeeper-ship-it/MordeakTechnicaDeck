@@ -4,6 +4,8 @@
 
 module MordeakTechnica.Settings
 
+import RedscriptConfigFramework.*
+import RedscriptConfigFramework.Api3_2_1.*
 import MordeakTechnica.Decks.Joy.*
 import MordeakTechnica.Decks.JoyRipper.*
 import MordeakTechnica.Decks.Net.*

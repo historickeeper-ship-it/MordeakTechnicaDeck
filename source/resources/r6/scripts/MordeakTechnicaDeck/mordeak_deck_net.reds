@@ -33,14 +33,14 @@ public class NetDeckCooldownEntry {
 public class NetDeckRemoveStatModsCallback extends DelayCallback {
   private let m_game: GameInstance;
   private let m_entityID: EntityID;
-  private let m_modifiers: array<ref<gameStatModifierData_Deprecated>>;
+  private let m_modifiers: array<ref<gameStatModifierData>>;
 
-  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData_Deprecated>>) -> ref<NetDeckRemoveStatModsCallback> {
-    let cb = new NetDeckRemoveStatModsCallback();
-    cb.m_game = game;
-    cb.m_entityID = entityID;
-    cb.m_modifiers = modifiers;
-    return cb;
+  public static func Create(game: GameInstance, entityID: EntityID, modifiers: array<ref<gameStatModifierData>>) -> ref<NetDeckRemoveStatModsCallback> {
+    let callback = new NetDeckRemoveStatModsCallback();
+    callback.m_game = game;
+    callback.m_entityID = entityID;
+    callback.m_modifiers = modifiers;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -311,9 +311,9 @@ public class NetDeck extends ScriptableSystem {
 
   // 2. QUICK INTRUSION: +4 Intelligence and +2.0/s in-combat RAM regen for 30s
   private func ExecuteQuickIntrusion(player: wref<PlayerPuppet>) -> Bool {
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 4.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryInCombatRegenRate, gameStatModifierType.Additive, 2.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 2.0));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
     return true;
   }
@@ -336,10 +336,7 @@ public class NetDeck extends ScriptableSystem {
 
     let device = target as Device;
     if IsDefined(device) {
-      let ps = device.GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(device);
       return true;
     }
 
@@ -348,7 +345,7 @@ public class NetDeck extends ScriptableSystem {
 
   // 4. CASCADING QUICKHACK: -2 RAM cost reduction + faster RAM regen for 60s
   private func ExecuteCascadingQuickhack(player: wref<PlayerPuppet>) -> Bool {
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 2.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 2.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
@@ -357,10 +354,10 @@ public class NetDeck extends ScriptableSystem {
 
   // 5. NETRUNNER MASTERY: +6 Max RAM, +5 Intelligence, +2.5/s combat RAM regen for 60s
   private func ExecuteNetrunnerMastery(player: wref<PlayerPuppet>) -> Bool {
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 6.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 5.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryInCombatRegenRate, gameStatModifierType.Additive, 2.5));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 2.5));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
     return true;
   }
@@ -369,7 +366,7 @@ public class NetDeck extends ScriptableSystem {
   private func ExecuteSilentBreach(target: wref<GameObject>, player: wref<PlayerPuppet>) -> Bool {
     StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.25));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
 
@@ -381,10 +378,7 @@ public class NetDeck extends ScriptableSystem {
 
     let device = target as Device;
     if IsDefined(device) {
-      let ps = device.GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(device);
     }
 
     return true;
@@ -404,7 +398,7 @@ public class NetDeck extends ScriptableSystem {
       i += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.20));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 2.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
@@ -435,14 +429,11 @@ public class NetDeck extends ScriptableSystem {
     let devices = this.GetNearbyDevices(player, 25.0, 30);
     let i = 0;
     while i < ArraySize(devices) {
-      let ps = devices[i].GetDevicePS();
-      if IsDefined(ps) {
-        ps.TurnOffDevice();
-      }
+      this.DisableDevice(devices[i]);
       i += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.05));
     this.ApplyTimedStatModifiers(player, mods, 45.0);
     return true;
@@ -466,7 +457,7 @@ public class NetDeck extends ScriptableSystem {
       i += 1;
     }
 
-    let mods: array<ref<gameStatModifierData_Deprecated>>;
+    let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 10.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 3.0));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
@@ -490,15 +481,23 @@ public class NetDeck extends ScriptableSystem {
       return;
     }
 
+    this.DisableDevice(device);
+  }
+
+  private func DisableDevice(device: wref<Device>) -> Void {
+    if !IsDefined(device) {
+      return;
+    }
     let ps = device.GetDevicePS();
     if IsDefined(ps) {
-      ps.TurnOffDevice();
+      let offEvt = new SetDeviceOFF();
+      GameInstance.GetPersistencySystem(this.GetGameInstance()).QueuePSEvent(ps.GetID(), ps.GetClassName(), offEvt);
     }
   }
 
   private func ApplyTimedStatModifiers(
     player: wref<PlayerPuppet>,
-    modifiers: array<ref<gameStatModifierData_Deprecated>>,
+    modifiers: array<ref<gameStatModifierData>>,
     duration: Float
   ) -> Void {
     let game = this.GetGameInstance();

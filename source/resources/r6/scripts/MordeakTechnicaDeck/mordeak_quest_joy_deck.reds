@@ -42,10 +42,10 @@ public class JoyDeckQuestData {
 public class MordeakQuestTickCallback extends DelayCallback {
   private let m_quest: wref<MordeakJoyDeckQuest>;
 
-  public static func Create(quest: wref<MordeakJoyDeckQuest>) -> ref<MordeakQuestTickCallback> {
-    let cb = new MordeakQuestTickCallback();
-    cb.m_quest = quest;
-    return cb;
+  public static func Create(questSys: wref<MordeakJoyDeckQuest>) -> ref<MordeakQuestTickCallback> {
+    let callback = new MordeakQuestTickCallback();
+    callback.m_quest = questSys;
+    return callback;
   }
 
   public func Call() -> Void {
@@ -329,7 +329,10 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   // ============================================================================
 
   private func GetH10Position() -> Vector4 {
-    let v3 = TweakDBInterface.GetVector3(t"MordeakTechnica.Quest.ValuedCustomer.h10PrimaryPosition", new Vector3(-878.5, 249.3, 28.5));
+    let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.ValuedCustomer.h10PrimaryPosition"));
+    if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
+      return new Vector4(-878.5, 249.3, 28.5, 1.0);
+    }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
 
