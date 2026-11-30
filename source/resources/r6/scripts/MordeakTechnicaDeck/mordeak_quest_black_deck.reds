@@ -100,6 +100,34 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     this.m_targetInitialized = false;
     this.m_phase = MordeakBlackQuestPhase.Inactive;
 
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+  }
+
+  private func OnDetach() -> Void {
+    this.m_isAttached = false;
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+    this.CancelTick();
+    this.UnregisterHackingListener();
+    this.UnregisterActiveMappin();
+  }
+
+  protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
+    if event.IsPreGame() {
+      return;
+    }
+
+    this.CancelTick();
+    this.UnregisterHackingListener();
+    this.UnregisterActiveMappin();
+    this.m_targetSpawnRequested = false;
+    this.m_targetInitialized = false;
+
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
 
@@ -116,15 +144,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     }
 
     if !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
-      this.ScheduleNextTick();
+      this.OnTick();
     }
-  }
-
-  private func OnDetach() -> Void {
-    this.m_isAttached = false;
-    this.CancelTick();
-    this.UnregisterHackingListener();
-    this.UnregisterActiveMappin();
   }
 
   // ============================================================================

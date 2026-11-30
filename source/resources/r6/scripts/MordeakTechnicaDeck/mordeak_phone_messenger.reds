@@ -440,6 +440,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if event.IsPreGame() {
       return;
     }
+    this.m_contactsRegistered = false;
     let player = GetPlayer(this.GetGameInstance());
     if IsDefined(player) {
       this.EnsureContactsRegistered(player);

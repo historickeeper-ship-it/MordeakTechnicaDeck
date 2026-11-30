@@ -152,6 +152,32 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
     this.SetupRippers();
     this.SetupUpgradeTiers();
+
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+  }
+
+  private func OnDetach() -> Void {
+    this.m_isAttached = false;
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+    this.CancelReminderTick();
+    this.UnsubscribeFromBedCredFact();
+    ArrayClear(this.m_rippers);
+    ArrayClear(this.m_upgradeTiers);
+  }
+
+  protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
+    if event.IsPreGame() {
+      return;
+    }
+
+    this.CancelReminderTick();
+    this.UnsubscribeFromBedCredFact();
     this.SyncFromQuestFacts();
     this.SubscribeToBedCredFact();
     this.ScheduleReminderTick(600.0);
@@ -160,14 +186,6 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     if IsDefined(phoneSys) {
       phoneSys.SetMordeakReplyDelegate(MordeakJoyStatusReplyDelegate.Create(this));
     }
-  }
-
-  private func OnDetach() -> Void {
-    this.m_isAttached = false;
-    this.CancelReminderTick();
-    this.UnsubscribeFromBedCredFact();
-    ArrayClear(this.m_rippers);
-    ArrayClear(this.m_upgradeTiers);
   }
 
   // ============================================================================

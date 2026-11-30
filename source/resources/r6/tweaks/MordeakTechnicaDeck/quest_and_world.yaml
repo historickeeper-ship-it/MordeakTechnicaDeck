@@ -1,4 +1,4 @@
-﻿# Mordeak Technica Deck - Quest Data (TweakXL)
+# Mordeak Technica Deck - Quest Data (TweakXL)
 # Quest configuration and NPC records for Joy Deck, Net Deck, and Black Deck quests.
 
 # ==============================================================================
@@ -22,8 +22,8 @@ Items.Mordeak_JoyDeck_QuestPackage:
 MordeakTechnica.Quest.ValuedCustomer.questId: "mordeak_joy_deck_quest_01"
 MordeakTechnica.Quest.ValuedCustomer.displayNameKey: "mordeak_quest_valued_customer_name"
 MordeakTechnica.Quest.ValuedCustomer.descriptionKey: "mordeak_quest_valued_customer_desc"
-MordeakTechnica.Quest.ValuedCustomer.prerequisiteItem: "Cyberware.mordeak_dollchip"
-MordeakTechnica.Quest.ValuedCustomer.triggerDelayDays: 3
+MordeakTechnica.Quest.ValuedCustomer.prerequisiteItem: "DollChip.DollChip"
+MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours: 36
 MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 2
 MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.0
 MordeakTechnica.Quest.ValuedCustomer.rewardItem: Items.Mordeak_JoyDeck

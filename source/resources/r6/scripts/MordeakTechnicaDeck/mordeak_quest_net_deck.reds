@@ -107,6 +107,40 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     ArrayClear(this.m_guardNPCs);
     this.m_phase = MordeakNetQuestPhase.Inactive;
 
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+  }
+
+  private func OnDetach() -> Void {
+    this.m_isAttached = false;
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+    this.CancelTick();
+    this.UnregisterHackingListener();
+    this.UnregisterActiveMappin();
+    ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
+    ArrayClear(this.m_guardNPCs);
+  }
+
+  protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
+    if event.IsPreGame() {
+      return;
+    }
+
+    this.CancelTick();
+    this.UnregisterHackingListener();
+    this.UnregisterActiveMappin();
+    this.m_squadSpawnRequested = false;
+    this.m_terminalBreachTicks = 0;
+    ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
+    ArrayClear(this.m_guardNPCs);
+
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
 
@@ -121,18 +155,8 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
 
     if !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
-      this.ScheduleNextTick();
+      this.OnTick();
     }
-  }
-
-  private func OnDetach() -> Void {
-    this.m_isAttached = false;
-    this.CancelTick();
-    this.UnregisterHackingListener();
-    this.UnregisterActiveMappin();
-    ArrayClear(this.m_guardEntityIDs);
-    ArrayClear(this.m_guardInitialized);
-    ArrayClear(this.m_guardNPCs);
   }
 
   // ============================================================================

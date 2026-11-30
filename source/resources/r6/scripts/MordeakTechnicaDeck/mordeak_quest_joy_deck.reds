@@ -1,6 +1,6 @@
 // Mordeak Technica - "Valued Customer" Joy Deck Quest System
 // Tracks DollChip installation (or direct start when DollChip requirement is disabled),
-// waits 3 in-game days via native TimeSystem + DelaySystem (works across time skips
+// waits 1.5 in-game days (36h) via native TimeSystem + DelaySystem (works across time skips
 // and save/load via QuestsSystem facts), notifies V, places a world Mappin at V's
 // H10 apartment, and awards Items.Mordeak_JoyDeck + 500 Eddies + Street Cred XP on arrival.
 
@@ -31,6 +31,7 @@ public class JoyDeckQuestData {
   public let questName: String;
   public let phase: MordeakJoyQuestPhase;
   public let dollChipInstallDay: Int32;
+  public let dollChipInstallTotalHour: Int32;
   public let dispatchTotalHour: Int32;
   public let questComplete: Bool;
 }
@@ -79,9 +80,33 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_questData.questName = "Valued Customer";
     this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
     this.m_questData.dollChipInstallDay = -1;
+    this.m_questData.dollChipInstallTotalHour = -1;
     this.m_questData.dispatchTotalHour = -1;
     this.m_questData.questComplete = false;
 
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+  }
+
+  private func OnDetach() -> Void {
+    this.m_isAttached = false;
+    let callbacks = GameInstance.GetCallbackSystem();
+    if IsDefined(callbacks) {
+      callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
+    }
+    this.CancelTick();
+    this.UnregisterPackageMappin();
+  }
+
+  protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
+    if event.IsPreGame() {
+      return;
+    }
+
+    this.CancelTick();
+    this.UnregisterPackageMappin();
     this.LoadStateFromFacts();
 
     // Restore H10 mappin if save loaded while package is waiting for pickup
@@ -90,14 +115,8 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
 
     if !this.m_questData.questComplete {
-      this.ScheduleNextTick();
+      this.OnTick();
     }
-  }
-
-  private func OnDetach() -> Void {
-    this.m_isAttached = false;
-    this.CancelTick();
-    this.UnregisterPackageMappin();
   }
 
   // ============================================================================
@@ -113,6 +132,10 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     let phaseInt = quests.GetFact(n"mordeak_qc_phase");
     this.m_questData.phase = IntEnum<MordeakJoyQuestPhase>(phaseInt);
     this.m_questData.dollChipInstallDay = quests.GetFact(n"mordeak_qc_install_day");
+    this.m_questData.dollChipInstallTotalHour = quests.GetFact(n"mordeak_qc_install_hour");
+    if this.m_questData.dollChipInstallTotalHour <= 0 && this.m_questData.dollChipInstallDay > 0 {
+      this.m_questData.dollChipInstallTotalHour = this.m_questData.dollChipInstallDay * 24;
+    }
     this.m_questData.dispatchTotalHour = quests.GetFact(n"mordeak_qc_dispatch_hour");
     this.m_questData.questComplete = Equals(this.m_questData.phase, MordeakJoyQuestPhase.Complete);
   }
@@ -125,11 +148,12 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     quests.SetFact(n"mordeak_qc_phase", EnumInt(this.m_questData.phase));
     quests.SetFact(n"mordeak_qc_install_day", this.m_questData.dollChipInstallDay);
+    quests.SetFact(n"mordeak_qc_install_hour", this.m_questData.dollChipInstallTotalHour);
     quests.SetFact(n"mordeak_qc_dispatch_hour", this.m_questData.dispatchTotalHour);
   }
 
   // ============================================================================
-  // TICK LOOP (Handles DollChip detection, 3-day wait, 2h courier, H10 pickup)
+  // TICK LOOP (Handles DollChip detection, 36h / 1.5-day wait, 2h courier, H10 pickup)
   // ============================================================================
 
   private func ScheduleNextTick() -> Void {
@@ -201,18 +225,20 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     if !requireDollChip || this.HasDollChip(player) {
       let currentDay = this.GetCurrentGameDay();
+      let currentTotalHours = this.GetCurrentTotalHours();
       this.m_questData.dollChipInstallDay = currentDay;
+      this.m_questData.dollChipInstallTotalHour = currentTotalHours;
       this.m_questData.phase = MordeakJoyQuestPhase.WaitingForTrigger;
       this.SaveStateToFacts();
-      LogChannel(n"JoyDeck", "Valued Customer: DollChip detected on day " + IntToString(currentDay) + ". Waiting for trigger.");
+      LogChannel(n"JoyDeck", "Valued Customer: DollChip detected at hour " + IntToString(currentTotalHours) + " (day " + IntToString(currentDay) + "). Waiting 36h (1.5 days) for trigger.");
     }
   }
 
   private func CheckTriggerDelay() -> Void {
-    let delayDays = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.triggerDelayDays", 3);
-    let elapsedDays = this.GetCurrentGameDay() - this.m_questData.dollChipInstallDay;
+    let delayHours = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours", 36);
+    let elapsedHours = this.GetCurrentTotalHours() - this.m_questData.dollChipInstallTotalHour;
 
-    if elapsedDays >= delayDays {
+    if elapsedHours >= delayHours {
       this.TriggerDeliveryDispatch();
     }
   }
@@ -370,19 +396,69 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private func HasDollChip(player: wref<PlayerPuppet>) -> Bool {
     let game = this.GetGameInstance();
 
-    // Check companion mod quest fact first
+    // 1. Check exact MordeakTechnica DollChipFact quest facts (+ legacy fallbacks)
     let quests = GameInstance.GetQuestsSystem(game);
-    if IsDefined(quests) && quests.GetFact(n"mordeak_dollchip_installed") > 0 {
-      return true;
-    }
-
-    // Check player inventory/cyberware for DollChip item IDs
-    let ts = GameInstance.GetTransactionSystem(game);
-    if IsDefined(ts) {
-      if ts.GetItemQuantity(player, ItemID.FromTDBID(t"Cyberware.mordeak_dollchip")) > 0 {
+    if IsDefined(quests) {
+      if quests.GetFact(n"na_dollchip_equipped") > 0
+        || quests.GetFact(n"na_dollchip_highest_tier") > 0
+        || quests.GetFact(n"mordeak_dollchip_installed") > 0
+        || quests.GetFact(n"mordeak_dollchip") > 0
+        || quests.GetFact(n"mordeak_dollchip_equipped") > 0
+        || quests.GetFact(n"dollchip_installed") > 0 {
         return true;
       }
-      if ts.GetItemQuantity(player, ItemID.FromTDBID(t"Items.mordeak_dollchip")) > 0 {
+    }
+
+    // 2. Check equipped SystemReplacementCW slots directly for all 12 DollChip.DollChip* TDBIDs
+    let dollChipTiers: array<TweakDBID> = [
+      t"DollChip.DollChip",
+      t"DollChip.DollChipCommon",
+      t"DollChip.DollChipCommonPlus",
+      t"DollChip.DollChipUncommon",
+      t"DollChip.DollChipUncommonPlus",
+      t"DollChip.DollChipRare",
+      t"DollChip.DollChipRarePlus",
+      t"DollChip.DollChipEpic",
+      t"DollChip.DollChipEpicPlus",
+      t"DollChip.DollChipLegendary",
+      t"DollChip.DollChipLegendaryPlus",
+      t"DollChip.DollChipLegendaryPlusPlus"
+    ];
+
+    let eqData = EquipmentSystem.GetData(player);
+    if IsDefined(eqData) {
+      let slotCount = eqData.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+      let slotIdx = 0;
+      while slotIdx < slotCount {
+        let equippedItem = eqData.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slotIdx);
+        if ItemID.IsValid(equippedItem) {
+          if ArrayFindFirst(dollChipTiers, ItemID.GetTDBID(equippedItem)) >= 0 {
+            return true;
+          }
+        }
+        slotIdx += 1;
+      }
+    }
+
+    // 3. Fallback inventory check (any owned DollChip tier or legacy ID/tag)
+    let ts = GameInstance.GetTransactionSystem(game);
+    if IsDefined(ts) {
+      let tIdx = 0;
+      while tIdx < ArraySize(dollChipTiers) {
+        if ts.GetItemQuantity(player, ItemID.FromTDBID(dollChipTiers[tIdx])) > 0 {
+          return true;
+        }
+        tIdx += 1;
+      }
+
+      if ts.GetItemQuantity(player, ItemID.FromTDBID(t"Cyberware.mordeak_dollchip")) > 0
+        || ts.GetItemQuantity(player, ItemID.FromTDBID(t"Items.mordeak_dollchip")) > 0 {
+        return true;
+      }
+
+      let taggedItems: array<wref<gameItemData>>;
+      ts.GetItemListByTag(player, n"DollChip", taggedItems);
+      if ArraySize(taggedItems) > 0 {
         return true;
       }
     }
@@ -445,12 +521,17 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     return this.m_questData.questComplete;
   }
 
-  public func GetDaysUntilTrigger() -> Int32 {
+  public func GetHoursUntilTrigger() -> Int32 {
     if Equals(this.m_questData.phase, MordeakJoyQuestPhase.WaitingForTrigger) {
-      let delayDays = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.triggerDelayDays", 3);
-      let remaining = delayDays - (this.GetCurrentGameDay() - this.m_questData.dollChipInstallDay);
+      let delayHours = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours", 36);
+      let remaining = delayHours - (this.GetCurrentTotalHours() - this.m_questData.dollChipInstallTotalHour);
       return remaining > 0 ? remaining : 0;
     }
     return 0;
+  }
+
+  public func GetDaysUntilTrigger() -> Int32 {
+    let remHours = this.GetHoursUntilTrigger();
+    return remHours > 0 ? (remHours + 23) / 24 : 0;
   }
 }

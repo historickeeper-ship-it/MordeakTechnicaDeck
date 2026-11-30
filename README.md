@@ -11,7 +11,7 @@ A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black
 - **12 Tiered Custom Quickhacks (Tier 2 → Tier 5)**: Slottable quickhack programs across **Uncommon (T2)**, **Rare (T3)**, **Epic (T4)**, and **Legendary (T5)** with tier-scaled payloads, upload speeds, prices, and cyberware synergies (*Velvet Touch*, *NeverLock*, *RawDog*, *SmoothSkin*).
 - **3 Deck Unlock Quests (Quest Rewards Only)**: None of the three cyberdecks can be purchased at vendors or ripperdocs — each deck unlocks strictly as a quest reward in sequential order (**Joy Deck → Net Deck → Black Deck**). Watch for incoming messages and follow your map markers *(details kept spoiler-free)*.
 - **6 Night City & Dogtown Vendors**: Tiered quickhacks injected via TweakXL into **Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** netrunner/tech shops with level-gated tier stock (T2 Lv.1+, T3 Lv.20+, T4 Lv.30+, T5 Lv.40+) and dynamic pricing.
-- **Companion Mod Integration**: Syncs with *Negotiable Affection* (`JoyBedCredLevel`) and *DollChip* (`mordeak_dollchip_installed`), while remaining fully playable standalone via DVRCF settings.
+- **Companion Mod Integration**: Syncs with *Negotiable Affection* (`JoyBedCredLevel`) and *DollChip* (`na_dollchip_equipped`), while remaining fully playable standalone via DVRCF settings.
 
 ---
 
