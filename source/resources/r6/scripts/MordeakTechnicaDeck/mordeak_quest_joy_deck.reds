@@ -1,14 +1,32 @@
 // Mordeak Technica - "Valued Customer" Joy Deck Quest System
 // Tracks DollChip installation (or direct start when DollChip requirement is disabled),
 // waits 1.5 in-game days (36h) via native TimeSystem + DelaySystem (works across time skips
-// and save/load via QuestsSystem facts), notifies V, places a world Mappin at V's
-// H10 apartment, and awards Items.Mordeak_JoyDeck + 500 Eddies + Street Cred XP on arrival.
+// and save/load via QuestsSystem facts), notifies V, places a Courier Mappin and 3D parcel
+// box (via Codeware StaticEntitySystem) at V's H10 apartment with a native [F] Open Parcel
+// interaction prompt, removes the box when opened, and awards Items.Mordeak_JoyDeck + 500 Eddies + Street Cred XP.
 
 module MordeakTechnica.Quests.JoyDeck
 
 import MordeakTechnica.Settings.*
 import MordeakTechnica.Decks.JoyRipper.*
 import MordeakTechnica.Phone.*
+import MordeakTechnica.Quests.Parcel.*
+
+public class MordeakJoyParcelOpenDelegate extends MordeakParcelOpenDelegate {
+  private let m_quest: wref<MordeakJoyDeckQuest>;
+
+  public static func Create(questSys: ref<MordeakJoyDeckQuest>) -> ref<MordeakJoyParcelOpenDelegate> {
+    let d = new MordeakJoyParcelOpenDelegate();
+    d.m_quest = questSys;
+    return d;
+  }
+
+  public func OnParcelOpened(player: wref<PlayerPuppet>) -> Void {
+    if IsDefined(this.m_quest) {
+      this.m_quest.OnParcelOpened(player);
+    }
+  }
+}
 
 // ==============================================================================
 // QUEST PHASE ENUM (Persisted as Int32 in QuestsSystem fact "mordeak_qc_phase")
@@ -65,8 +83,6 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private let m_tickDelayID: DelayID;
   private let m_packageMappinID: NewMappinID;
   private let m_hasMappin: Bool;
-  private let m_parcelSpawned: Bool;
-  private let m_parcelSpawnFailed: Bool;
   private let m_isAttached: Bool;
 
   public static func Get(game: GameInstance) -> ref<MordeakJoyDeckQuest> {
@@ -76,8 +92,6 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private func OnAttach() -> Void {
     this.m_isAttached = true;
     this.m_hasMappin = false;
-    this.m_parcelSpawned = false;
-    this.m_parcelSpawnFailed = false;
 
     this.m_questData = new JoyDeckQuestData();
     this.m_questData.questID = "mordeak_joy_deck_quest_01";
@@ -102,8 +116,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
     this.CancelTick();
     this.UnregisterPackageMappin();
-    this.m_parcelSpawned = false;
-    this.m_parcelSpawnFailed = false;
+    this.DeactivateH10Parcel();
   }
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
@@ -113,8 +126,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     this.CancelTick();
     this.UnregisterPackageMappin();
-    this.m_parcelSpawned = false;
-    this.m_parcelSpawnFailed = false;
+    this.DeactivateH10Parcel();
     this.LoadStateFromFacts();
 
     // Immediately upgrade legacy DeliveryInTransit saves so the parcel is already waiting at H10
@@ -123,9 +135,15 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       this.SaveStateToFacts();
     }
 
-    // Restore H10 Loot mappin if save loaded while parcel is waiting for pickup
+    // Restore H10 Courier mappin and 3D parcel box if save loaded while parcel is waiting for pickup
     if Equals(this.m_questData.phase, MordeakJoyQuestPhase.PackageAvailable) {
       this.RegisterPackageMappin();
+      this.ActivateH10Parcel();
+    } else {
+      let parcelSys = MordeakParcelSystem.Get(this.GetGameInstance());
+      if IsDefined(parcelSys) {
+        parcelSys.CleanupStrayParcels();
+      }
     }
 
     if !this.m_questData.questComplete {
@@ -264,12 +282,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_questData.dispatchTotalHour = this.GetCurrentTotalHours();
     this.SaveStateToFacts();
     this.RegisterPackageMappin();
-
-    let player = GetPlayer(this.GetGameInstance());
-    let h10Pos = this.GetH10Position();
-    if IsDefined(player) && Vector4.Distance(player.GetWorldPosition(), h10Pos) <= 25.0 {
-      this.SpawnParcelAtH10(player, h10Pos);
-    }
+    this.ActivateH10Parcel();
 
     let initialText = this.GetLocalizedOrFallback(
       n"mordeak_sms_valued_customer",
@@ -277,7 +290,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     );
     this.ShowMordeakMessage(initialText);
 
-    LogChannel(n"JoyDeck", "Valued Customer: Parcel placed at Megabuilding H10 apartment.");
+    LogChannel(n"JoyDeck", "Valued Customer: 3D parcel placed at Megabuilding H10 apartment.");
   }
 
   private func CheckDeliveryArrival() -> Void {
@@ -285,6 +298,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_questData.phase = MordeakJoyQuestPhase.PackageAvailable;
     this.SaveStateToFacts();
     this.RegisterPackageMappin();
+    this.ActivateH10Parcel();
   }
 
   private func CheckPlayerPickupAtH10(player: wref<PlayerPuppet>) -> Void {
@@ -292,31 +306,36 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     let ts = GameInstance.GetTransactionSystem(game);
     let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
 
-    // Once V loots the Joy Deck out of the physical parcel, complete the quest
     if IsDefined(ts) && ts.GetItemQuantity(player, deckID) > 0 {
       this.CompleteQuest(player);
       return;
     }
 
-    let h10Pos = this.GetH10Position();
-    let dist = Vector4.Distance(player.GetWorldPosition(), h10Pos);
+    // Ensure the Codeware 3D parcel & [F] Open Parcel interaction hub stay active until opened
+    let parcelSys = MordeakParcelSystem.Get(game);
+    if IsDefined(parcelSys) && !parcelSys.IsActive() {
+      this.ActivateH10Parcel();
+    }
+  }
 
-    // Spawn the real physical Cyberpunk loot parcel once V enters H10 so floor collision is streamed in
-    if !this.m_parcelSpawned && !this.m_parcelSpawnFailed && dist <= 25.0 {
-      this.SpawnParcelAtH10(player, h10Pos);
+  public func OnParcelOpened(player: wref<PlayerPuppet>) -> Void {
+    if !IsDefined(player) || this.m_questData.questComplete {
       return;
     }
 
-    // Fallback only if native SpawnItemDrop failed, so the quest can never soft-lock
-    if this.m_parcelSpawnFailed {
-      let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.ValuedCustomer.pickupRadius", 2.2);
-      if pickupRadius < 2.0 {
-        pickupRadius = 2.2;
-      }
-      if dist <= pickupRadius {
-        this.CompleteQuest(player);
-      }
+    let game = this.GetGameInstance();
+    let uiSys = GameInstance.GetUISystem(game);
+    if IsDefined(uiSys) {
+      let shardEvt = new NotifyShardRead();
+      shardEvt.title = this.GetLocalizedOrFallback(
+        n"mordeak_quest_package_name",
+        "Mordeak Technica Gift Package"
+      );
+      shardEvt.text = "VALUED CUSTOMER DELIVERY // COURIER MANIFEST\n\nRecipient: V — Megabuilding H10, Apt. 0716\nContents: Mordeak Technica Joy Deck (Tier 1) + 500 Eurodollars\n\nDiscretion is our specialty. Visit any supported ripperdoc to install your new hardware and flash higher firmware tiers as your reputation grows.\n\n— Mordeak Technica Client Relations";
+      uiSys.QueueEvent(shardEvt);
     }
+
+    this.CompleteQuest(player);
   }
 
   public func CompleteQuest(player: wref<PlayerPuppet>) -> Void {
@@ -350,8 +369,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
 
     this.UnregisterPackageMappin();
-    this.m_parcelSpawned = false;
-    this.m_parcelSpawnFailed = false;
+    this.DeactivateH10Parcel();
 
     this.m_questData.phase = MordeakJoyQuestPhase.Complete;
     this.m_questData.questComplete = true;
@@ -390,38 +408,34 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
 
-  private func SpawnParcelAtH10(player: wref<PlayerPuppet>, position: Vector4) -> Void {
-    if this.m_parcelSpawned || !IsDefined(player) {
+  private func ActivateH10Parcel() -> Void {
+    let parcelSys = MordeakParcelSystem.Get(this.GetGameInstance());
+    if !IsDefined(parcelSys) {
       return;
     }
 
-    let game = this.GetGameInstance();
-    let ts = GameInstance.GetTransactionSystem(game);
-    let lootMgr = GameInstance.GetLootManager(game);
-    if !IsDefined(ts) || !IsDefined(lootMgr) {
-      this.m_parcelSpawnFailed = true;
-      return;
-    }
+    let h10Pos = this.GetH10Position();
+    let yaw = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.ValuedCustomer.parcelYaw", 25.0);
+    let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.ValuedCustomer.pickupRadius", 2.2);
+    let hubTitle = this.GetLocalizedOrFallback(
+      n"mordeak_quest_package_name",
+      "Mordeak Technica Gift Package"
+    );
 
-    let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
-    if ts.GetItemQuantity(player, deckID) > 0 {
-      this.CompleteQuest(player);
-      return;
-    }
+    parcelSys.ActivateParcel(
+      h10Pos,
+      yaw,
+      pickupRadius,
+      hubTitle,
+      "Open Parcel",
+      MordeakJoyParcelOpenDelegate.Create(this)
+    );
+  }
 
-    // Add deck briefly and immediately drop via native LootManager so Cyberpunk spawns a real physical lootable parcel
-    ts.GiveItem(player, deckID, 1);
-    let dropPos = new Vector4(position.X, position.Y, position.Z + 0.15, 1.0);
-    let dropRot = EulerAngles.ToQuat(new EulerAngles(0.0, 0.0, 25.0));
-
-    if lootMgr.SpawnItemDrop(player, deckID, dropPos, dropRot) {
-      this.m_parcelSpawned = true;
-      this.m_parcelSpawnFailed = false;
-      LogChannel(n"JoyDeck", "Valued Customer: Spawned physical Joy Deck loot parcel at H10 apartment.");
-    } else {
-      ts.RemoveItem(player, deckID, 1);
-      this.m_parcelSpawnFailed = true;
-      LogChannel(n"JoyDeck", "Valued Customer: LootManager.SpawnItemDrop returned false at H10; using proximity fallback.");
+  private func DeactivateH10Parcel() -> Void {
+    let parcelSys = MordeakParcelSystem.Get(this.GetGameInstance());
+    if IsDefined(parcelSys) {
+      parcelSys.DeactivateParcel();
     }
   }
 
@@ -437,7 +451,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     let data: MappinData;
     data.mappinType = t"Mappins.DefaultStaticMappin";
-    data.variant = gamedataMappinVariant.ExclamationMarkVariant;
+    data.variant = gamedataMappinVariant.CourierVariant;
     data.visibleThroughWalls = true;
 
     this.m_packageMappinID = mappinSys.RegisterMappin(data, this.GetH10Position());

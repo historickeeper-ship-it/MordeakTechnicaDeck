@@ -6,13 +6,15 @@
 # ==============================================================================
 
 Items.Mordeak_JoyDeck_QuestPackage:
-  $base: Items.GenericJunkItem
+  $base: Items.GenericJunkItem1
   displayName: LocKey#mordeak_quest_package_name
   localizedDescription: LocKey#mordeak_quest_package_desc
+  icon: UIIcon.Mordeak_JoyDeck
   quality: Quality.Epic
   tags:
+    - !remove Junk
+    - !remove Quest
     - !append MordeakTechnica
-    - !append Quest
     - !append DeliveryPackage
 
 # ==============================================================================
@@ -26,6 +28,7 @@ MordeakTechnica.Quest.ValuedCustomer.prerequisiteItem: "DollChip.DollChip"
 MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours: 36
 MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 0
 MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.2
+MordeakTechnica.Quest.ValuedCustomer.parcelYaw: 25.0
 MordeakTechnica.Quest.ValuedCustomer.rewardItem: Items.Mordeak_JoyDeck
 MordeakTechnica.Quest.ValuedCustomer.packageItem: Items.Mordeak_JoyDeck_QuestPackage
 MordeakTechnica.Quest.ValuedCustomer.rewardEddies: 500
