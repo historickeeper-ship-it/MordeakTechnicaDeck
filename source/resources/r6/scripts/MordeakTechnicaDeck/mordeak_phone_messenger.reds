@@ -741,7 +741,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   // ============================================================================
 
   public func SendMordeakSMS(body: String) -> Void {
-    LogChannel(n"MordeakPhone", "[Mordeak Technica] " + body);
+    FTLog("[MordeakPhone] [Mordeak Technica] " + body);
     this.AppendMordeakEntry(body, 0);
     this.MarkContactUnlocked(84210701);
 
@@ -765,7 +765,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   }
 
   public func SendEcho09SMS(body: String) -> Void {
-    LogChannel(n"MordeakPhone", "[ECHO-09] " + body);
+    FTLog("[MordeakPhone] [ECHO-09] " + body);
     this.AppendEchoEntry(body, 0);
     this.MarkContactUnlocked(84210702);
 
@@ -789,7 +789,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   }
 
   public func SendNixSMS(body: String) -> Void {
-    LogChannel(n"MordeakPhone", "[Nix] " + body);
+    FTLog("[MordeakPhone] [Nix] " + body);
     this.AppendNixEntry(body, 0);
     this.MarkContactUnlocked(84210703);
 
@@ -1297,7 +1297,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     }
 
     this.m_contactsRegistered = true;
-    LogChannel(n"MordeakPhone", "Synced unlocked Mordeak contacts with NightlyNow Core HoloSystem.");
+    FTLog("[MordeakPhone] Synced unlocked Mordeak contacts with NightlyNow Core HoloSystem.");
   }
 
   @if(!ModuleExists("NightlyNow.Holo"))

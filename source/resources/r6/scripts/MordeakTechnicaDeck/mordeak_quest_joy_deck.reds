@@ -272,7 +272,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       this.m_questData.dollChipInstallTotalHour = currentTotalHours;
       this.m_questData.phase = MordeakJoyQuestPhase.WaitingForTrigger;
       this.SaveStateToFacts();
-      LogChannel(n"JoyDeck", "Valued Customer: DollChip detected at hour " + IntToString(currentTotalHours) + " (day " + IntToString(currentDay) + "). Waiting 36h (1.5 days) for trigger.");
+      FTLog("[JoyDeck] Valued Customer: DollChip detected at hour " + IntToString(currentTotalHours) + " (day " + IntToString(currentDay) + "). Waiting 36h (1.5 days) for trigger.");
     }
   }
 
@@ -316,7 +316,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     );
     this.ShowMordeakMessage(initialText);
 
-    LogChannel(n"JoyDeck", "Valued Customer: 3D parcel placed at Megabuilding H10 apartment.");
+    FTLog("[JoyDeck] Valued Customer: 3D parcel placed at Megabuilding H10 apartment.");
   }
 
   private func CheckDeliveryArrival() -> Void {
@@ -435,7 +435,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       joyRipper.CheckAndSendUpgradeReminder(player, true);
     }
 
-    LogChannel(n"JoyDeck", "Valued Customer: Quest Complete — Joy Deck & 500 Eddies delivered.");
+    FTLog("[JoyDeck] Valued Customer: Quest Complete — Joy Deck & 500 Eddies delivered.");
   }
 
   // ============================================================================

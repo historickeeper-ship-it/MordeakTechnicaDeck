@@ -511,7 +511,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
   private func LogRipperInstallation(ripperKey: String, level: Int32) -> Void {
     let ripperLoc = this.GetRipperLocation(ripperKey);
     if IsDefined(ripperLoc) {
-      LogChannel(n"JoyDeck", "Upgraded Joy Deck Level " + IntToString(level) + " at " + ripperLoc.ripperName);
+      FTLog("[JoyDeck] Upgraded Joy Deck Level " + IntToString(level) + " at " + ripperLoc.ripperName);
     }
   }
 
@@ -614,7 +614,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       player.QueueEvent(evt);
     }
 
-    LogChannel(n"JoyDeck", "Bed Cred Level Changed: " + IntToString(oldLevel) + " -> " + IntToString(newLevel));
+    FTLog("[JoyDeck] Bed Cred Level Changed: " + IntToString(oldLevel) + " -> " + IntToString(newLevel));
 
     if newLevel > oldLevel {
       let oldTier = this.GetUnlockedDeckTierForBedCred(oldLevel);
@@ -990,7 +990,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
   // Routes through NightlyNow Core phone SMS (Mordeak Technica contact) with native HUD fallback
   public func SendMordeakText(message: String) -> Void {
-    LogChannel(n"JoyDeck", message);
+    FTLog("[JoyDeck] " + message);
     let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
     if IsDefined(phoneSys) {
       phoneSys.SendMordeakSMS(message);
@@ -1024,7 +1024,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
   private func OnJoyDeckLevelUnlocked(joyDeckLevel: Int32) -> Void {
     let textMessage = this.GetMordeakTextForLevel(joyDeckLevel);
-    LogChannel(n"JoyDeck", "MORDEAK TECHNICA [Lv." + IntToString(joyDeckLevel) + "]: " + textMessage);
+    FTLog("[JoyDeck] MORDEAK TECHNICA [Lv." + IntToString(joyDeckLevel) + "]: " + textMessage);
     this.SendMordeakText(textMessage);
   }
 

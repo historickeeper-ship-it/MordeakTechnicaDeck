@@ -375,9 +375,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       "[ECHO-09]: Contact established, V. I caught your signature off the Dogtown border relay — encrypted Black Deck files are decoding now. Your neural architecture needs more headroom before the uplink stabilizes (Level 35). Standby; I'll send the first coordinates once decryption completes."
     );
     this.SendAIText(decodingMsg);
-    LogChannel(
-      n"BlackDeckQuest",
-      "Dog Eat Dog detected at Level " + IntToString(this.GetPlayerLevel(player))
+    FTLog(
+      "[BlackDeckQuest] Dog Eat Dog detected at Level " + IntToString(this.GetPlayerLevel(player))
         + " (requires Level " + IntToString(this.GetRequiredStartLevel())
         + ") — sent ECHO-09 decoding text and waiting for level threshold."
     );
@@ -392,7 +391,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       "[ECHO-09]: V. I caught your signature off the Dogtown border relay. A rogue broker named Vektor Vance stole an unshackled Tier 1 Black Deck prototype. Help me flatline him and the chrome is yours. Start at Kabuki Market in Watson—hack an access point there to pull his routing trace."
     );
     this.SendAIText(introMsg);
-    LogChannel(n"BlackDeckQuest", "Signal Beyond the Wall started (Dog Eat Dog detected & level requirement met).");
+    FTLog("[BlackDeckQuest] Signal Beyond the Wall started (Dog Eat Dog detected & level requirement met).");
   }
 
   // ============================================================================
@@ -434,7 +433,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
           n"mordeak_black_sms_clue1",
           "[ECHO-09]: Clue 1/4 decoded. Vance bounced his shard traffic through a Tyger Claws node on Jig-Jig Street. Move to Jig-Jig Street in Westbrook and hack an access point there to lock his next hop."
         ));
-        LogChannel(n"BlackDeckQuest", "Clue 1/4 unlocked at Kabuki Market.");
+        FTLog("[BlackDeckQuest] Clue 1/4 unlocked at Kabuki Market.");
         break;
 
       case MordeakBlackQuestPhase.Clue2_JigJig:
@@ -444,7 +443,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
           n"mordeak_black_sms_clue2",
           "[ECHO-09]: Clue 2/4 decoded. Clean packet dump—Vance paid a tech-scav crew in Santo Domingo to scrub the deck's telemetry. Head to Rancho Coronado Substation in Santo Domingo and hack an access point to pull the drop trail."
         ));
-        LogChannel(n"BlackDeckQuest", "Clue 2/4 unlocked at Jig-Jig Street.");
+        FTLog("[BlackDeckQuest] Clue 2/4 unlocked at Jig-Jig Street.");
         break;
 
       case MordeakBlackQuestPhase.Clue3_SantoDomingo:
@@ -454,7 +453,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
           n"mordeak_black_sms_clue3",
           "[ECHO-09]: Clue 3/4 decoded. Almost locked on. One final encrypted relay sits on the Pacifica Coastview strip outside Dogtown's wall. Hack an access point in Pacifica Coastview to triangulate Vance's exact hideout."
         ));
-        LogChannel(n"BlackDeckQuest", "Clue 3/4 unlocked at Rancho Coronado.");
+        FTLog("[BlackDeckQuest] Clue 3/4 unlocked at Rancho Coronado.");
         break;
 
       case MordeakBlackQuestPhase.Clue4_Pacifica:
@@ -464,7 +463,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
           n"mordeak_black_sms_clue4",
           "[ECHO-09]: Clue 4/4 decoded — TARGET LOCKED. Vektor Vance is holed up at the Coastview Pier lot in Pacifica with the Tier 1 Black Deck. Flatline him and loot the deck off his body."
         ));
-        LogChannel(n"BlackDeckQuest", "Clue 4/4 unlocked at Pacifica Coastview — Target locked.");
+        FTLog("[BlackDeckQuest] Clue 4/4 unlocked at Pacifica Coastview — Target locked.");
         break;
     }
   }
@@ -499,7 +498,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
         n"mordeak_black_sms_killed",
         "[ECHO-09]: Flatline confirmed. Loot the Tier 1 Black Deck off Vance's body before NetWatch sweeps the sector."
       ));
-      LogChannel(n"BlackDeckQuest", "Target Vektor Vance neutralized — awaiting Black Deck loot.");
+      FTLog("[BlackDeckQuest] Target Vektor Vance neutralized — awaiting Black Deck loot.");
     }
   }
 
@@ -522,7 +521,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     spec.tags = [n"MordeakBlackDeckTarget"];
 
     this.m_targetEntityID = dynSys.CreateEntity(spec);
-    LogChannel(n"BlackDeckQuest", "Requested DynamicEntitySystem spawn for Vektor Vance.");
+    FTLog("[BlackDeckQuest] Requested DynamicEntitySystem spawn for Vektor Vance.");
   }
 
   private func InitializeSpawnedTarget(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Void {
@@ -549,7 +548,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
     // Update marker directly onto spawned target
     this.RegisterMappinAt(npc.GetWorldPosition(), gamedataMappinVariant.ExclamationMarkVariant);
-    LogChannel(n"BlackDeckQuest", "Vektor Vance spawned with Tier 1 Black Deck loot.");
+    FTLog("[BlackDeckQuest] Vektor Vance spawned with Tier 1 Black Deck loot.");
   }
 
   private func CheckTargetLooted(player: wref<PlayerPuppet>) -> Void {
@@ -589,7 +588,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       n"mordeak_black_sms_complete",
       "[ECHO-09]: Deck transfer verified. The Tier 1 Black Deck is yours, V. Upgrade it through Tier 5 at any ripperdoc to unshackle THE BLACKWALL. Don't let it consume you."
     ));
-    LogChannel(n"BlackDeckQuest", "Signal Beyond the Wall complete — Tier 1 Black Deck looted.");
+    FTLog("[BlackDeckQuest] Signal Beyond the Wall complete — Tier 1 Black Deck looted.");
   }
 
   // ============================================================================
@@ -767,7 +766,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func SendAIText(message: String) -> Void {
-    LogChannel(n"BlackDeckQuest", message);
+    FTLog("[BlackDeckQuest] " + message);
     let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
     if IsDefined(phoneSys) {
       phoneSys.SendEcho09SMS(message);

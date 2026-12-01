@@ -233,7 +233,7 @@ public class MordeakParcelSystem extends ScriptableSystem {
     this.m_parcelEntityID = staticSys.SpawnEntity(spec);
     if EntityID.IsDefined(this.m_parcelEntityID) {
       this.m_spawnRequested = true;
-      LogChannel(n"JoyDeck", "MordeakParcelSystem: Spawned 3D parcel box via Codeware StaticEntitySystem.");
+      FTLog("[JoyDeck] MordeakParcelSystem: Spawned 3D parcel box via Codeware StaticEntitySystem.");
     }
   }
 

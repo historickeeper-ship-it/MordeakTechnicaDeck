@@ -561,7 +561,7 @@ public class MordeakVanAccessPointSystem extends ScriptableSystem {
       this.RefreshPanelMappin();
     }
 
-    LogChannel(n"NetDeckQuest", "MordeakVanAccessPointSystem: Synced zero-collision Access Point socket flush onto NetWatch van server bay.");
+    FTLog("[NetDeckQuest] MordeakVanAccessPointSystem: Synced zero-collision Access Point socket flush onto NetWatch van server bay.");
   }
 
   private func SnapSocketToVanTransform(apDev: ref<Device>) -> Void {
@@ -600,7 +600,7 @@ public class MordeakVanAccessPointSystem extends ScriptableSystem {
             apDev.MordeakEnablePersonalLinkSlot();
             this.SnapSocketToVanTransform(apDev);
             this.m_apDeviceInitialized = true;
-            LogChannel(n"NetDeckQuest", "MordeakVanAccessPointSystem: Disabled socket collision & snapped flush into van server bay.");
+            FTLog("[NetDeckQuest] MordeakVanAccessPointSystem: Disabled socket collision & snapped flush into van server bay.");
           }
         }
         return;
@@ -627,7 +627,7 @@ public class MordeakVanAccessPointSystem extends ScriptableSystem {
     if EntityID.IsDefined(this.m_apEntityID) {
       this.m_apSpawnRequested = true;
       this.m_apDeviceInitialized = false;
-      LogChannel(n"NetDeckQuest", "MordeakVanAccessPointSystem: Spawned Access Point socket in clear air prior to zero-collision snap.");
+      FTLog("[NetDeckQuest] MordeakVanAccessPointSystem: Spawned Access Point socket in clear air prior to zero-collision snap.");
     }
   }
 
@@ -711,7 +711,7 @@ public class MordeakVanAccessPointSystem extends ScriptableSystem {
       if this.m_personalLinkConnected && IsDefined(delaySys) {
         // Give V ~1.6s to pull out her Personal Link wire and snap it into the van's socket before opening Breach Protocol
         delaySys.DelayCallback(MordeakVanLaunchMinigameCallback.Create(this, token), 1.6, false);
-        LogChannel(n"NetDeckQuest", "Connected V's Personal Link wire to NetWatch van Access Point socket — opening Breach Protocol...");
+        FTLog("[NetDeckQuest] Connected V's Personal Link wire to NetWatch van Access Point socket — opening Breach Protocol...");
         return;
       }
     }
@@ -771,7 +771,7 @@ public class MordeakVanAccessPointSystem extends ScriptableSystem {
     action.m_attempt = this.m_attempt;
     action.ProcessRPGAction(game);
 
-    LogChannel(n"NetDeckQuest", "Launched native Breach Protocol hacking minigame on NetWatch van Access Point (attempt " + IntToString(this.m_attempt) + ").");
+    FTLog("[NetDeckQuest] Launched native Breach Protocol hacking minigame on NetWatch van Access Point (attempt " + IntToString(this.m_attempt) + ").");
   }
 
   private func DisconnectPersonalLinkIfNeeded() -> Void {

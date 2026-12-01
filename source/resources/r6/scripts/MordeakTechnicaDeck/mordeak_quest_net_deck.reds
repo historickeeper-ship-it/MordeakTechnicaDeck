@@ -441,7 +441,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       "[Nix]: V, catching weird encrypted net traffic sweeping the Megabuilding H11 subnet in Northside. Traced the bounce to a parked NetWatch surveillance van — looks like their Senior Netrunner is running a Mordeak Technica Net Deck to spy on the whole building. Go check out the van, drop their detail, and pull that hardware."
     );
     this.SendNixText(hookMsg);
-    LogChannel(n"NetDeckQuest", "Dark Relay started at Level 20+ (Nix hook sent).");
+    FTLog("[NetDeckQuest] Dark Relay started at Level 20+ (Nix hook sent).");
   }
 
   // ============================================================================
@@ -558,7 +558,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         apSys.MountOnVan(vanPos, 90.0, this.m_vanEntityID);
       }
 
-      LogChannel(n"NetDeckQuest", "Spawned I Walk the Line NetWatch Villefort Columbus surveillance van with Access Point at Dark Relay site.");
+      FTLog("[NetDeckQuest] Spawned I Walk the Line NetWatch Villefort Columbus surveillance van with Access Point at Dark Relay site.");
     } else if this.m_vanSpawnRequested && dist > spawnDist + 65.0 {
       if !IsDefined(GameInstance.FindEntityByID(game, this.m_vanEntityID)) {
         this.m_vanSpawnRequested = false;
@@ -616,7 +616,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       90.0
     );
 
-    LogChannel(n"NetDeckQuest", "Spawned Boss NetWatch Senior Netrunner at van Access Point + 3 patrolling NetWatch agents around the van.");
+    FTLog("[NetDeckQuest] Spawned Boss NetWatch Senior Netrunner at van Access Point + 3 patrolling NetWatch agents around the van.");
   }
 
   private func SpawnSingleGuard(
@@ -692,7 +692,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       ArrayPush(this.m_patrolPauseTicks, 0);
     }
 
-    LogChannel(n"NetDeckQuest", "NetWatch agent spawned (" + IntToString(ArraySize(this.m_guardNPCs)) + "/" + IntToString(this.m_expectedGuardCount) + ").");
+    FTLog("[NetDeckQuest] NetWatch agent spawned (" + IntToString(ArraySize(this.m_guardNPCs)) + "/" + IntToString(this.m_expectedGuardCount) + ").");
   }
 
   // ============================================================================
@@ -885,7 +885,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       "[Nix]: NetWatch crew's down — clean work, V. Grab that Mordeak Technica Net Deck off their Senior Netrunner's body. Heads up: it'll be firmware-locked to their van's cipher until we hack the unlock code out of its Access Point."
     );
     this.SendNixText(clearedMsg);
-    LogChannel(n"NetDeckQuest", "NetWatch detail neutralized — awaiting Net Deck loot from Boss Senior Netrunner.");
+    FTLog("[NetDeckQuest] NetWatch detail neutralized — awaiting Net Deck loot from Boss Senior Netrunner.");
   }
 
   // ============================================================================
@@ -908,7 +908,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         ts.GetItemListByTag(this.m_commanderNPC, n"NetDeck", bossDecks);
         if ArraySize(bossDecks) > 0 {
           this.m_bossDropVerified = true;
-          LogChannel(n"NetDeckQuest", "Verified native Boss corpse loot contains Items.Mordeak_NetDeck.");
+          FTLog("[NetDeckQuest] Verified native Boss corpse loot contains Items.Mordeak_NetDeck.");
         } else {
           let lootMgr = GameInstance.GetLootManager(game);
           if IsDefined(lootMgr) {
@@ -920,7 +920,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
             let dropRot = this.m_commanderNPC.GetWorldOrientation();
             lootMgr.SpawnItemDropOfManyItems(this.m_commanderNPC, dropList, n"playerDropBag", dropPos, dropRot);
             this.m_bossDropVerified = true;
-            LogChannel(n"NetDeckQuest", "Spawned fallback Boss loot bag with Items.Mordeak_NetDeck at Boss Commander's body.");
+            FTLog("[NetDeckQuest] Spawned fallback Boss loot bag with Items.Mordeak_NetDeck at Boss Commander's body.");
           }
         }
       }
@@ -959,9 +959,9 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     );
     this.SendNixText(crackedMsg);
     if skippedLootStep {
-      LogChannel(n"NetDeckQuest", "Boss Net Deck already looted — armed NetWatch van Access Point for Breach Protocol unlock.");
+      FTLog("[NetDeckQuest] Boss Net Deck already looted — armed NetWatch van Access Point for Breach Protocol unlock.");
     } else {
-      LogChannel(n"NetDeckQuest", "Boss Net Deck looted — armed NetWatch van Access Point for Breach Protocol unlock.");
+      FTLog("[NetDeckQuest] Boss Net Deck looted — armed NetWatch van Access Point for Breach Protocol unlock.");
     }
   }
 
@@ -1039,7 +1039,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     );
     this.SendNixText(failMsg);
     this.ShowQuickFeedback("Van ICE tripped — Nix will text you in 24h once he cracks the Net Deck unlock code.");
-    LogChannel(n"NetDeckQuest", "Van hack failed — started 24h Nix decryption timer (ready at total hour " + IntToString(readyHour) + ").");
+    FTLog("[NetDeckQuest] Van hack failed — started 24h Nix decryption timer (ready at total hour " + IntToString(readyHour) + ").");
   }
 
   private func CheckNixDecryptTimer(player: wref<PlayerPuppet>) -> Void {
@@ -1142,7 +1142,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         ? "NET DECK UNLOCKED — Nix cracked the NetWatch cipher; ready to install at any ripperdoc."
         : "NET DECK UNLOCKED — Decryption code extracted from NetWatch surveillance van."
     );
-    LogChannel(n"NetDeckQuest", "Dark Relay complete — Net Deck firmware unlocked.");
+    FTLog("[NetDeckQuest] Dark Relay complete — Net Deck firmware unlocked.");
   }
 
   private func GrantQuickhackOrComponents(
@@ -1288,7 +1288,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   private func SendNixText(message: String) -> Void {
-    LogChannel(n"NetDeckQuest", message);
+    FTLog("[NetDeckQuest] " + message);
     let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
     if IsDefined(phoneSys) {
       phoneSys.SendNixSMS(message);
