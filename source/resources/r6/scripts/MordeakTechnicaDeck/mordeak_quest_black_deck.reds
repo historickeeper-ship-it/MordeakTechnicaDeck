@@ -470,7 +470,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     // Check if spawned target has been neutralized
     if IsDefined(this.m_targetNPC) && !ScriptedPuppet.IsAlive(this.m_targetNPC) {
       this.SetPhase(MordeakBlackQuestPhase.LootTarget);
-      this.RegisterMappinAt(this.m_targetNPC.GetWorldPosition(), gamedataMappinVariant.LootVariant);
+      this.RegisterMappinAt(this.m_targetNPC.GetWorldPosition(), gamedataMappinVariant.RetrievingVariant);
       this.SendAIText(this.GetLocalizedOrFallback(
         n"mordeak_black_sms_killed",
         "[ECHO-09]: Flatline confirmed. Loot the Tier 1 Black Deck off Vance's body before NetWatch sweeps the sector."
@@ -524,7 +524,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     }
 
     // Update marker directly onto spawned target
-    this.RegisterMappinAt(npc.GetWorldPosition(), gamedataMappinVariant.HuntForPsychoVariant);
+    this.RegisterMappinAt(npc.GetWorldPosition(), gamedataMappinVariant.ExclamationMarkVariant);
     LogChannel(n"BlackDeckQuest", "Vektor Vance spawned with Tier 1 Black Deck loot.");
   }
 
@@ -632,15 +632,15 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   private func UpdateActiveMappin() -> Void {
     let clueIdx = this.GetCurrentClueIndex();
     if clueIdx >= 0 {
-      this.RegisterMappinAt(this.GetAccessPointPosition(clueIdx), gamedataMappinVariant.CustomPositionVariant);
+      this.RegisterMappinAt(this.GetAccessPointPosition(clueIdx), gamedataMappinVariant.DefaultQuestVariant);
       return;
     }
 
     if Equals(this.m_phase, MordeakBlackQuestPhase.HuntTarget) {
-      this.RegisterMappinAt(this.GetTargetPosition(), gamedataMappinVariant.HuntForPsychoVariant);
+      this.RegisterMappinAt(this.GetTargetPosition(), gamedataMappinVariant.ExclamationMarkVariant);
     } else if Equals(this.m_phase, MordeakBlackQuestPhase.LootTarget) {
       let pos = IsDefined(this.m_targetNPC) ? this.m_targetNPC.GetWorldPosition() : this.GetTargetPosition();
-      this.RegisterMappinAt(pos, gamedataMappinVariant.LootVariant);
+      this.RegisterMappinAt(pos, gamedataMappinVariant.RetrievingVariant);
     } else {
       this.UnregisterActiveMappin();
     }

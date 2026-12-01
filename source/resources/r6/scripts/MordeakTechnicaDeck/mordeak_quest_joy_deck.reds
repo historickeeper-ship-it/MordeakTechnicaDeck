@@ -437,7 +437,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     let data: MappinData;
     data.mappinType = t"Mappins.DefaultStaticMappin";
-    data.variant = gamedataMappinVariant.LootVariant;
+    data.variant = gamedataMappinVariant.ExclamationMarkVariant;
     data.visibleThroughWalls = true;
 
     this.m_packageMappinID = mappinSys.RegisterMappin(data, this.GetH10Position());

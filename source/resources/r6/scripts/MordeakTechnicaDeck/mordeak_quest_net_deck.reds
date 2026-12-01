@@ -666,13 +666,13 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   private func UpdateActiveMappin() -> Void {
     switch this.m_phase {
       case MordeakNetQuestPhase.InfiltrateWarehouse:
-        this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.HuntForPsychoVariant);
+        this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.ExclamationMarkVariant);
         break;
       case MordeakNetQuestPhase.CrackTerminal:
-        this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.CustomPositionVariant);
+        this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.DefaultQuestVariant);
         break;
       case MordeakNetQuestPhase.LootServerRack:
-        this.RegisterMappinAt(this.GetServerRackPosition(), gamedataMappinVariant.LootVariant);
+        this.RegisterMappinAt(this.GetServerRackPosition(), gamedataMappinVariant.RetrievingVariant);
         break;
       default:
         this.UnregisterActiveMappin();
