@@ -7,6 +7,7 @@ module MordeakTechnica.Settings
 import RedscriptConfigFramework.*
 import RedscriptConfigFramework.Api3_2_1.*
 import MordeakTechnica.Decks.JoyRipper.*
+import MordeakTechnica.Quests.JoyDeck.*
 import MordeakTechnica.Quests.NetDeck.*
 import MordeakTechnica.Quests.BlackDeck.*
 
@@ -62,6 +63,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
   public let enableQuestIntegration: Bool = true;
   public let enableNetDeckQuest: Bool = true;
   public let enableBlackDeckQuest: Bool = true;
+  public let unlockAnyQuestAnyOrder: Bool = false;
   public let enableNegotiableAffectionIntegration: Bool = true;
   public let enableDollChipIntegration: Bool = true;
 
@@ -130,6 +132,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
         this.costMultiplier = 0.0;
         this.bedCredRequirementMultiplier = 0.0;
         this.enforceRequirements = false;
+        this.unlockAnyQuestAnyOrder = true;
         break;
       default:
         this.costMultiplier = 1.0;
@@ -158,6 +161,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
     this.enableQuestIntegration = true;
     this.enableNetDeckQuest = true;
     this.enableBlackDeckQuest = true;
+    this.unlockAnyQuestAnyOrder = false;
     this.enableNegotiableAffectionIntegration = true;
     this.enableDollChipIntegration = true;
 
@@ -199,7 +203,7 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Toggle("verbose_logging", "Verbose Logging")
           .Tip("Log detailed progression, synergy, and ripperdoc events.")
         .Section("Maintenance")
-          .Button("reset_defaults", "Reset All Settings to Defaults")
+          .Button("reset_defaults", "Reset to Defaults")
           .Tip("Restore every Mordeak Technica Deck setting to its default value.")
       .Tab("Progression")
         .Section("Difficulty & Scaling")
@@ -253,13 +257,22 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Dropdown("ui_theme", "UI Theme", themeOptions)
           .Tip("Color palette used by Mordeak Technica UI elements.")
       .Tab("Quests & Status")
+        .Section("Quest Testing & Order Bypass")
+          .Toggle("unlock_any_quest_any_order", "Allow Any Quest at Any Level / Order")
+          .Tip("Bypasses level requirements, DollChip, Dog Eat Dog, 36h wait, and sequential quest order so any level player can test any quest in any order.")
+          .Button("start_joy_quest", "Start Joy Quest")
+          .Tip("Immediately launches or restarts Valued Customer (Joy Deck parcel quest at Megabuilding H10) regardless of level or prerequisites.")
+          .Button("start_net_quest", "Start Net Quest")
+          .Tip("Immediately launches or restarts Dark Relay (Nix's Net Deck quest in Northside) regardless of level or prerequisites.")
+          .Button("start_black_quest", "Start Black Quest")
+          .Tip("Immediately launches or restarts Signal Beyond the Wall (ECHO-09's Black Deck quest) regardless of level, Dog Eat Dog, or prior quests.")
         .Section("Cyberdeck Status & Active Objectives")
-          .Button("joy_bedcred_status", "Joy Deck: Check Bed Cred Upgrade Status")
+          .Button("joy_bedcred_status", "Joy Deck Status")
           .Tip("Checks whether your Joy Deck is cleared for its next ripperdoc upgrade (T2: Cred 2, T3: Cred 4, T4: Cred 7, T5: Cred 10).")
-          .Button("net_quest_status", "Net Deck: Replay Active Quest Objective")
-          .Tip("Re-displays your active Net Deck quest objective if one is currently underway.")
-          .Button("black_quest_clue", "Black Deck: Replay Active Quest Objective")
-          .Tip("Re-displays your active Black Deck quest objective if one is currently underway.")
+          .Button("net_quest_status", "Net Quest Status")
+          .Tip("Re-displays your active Net Deck (Dark Relay) quest objective if one is currently underway.")
+          .Button("black_quest_clue", "Black Quest Status")
+          .Tip("Re-displays your active Black Deck (Signal Beyond the Wall) quest objective if one is currently underway.")
       .Build();
   }
 
@@ -295,6 +308,8 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         return this.m_settings.enableNetDeckQuest;
       case "enable_black_quest":
         return this.m_settings.enableBlackDeckQuest;
+      case "unlock_any_quest_any_order":
+        return this.m_settings.unlockAnyQuestAnyOrder;
       case "enable_na":
         return this.m_settings.enableNegotiableAffectionIntegration;
       case "enable_dollchip":
@@ -351,6 +366,17 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         break;
       case "enable_black_quest":
         this.m_settings.enableBlackDeckQuest = value;
+        break;
+      case "unlock_any_quest_any_order":
+        this.m_settings.unlockAnyQuestAnyOrder = value;
+        if value {
+          let jq = MordeakJoyDeckQuest.Get(this.m_game);
+          if IsDefined(jq) { jq.OnTick(); }
+          let nq = MordeakNetDeckQuest.Get(this.m_game);
+          if IsDefined(nq) { nq.OnTick(); }
+          let bq = MordeakBlackDeckQuest.Get(this.m_game);
+          if IsDefined(bq) { bq.OnTick(); }
+        }
         break;
       case "enable_na":
         this.m_settings.enableNegotiableAffectionIntegration = value;
@@ -451,6 +477,18 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
     }
 
     switch key {
+      case "start_joy_quest":
+        let jq = MordeakJoyDeckQuest.Get(this.m_game);
+        if IsDefined(jq) { jq.ForceStartForTesting(); }
+        break;
+      case "start_net_quest":
+        let nq = MordeakNetDeckQuest.Get(this.m_game);
+        if IsDefined(nq) { nq.ForceStartForTesting(); }
+        break;
+      case "start_black_quest":
+        let bq = MordeakBlackDeckQuest.Get(this.m_game);
+        if IsDefined(bq) { bq.ForceStartForTesting(); }
+        break;
       case "joy_bedcred_status":
         let joyRipper = JoyDeckRipperSystem.Get(this.m_game);
         let player = GetPlayer(this.m_game);

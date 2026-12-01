@@ -1,10 +1,9 @@
 # Mordeak Technica Deck - Cyberdecks & Tier 1-5 Progression Data (TweakXL)
 # Each deck starts at Tier 1 (Common) and upgrades natively at ripperdocs via
 # nextUpgradeItem through Tier 2 (Uncommon), Tier 3 (Rare), Tier 4 (Epic), and
-# Tier 5 (Legendary). Each tier inherits a matching Cyberpunk 2.0+ Advanced
-# cyberdeck chassis for proper RAM, Quickhack Slots, Buffer Size, Cyberware
-# Capacity, and Device/Vehicle quickhack tiers, while overriding OnEquip so the
-# card displays the deck's actual passives and built-in Tab scanner abilities.
+# Tier 5 (Legendary). Each tier grants scaling always-on passive player bonuses
+# and adds 1 -> 2 -> 3 iconic signature deck skills (T1 / T3 / T5) directly
+# into Cyberpunk's native Tab scanner quickhack bar without taking shard slots.
 
 # ==============================================================================
 # CYBERDECK PRICE MODIFIERS
@@ -72,7 +71,9 @@ UIIcon.Mordeak_BlackDeck:
   atlasPartName: mordeak_deck_black
 
 # ==============================================================================
-# 1. JOY DECK (Tier 1 -> Tier 5 Upgrade Chain — Social, Charm, Stealth & Economy)
+# 1. JOY DECK (Tier 1 -> Tier 5 Upgrade Chain - Social, Charm, Stealth & Economy)
+# Signature Active Skills: T1 Velvet Voice, T3 Charm Offensive, T5 Negotiable Fate
+# Always-On Passives: Max HP, Armor, Cool, Mitigation, Crit, Stealth, Vendor Discount
 # ==============================================================================
 
 Items.Mordeak_JoyDeck:
@@ -92,6 +93,8 @@ Items.Mordeak_JoyDeck:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -113,18 +116,39 @@ Items.Mordeak_JoyDeck:
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
           value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 40
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 40
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Cool
+          value: 1
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MitigationChance
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.10
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [10, 5]
+        floatValues: [40, 40, 1, 5, 3, 10, 5]
         localizedDescription: LocKey#mordeak_deck_joy_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_joy_t1_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_SweetTalk
-    - !append QuickHack.Mordeak_Deck_VelvetVoice
 
 Items.Mordeak_JoyDeck_Uncommon:
   $base: Items.AdvancedMilitechParalineMKIIUncommon
@@ -143,6 +167,8 @@ Items.Mordeak_JoyDeck_Uncommon:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -164,20 +190,39 @@ Items.Mordeak_JoyDeck_Uncommon:
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
           value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 65
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 75
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Cool
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MitigationChance
+          value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.15
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [15, 10]
+        floatValues: [65, 75, 2, 10, 6, 15, 15]
         localizedDescription: LocKey#mordeak_deck_joy_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_joy_t2_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_SweetTalk
-    - !append QuickHack.Mordeak_Deck_VelvetVoice
-    - !append QuickHack.Mordeak_Deck_NegotiableTerms
-    - !append QuickHack.Mordeak_Deck_CharmOffensive
 
 Items.Mordeak_JoyDeck_Rare:
   $base: Items.AdvancedMilitechParalineMKIIIRare
@@ -196,6 +241,9 @@ Items.Mordeak_JoyDeck_Rare:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -217,22 +265,39 @@ Items.Mordeak_JoyDeck_Rare:
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
           value: 15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 95
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 115
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Cool
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MitigationChance
+          value: 15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 9
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.25
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [20, 15]
+        floatValues: [95, 115, 3, 15, 9, 25, 20]
         localizedDescription: LocKey#mordeak_deck_joy_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_joy_t3_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_SweetTalk
-    - !append QuickHack.Mordeak_Deck_VelvetVoice
-    - !append QuickHack.Mordeak_Deck_NegotiableTerms
-    - !append QuickHack.Mordeak_Deck_CharmOffensive
-    - !append QuickHack.Mordeak_Deck_VelvetRopes
-    - !append QuickHack.Mordeak_Deck_HeartStopper
 
 Items.Mordeak_JoyDeck_Epic:
   $base: Items.AdvancedMilitechParalineMKIVEpic
@@ -251,6 +316,9 @@ Items.Mordeak_JoyDeck_Epic:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -272,24 +340,39 @@ Items.Mordeak_JoyDeck_Epic:
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
           value: 20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 125
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 155
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Cool
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MitigationChance
+          value: 20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 12
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.35
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [25, 20]
+        floatValues: [125, 155, 4, 20, 12, 35, 30]
         localizedDescription: LocKey#mordeak_deck_joy_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_joy_t4_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_SweetTalk
-    - !append QuickHack.Mordeak_Deck_VelvetVoice
-    - !append QuickHack.Mordeak_Deck_NegotiableTerms
-    - !append QuickHack.Mordeak_Deck_CharmOffensive
-    - !append QuickHack.Mordeak_Deck_VelvetRopes
-    - !append QuickHack.Mordeak_Deck_HeartStopper
-    - !append QuickHack.Mordeak_Deck_DesireMachine
-    - !append QuickHack.Mordeak_Deck_PureJoy
 
 Items.Mordeak_JoyDeck_Legendary:
   $base: Items.AdvancedMilitechParalineMKVLegendary
@@ -307,6 +390,10 @@ Items.Mordeak_JoyDeck_Legendary:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
+    - !append QuickHack.Mordeak_Deck_NegotiableFate
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -328,28 +415,44 @@ Items.Mordeak_JoyDeck_Legendary:
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
           value: 25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 160
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 200
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Cool
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MitigationChance
+          value: 25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.45
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [30, 25]
+        floatValues: [160, 200, 5, 25, 15, 45, 35]
         localizedDescription: LocKey#mordeak_deck_joy_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_joy_t5_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_SweetTalk
-    - !append QuickHack.Mordeak_Deck_VelvetVoice
-    - !append QuickHack.Mordeak_Deck_NegotiableTerms
-    - !append QuickHack.Mordeak_Deck_CharmOffensive
-    - !append QuickHack.Mordeak_Deck_VelvetRopes
-    - !append QuickHack.Mordeak_Deck_HeartStopper
-    - !append QuickHack.Mordeak_Deck_DesireMachine
-    - !append QuickHack.Mordeak_Deck_PureJoy
-    - !append QuickHack.Mordeak_Deck_NegotiableFate
 
 # ==============================================================================
-# 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain — Precision Netrunning & Control)
+# 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain - Precision Netrunning & Control)
+# Signature Active Skills: T1 Scan Network, T3 Silent Breach, T5 Total System Control
+# Always-On Passives: Max RAM, Int, Upload Speed, RAM Regen, QH Damage, Max HP, Stealth
 # ==============================================================================
 
 Items.Mordeak_NetDeck:
@@ -368,6 +471,8 @@ Items.Mordeak_NetDeck:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -376,7 +481,7 @@ Items.Mordeak_NetDeck:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 4
+          value: 5
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -384,23 +489,40 @@ Items.Mordeak_NetDeck:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 10
+          value: 15
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
+          value: 0.15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 0.5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
           value: 0.10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 1
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.10
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [10, 10]
+        floatValues: [15, 15, 10, 25, 1, 0.5, 10]
         localizedDescription: LocKey#mordeak_deck_net_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_net_t1_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_ScanNetwork
-    - !append QuickHack.Mordeak_Deck_QuickIntrusion
 
 Items.Mordeak_NetDeck_Uncommon:
   $base: Items.AdvancedTetratronicRipplerMKIIUncommon
@@ -418,6 +540,8 @@ Items.Mordeak_NetDeck_Uncommon:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -426,7 +550,7 @@ Items.Mordeak_NetDeck_Uncommon:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 6
+          value: 7
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -434,25 +558,40 @@ Items.Mordeak_NetDeck_Uncommon:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 15
+          value: 20
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
+          value: 0.20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 1.0
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
           value: 0.15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 40
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.15
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [15, 15]
+        floatValues: [20, 20, 15, 40, 2, 1.0, 15]
         localizedDescription: LocKey#mordeak_deck_net_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_net_t2_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_ScanNetwork
-    - !append QuickHack.Mordeak_Deck_QuickIntrusion
-    - !append QuickHack.Mordeak_Deck_FullSystemDump
-    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
 
 Items.Mordeak_NetDeck_Rare:
   $base: Items.AdvancedTetratronicRipplerMKIIIRare
@@ -470,6 +609,9 @@ Items.Mordeak_NetDeck_Rare:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_SilentBreach
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -478,7 +620,7 @@ Items.Mordeak_NetDeck_Rare:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 8
+          value: 10
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -486,27 +628,40 @@ Items.Mordeak_NetDeck_Rare:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 20
+          value: 25
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
+          value: 0.25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 1.5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
           value: 0.20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 55
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.20
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [20, 20]
+        floatValues: [25, 25, 20, 55, 3, 1.5, 20]
         localizedDescription: LocKey#mordeak_deck_net_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_net_t3_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_ScanNetwork
-    - !append QuickHack.Mordeak_Deck_QuickIntrusion
-    - !append QuickHack.Mordeak_Deck_FullSystemDump
-    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
-    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
-    - !append QuickHack.Mordeak_Deck_SilentBreach
 
 Items.Mordeak_NetDeck_Epic:
   $base: Items.AdvancedTetratronicRipplerMKIVEpic
@@ -524,6 +679,9 @@ Items.Mordeak_NetDeck_Epic:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_SilentBreach
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -532,7 +690,7 @@ Items.Mordeak_NetDeck_Epic:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 10
+          value: 12
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -540,29 +698,40 @@ Items.Mordeak_NetDeck_Epic:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 25
+          value: 30
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.25
+          value: 0.35
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 2.0
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.28
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 75
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.30
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [25, 25]
+        floatValues: [30, 35, 28, 75, 4, 2.0, 30]
         localizedDescription: LocKey#mordeak_deck_net_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_net_t4_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_ScanNetwork
-    - !append QuickHack.Mordeak_Deck_QuickIntrusion
-    - !append QuickHack.Mordeak_Deck_FullSystemDump
-    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
-    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
-    - !append QuickHack.Mordeak_Deck_SilentBreach
-    - !append QuickHack.Mordeak_Deck_PhantomTrace
-    - !append QuickHack.Mordeak_Deck_MultiQuickhack
 
 Items.Mordeak_NetDeck_Legendary:
   $base: Items.AdvancedTetratronicRipplerMKVLegendary
@@ -579,6 +748,10 @@ Items.Mordeak_NetDeck_Legendary:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_SilentBreach
+    - !append QuickHack.Mordeak_Deck_TotalSystemControl
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -587,7 +760,7 @@ Items.Mordeak_NetDeck_Legendary:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 12
+          value: 15
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -595,34 +768,45 @@ Items.Mordeak_NetDeck_Legendary:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 30
+          value: 40
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
+          value: 0.45
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 3.0
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
           value: 0.35
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 95
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.Visibility
+          value: -0.40
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [30, 35]
+        floatValues: [40, 45, 35, 95, 5, 3.0, 40]
         localizedDescription: LocKey#mordeak_deck_net_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_net_t5_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_ScanNetwork
-    - !append QuickHack.Mordeak_Deck_QuickIntrusion
-    - !append QuickHack.Mordeak_Deck_FullSystemDump
-    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
-    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
-    - !append QuickHack.Mordeak_Deck_SilentBreach
-    - !append QuickHack.Mordeak_Deck_PhantomTrace
-    - !append QuickHack.Mordeak_Deck_MultiQuickhack
-    - !append QuickHack.Mordeak_Deck_NetworkGhost
-    - !append QuickHack.Mordeak_Deck_TotalSystemControl
 
 # ==============================================================================
-# 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain — Rogue AI & Black ICE Warfare)
+# 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain - Rogue AI & Black ICE Warfare)
+# Signature Active Skills: T1 Black ICE, T3 Network Fracture, T5 THE BLACKWALL
+# Always-On Passives: QH Damage, Max HP, Armor, Int, RAM Regen, Crit, Upload Speed
 # ==============================================================================
 
 Items.Mordeak_BlackDeck:
@@ -642,6 +826,8 @@ Items.Mordeak_BlackDeck:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -650,7 +836,7 @@ Items.Mordeak_BlackDeck:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 4
+          value: 5
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -658,23 +844,44 @@ Items.Mordeak_BlackDeck:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 10
+          value: 15
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.15
+          value: 0.20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 0.8
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 40
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 60
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 5
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [10, 15]
+        floatValues: [15, 20, 20, 40, 60, 2, 0.8, 5]
         localizedDescription: LocKey#mordeak_deck_black_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_black_t1_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_BlackICE
-    - !append QuickHack.Mordeak_Deck_ViralAttack
 
 Items.Mordeak_BlackDeck_Uncommon:
   $base: Items.AdvancedArasakaShadowMKIIUncommon
@@ -693,6 +900,8 @@ Items.Mordeak_BlackDeck_Uncommon:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -701,7 +910,7 @@ Items.Mordeak_BlackDeck_Uncommon:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 6
+          value: 7
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -709,25 +918,44 @@ Items.Mordeak_BlackDeck_Uncommon:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 15
+          value: 20
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.20
+          value: 0.25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 1.4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.32
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 65
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 100
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 8
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [15, 20]
+        floatValues: [20, 25, 32, 65, 100, 3, 1.4, 8]
         localizedDescription: LocKey#mordeak_deck_black_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_black_t2_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_BlackICE
-    - !append QuickHack.Mordeak_Deck_ViralAttack
-    - !append QuickHack.Mordeak_Deck_CorruptionSpread
-    - !append QuickHack.Mordeak_Deck_KillerApplication
 
 Items.Mordeak_BlackDeck_Rare:
   $base: Items.AdvancedArasakaShadowMKIIIRare
@@ -746,6 +974,9 @@ Items.Mordeak_BlackDeck_Rare:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_NetworkFracture
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -754,7 +985,7 @@ Items.Mordeak_BlackDeck_Rare:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 8
+          value: 10
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -762,27 +993,44 @@ Items.Mordeak_BlackDeck_Rare:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 20
+          value: 25
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.25
+          value: 0.32
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 2.2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.45
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 90
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 145
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 12
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [20, 25]
+        floatValues: [25, 32, 45, 90, 145, 4, 2.2, 12]
         localizedDescription: LocKey#mordeak_deck_black_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_black_t3_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_BlackICE
-    - !append QuickHack.Mordeak_Deck_ViralAttack
-    - !append QuickHack.Mordeak_Deck_CorruptionSpread
-    - !append QuickHack.Mordeak_Deck_KillerApplication
-    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
-    - !append QuickHack.Mordeak_Deck_DataTheft
 
 Items.Mordeak_BlackDeck_Epic:
   $base: Items.AdvancedArasakaShadowMKIVEpic
@@ -801,6 +1049,9 @@ Items.Mordeak_BlackDeck_Epic:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_NetworkFracture
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -809,7 +1060,7 @@ Items.Mordeak_BlackDeck_Epic:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 11
+          value: 13
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -817,29 +1068,44 @@ Items.Mordeak_BlackDeck_Epic:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 25
+          value: 32
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.30
+          value: 0.40
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 3.0
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.60
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 120
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 190
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 16
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [25, 30]
+        floatValues: [32, 40, 60, 120, 190, 5, 3.0, 16]
         localizedDescription: LocKey#mordeak_deck_black_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_black_t4_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_BlackICE
-    - !append QuickHack.Mordeak_Deck_ViralAttack
-    - !append QuickHack.Mordeak_Deck_CorruptionSpread
-    - !append QuickHack.Mordeak_Deck_KillerApplication
-    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
-    - !append QuickHack.Mordeak_Deck_DataTheft
-    - !append QuickHack.Mordeak_Deck_SuicideRunICE
-    - !append QuickHack.Mordeak_Deck_NetworkFracture
 
 Items.Mordeak_BlackDeck_Legendary:
   $base: Items.AdvancedArasakaShadowMKVLegendary
@@ -857,6 +1123,10 @@ Items.Mordeak_BlackDeck_Legendary:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_NetworkFracture
+    - !append QuickHack.Mordeak_Deck_TheBlackwall
   OnEquip:
     - Items.BaseDeck_inline0
     - Items.BaseDeck_inline3
@@ -865,7 +1135,7 @@ Items.Mordeak_BlackDeck_Legendary:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.Memory
-          value: 14
+          value: 16
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.BufferSize
@@ -873,30 +1143,44 @@ Items.Mordeak_BlackDeck_Legendary:
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.QuickHackUploadTimeDecrease
-          value: 35
+          value: 40
         - $type: gamedataConstantStatModifier_Record
           modifierType: Additive
           statType: BaseStats.MemoryRegenRateMult
-          value: 0.40
+          value: 0.50
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRate
+          value: 4.0
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BonusQuickHackDamage
+          value: 0.75
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Health
+          value: 150
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Armor
+          value: 240
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Intelligence
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.CritChance
+          value: 20
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
-        floatValues: [35, 40]
+        floatValues: [40, 50, 75, 150, 240, 6, 4.0, 20]
         localizedDescription: LocKey#mordeak_deck_black_passive_ui
     - $type: gamedataGameplayLogicPackage_Record
       UIData:
         $type: gamedataGameplayLogicPackageUIData_Record
         localizedDescription: LocKey#mordeak_deck_black_t5_ui
-  objectActions:
-    - !append QuickHack.Mordeak_Deck_BlackICE
-    - !append QuickHack.Mordeak_Deck_ViralAttack
-    - !append QuickHack.Mordeak_Deck_CorruptionSpread
-    - !append QuickHack.Mordeak_Deck_KillerApplication
-    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
-    - !append QuickHack.Mordeak_Deck_DataTheft
-    - !append QuickHack.Mordeak_Deck_SuicideRunICE
-    - !append QuickHack.Mordeak_Deck_NetworkFracture
-    - !append QuickHack.Mordeak_Deck_TheBlackwall
 
 # ==============================================================================
 # JOY DECK MASTER CERTIFICATE REWARD ITEM
@@ -913,43 +1197,19 @@ Items.Mordeak_JoyDeck_MasterCertificate:
     - !append JoyDeckMastery
 
 # ==============================================================================
-# DECK SKILL TIER UNLOCK TABLES (Tier 1-5)
+# DECK SKILL TIER UNLOCK TABLES (3 Signature Active Skills per Deck: T1 / T3 / T5)
 # ==============================================================================
 
 MordeakTechnica.JoyDeck.AbilityIds:
-  - "SweetTalk"
   - "VelvetVoice"
-  - "NegotiableTerms"
   - "CharmOffensive"
-  - "VelvetRopes"
-  - "HeartStopper"
-  - "DesireMachine"
-  - "PureJoy"
   - "NegotiableFate"
-
-MordeakTechnica.JoyDeck.Upgrades.SweetTalk.requiredTier: 1
-MordeakTechnica.JoyDeck.Upgrades.SweetTalk.cooldown: 10.0
 
 MordeakTechnica.JoyDeck.Upgrades.VelvetVoice.requiredTier: 1
 MordeakTechnica.JoyDeck.Upgrades.VelvetVoice.cooldown: 15.0
 
-MordeakTechnica.JoyDeck.Upgrades.NegotiableTerms.requiredTier: 2
-MordeakTechnica.JoyDeck.Upgrades.NegotiableTerms.cooldown: 30.0
-
-MordeakTechnica.JoyDeck.Upgrades.CharmOffensive.requiredTier: 2
+MordeakTechnica.JoyDeck.Upgrades.CharmOffensive.requiredTier: 3
 MordeakTechnica.JoyDeck.Upgrades.CharmOffensive.cooldown: 45.0
-
-MordeakTechnica.JoyDeck.Upgrades.VelvetRopes.requiredTier: 3
-MordeakTechnica.JoyDeck.Upgrades.VelvetRopes.cooldown: 60.0
-
-MordeakTechnica.JoyDeck.Upgrades.HeartStopper.requiredTier: 3
-MordeakTechnica.JoyDeck.Upgrades.HeartStopper.cooldown: 90.0
-
-MordeakTechnica.JoyDeck.Upgrades.DesireMachine.requiredTier: 4
-MordeakTechnica.JoyDeck.Upgrades.DesireMachine.cooldown: 120.0
-
-MordeakTechnica.JoyDeck.Upgrades.PureJoy.requiredTier: 4
-MordeakTechnica.JoyDeck.Upgrades.PureJoy.cooldown: 150.0
 
 MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.requiredTier: 5
 MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.cooldown: 180.0
@@ -957,46 +1217,20 @@ MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.rewardItem: "Items.Mordeak_JoyDe
 
 MordeakTechnica.NetDeck.AbilityIds:
   - "ScanNetwork"
-  - "QuickIntrusion"
-  - "FullSystemDump"
-  - "CascadingQuickhack"
-  - "NetrunnerMastery"
   - "SilentBreach"
-  - "PhantomTrace"
-  - "MultiQuickhack"
-  - "NetworkGhost"
   - "TotalSystemControl"
 
 MordeakTechnica.NetDeck.Upgrades.ScanNetwork.requiredTier: 1
-MordeakTechnica.NetDeck.Upgrades.QuickIntrusion.requiredTier: 1
-MordeakTechnica.NetDeck.Upgrades.FullSystemDump.requiredTier: 2
-MordeakTechnica.NetDeck.Upgrades.CascadingQuickhack.requiredTier: 2
-MordeakTechnica.NetDeck.Upgrades.NetrunnerMastery.requiredTier: 3
 MordeakTechnica.NetDeck.Upgrades.SilentBreach.requiredTier: 3
-MordeakTechnica.NetDeck.Upgrades.PhantomTrace.requiredTier: 4
-MordeakTechnica.NetDeck.Upgrades.MultiQuickhack.requiredTier: 4
-MordeakTechnica.NetDeck.Upgrades.NetworkGhost.requiredTier: 5
 MordeakTechnica.NetDeck.Upgrades.TotalSystemControl.requiredTier: 5
 
 MordeakTechnica.BlackDeck.AbilityIds:
   - "BlackICE"
-  - "ViralAttack"
-  - "CorruptionSpread"
-  - "KillerApplication"
-  - "NetrunnerHunt"
-  - "DataTheft"
-  - "SuicideRunICE"
   - "NetworkFracture"
   - "TheBlackwall"
 
 MordeakTechnica.BlackDeck.Upgrades.BlackICE.requiredTier: 1
-MordeakTechnica.BlackDeck.Upgrades.ViralAttack.requiredTier: 1
-MordeakTechnica.BlackDeck.Upgrades.CorruptionSpread.requiredTier: 2
-MordeakTechnica.BlackDeck.Upgrades.KillerApplication.requiredTier: 2
-MordeakTechnica.BlackDeck.Upgrades.NetrunnerHunt.requiredTier: 3
-MordeakTechnica.BlackDeck.Upgrades.DataTheft.requiredTier: 3
-MordeakTechnica.BlackDeck.Upgrades.SuicideRunICE.requiredTier: 4
-MordeakTechnica.BlackDeck.Upgrades.NetworkFracture.requiredTier: 4
+MordeakTechnica.BlackDeck.Upgrades.NetworkFracture.requiredTier: 3
 MordeakTechnica.BlackDeck.Upgrades.TheBlackwall.requiredTier: 5
 
 # Joy Deck & Net Deck Ripperdoc Upgrade Component Cost Multipliers

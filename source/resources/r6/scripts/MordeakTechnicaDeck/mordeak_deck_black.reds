@@ -17,6 +17,7 @@ public class BlackDeckAbility {
   public let description: String;
   public let requiredTier: Int32;
   public let dangerLevel: Int32;
+  public let ramCost: Float;
   public let cooldown: Float;
   public let requiresTarget: Bool;
 }
@@ -90,64 +91,64 @@ public class BlackDeck extends ScriptableSystem {
     this.RegisterAbility(
       "BlackICE",
       "Black ICE",
-      "Deploys hostile ICE on target (Overload + Overheat) and boosts Intelligence (+4) for 15s.",
-      1, 2, 20.0, true
+      "Deploys Overload + Overheat on target (or disables device) & +4 Int (15s).",
+      1, 2, 4.0, 20.0, true
     );
     this.RegisterAbility(
       "ViralAttack",
       "Viral Attack",
-      "Injects Contagion into target and spreads to up to 6 enemies within 10m (5% HP neural backlash).",
-      1, 3, 30.0, true
+      "Poisons target and spreads to up to 6 hostiles in 15m (5% HP backlash).",
+      1, 3, 5.0, 30.0, true
     );
 
     // Tier 2 (Uncommon): Rogue Code
     this.RegisterAbility(
       "CorruptionSpread",
       "Corruption Spread",
-      "Corrupts up to 10 enemies (Blind + Weapon Glitch) and disables all devices within 20m.",
-      2, 4, 45.0, false
+      "Blinds & glitches up to 10 hostiles and disables devices within 20m.",
+      2, 4, 6.0, 45.0, false
     );
     this.RegisterAbility(
       "KillerApplication",
       "Killer Application",
-      "Fries target's cyberware and subroutines (Cyberware Malfunction + Overload + System Collapse on non-bosses).",
-      2, 5, 60.0, true
+      "Cyberware Malfunction + Overload (+ System Collapse on non-bosses).",
+      2, 5, 8.0, 60.0, true
     );
 
     // Tier 3 (Rare): Hunter Protocols
     this.RegisterAbility(
       "NetrunnerHunt",
       "Netrunner Hunt",
-      "Pings enemies in 40m, strikes up to 6 hostiles with Overload + Overheat, and boosts RAM regen for 60s.",
-      3, 4, 75.0, false
+      "Pings 40m, strikes up to 6 hostiles (Overload + Overheat), +4/s RAM regen.",
+      3, 4, 7.0, 75.0, false
     );
     this.RegisterAbility(
       "DataTheft",
       "Data Theft",
-      "Exfiltrates eddies and legendary quickhack components from nearby networked enemies within 20m.",
-      3, 3, 50.0, false
+      "Siphons 500-2500 Eddies + 1 Legendary quickhack component from nearby nodes.",
+      3, 3, 5.0, 50.0, false
     );
 
     // Tier 4 (Epic): Rogue Entity
     this.RegisterAbility(
       "SuicideRunICE",
       "Suicide Run ICE",
-      "Unleashes self-destructing Blackwall ICE on target non-boss (Overload + Overheat + System Collapse; 15% HP backlash).",
-      4, 6, 120.0, true
+      "Overload + Overheat + System Collapse on non-boss target (15% HP backlash).",
+      4, 6, 10.0, 120.0, true
     );
     this.RegisterAbility(
       "NetworkFracture",
       "Network Fracture",
-      "Shatters all systems in 30m: shuts down all devices and hits up to 12 enemies with Overload, Blind, and Cripple Movement.",
-      4, 7, 150.0, false
+      "Disables devices & hits up to 12 hostiles in 30m (Overload/Blind/Cripple).",
+      3, 7, 11.0, 150.0, false
     );
 
     // Tier 5 (Legendary): THE BLACKWALL (Ultimate)
     this.RegisterAbility(
       "TheBlackwall",
       "THE BLACKWALL",
-      "ROGUE AI LIBERATION. Unleashes Blackwall Gateway across up to 15 enemies within 35m, shuts down all devices, and marks world state permanently.",
-      5, 10, 300.0, false
+      "Unleashes Blackwall Gateway across 15 hostiles in 35m + AI overcharge (20% HP).",
+      5, 10, 14.0, 300.0, false
     );
   }
 
@@ -157,6 +158,7 @@ public class BlackDeck extends ScriptableSystem {
     description: String,
     requiredTier: Int32,
     danger: Int32,
+    ramCost: Float,
     cooldown: Float,
     requiresTarget: Bool
   ) -> Void {
@@ -166,6 +168,7 @@ public class BlackDeck extends ScriptableSystem {
     ability.description = description;
     ability.requiredTier = requiredTier;
     ability.dangerLevel = danger;
+    ability.ramCost = ramCost;
     ability.cooldown = cooldown;
     ability.requiresTarget = requiresTarget;
     ArrayPush(this.m_abilities, ability);
@@ -187,6 +190,10 @@ public class BlackDeck extends ScriptableSystem {
   }
 
   public func ActivateAbility(player: wref<PlayerPuppet>, abilityName: String, target: wref<GameObject>) -> Bool {
+    return this.ActivateAbilityInternal(player, abilityName, target, true);
+  }
+
+  private func ActivateAbilityInternal(player: wref<PlayerPuppet>, abilityName: String, target: wref<GameObject>, consumeRam: Bool) -> Bool {
     if !IsDefined(player) {
       return false;
     }
@@ -239,6 +246,12 @@ public class BlackDeck extends ScriptableSystem {
       return false;
     }
 
+    // Check RAM only for direct API calls (native Tab scanner deducts RAM on upload)
+    if consumeRam && enforceReqs && !this.HasEnoughRam(player, ability.ramCost) {
+      this.ShowFeedback(player, "Insufficient RAM for " + ability.displayName + " (" + IntToString(Cast<Int32>(ability.ramCost)) + " RAM required).");
+      return false;
+    }
+
     let success = false;
     switch abilityName {
       case "BlackICE":
@@ -271,6 +284,9 @@ public class BlackDeck extends ScriptableSystem {
     }
 
     if success {
+      if consumeRam && enforceReqs && ability.ramCost > 0.0 {
+        this.ModifyPlayerRam(player, -ability.ramCost);
+      }
       this.StartCooldown(abilityName, ability.cooldown);
       if !Equals(abilityName, "TheBlackwall") {
         this.ShowFeedback(player, "Black Deck: " + ability.displayName + " deployed.");
@@ -289,7 +305,7 @@ public class BlackDeck extends ScriptableSystem {
     let npc = target as NPCPuppet;
     if IsDefined(npc) && ScriptedPuppet.IsAlive(npc) {
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overload");
-      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overheat");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.OverheatLevel4");
     } else {
       let device = target as Device;
       if IsDefined(device) && IsDefined(device.GetDevicePS()) {
@@ -314,13 +330,13 @@ public class BlackDeck extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(primaryNpc, t"BaseStatusEffect.Contagion");
+    StatusEffectHelper.ApplyStatusEffect(primaryNpc, t"BaseStatusEffect.Poisoned");
 
     let nearby = this.GetNearbyHostileNPCs(player, 15.0, 6);
     let i = 0;
     while i < ArraySize(nearby) {
       if nearby[i].GetEntityID() != primaryNpc.GetEntityID() {
-        StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.Contagion");
+        StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.Poisoned");
       }
       i += 1;
     }
@@ -353,7 +369,7 @@ public class BlackDeck extends ScriptableSystem {
   private func ExecuteKillerApplication(target: wref<GameObject>, player: wref<PlayerPuppet>) -> Bool {
     let npc = target as NPCPuppet;
     if IsDefined(npc) && ScriptedPuppet.IsAlive(npc) {
-      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.CyberwareMalfunction");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.DisableCyberwareAndCyberwareStatusEffects");
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overload");
       if !npc.IsBoss() {
         StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.SystemCollapse");
@@ -377,10 +393,10 @@ public class BlackDeck extends ScriptableSystem {
     let struck = 0;
     let i = 0;
     while i < ArraySize(hostiles) {
-      StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.Ping");
+      StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
       if struck < 6 {
         StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.Overload");
-        StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.Overheat");
+        StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.OverheatLevel4");
         struck += 1;
       }
       i += 1;
@@ -425,7 +441,7 @@ public class BlackDeck extends ScriptableSystem {
     }
 
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overload");
-    StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overheat");
+    StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.OverheatLevel4");
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.SystemCollapse");
     this.ApplyNeuralBacklash(player, 15.0);
     return true;
@@ -467,7 +483,7 @@ public class BlackDeck extends ScriptableSystem {
     while i < ArraySize(hostiles) {
       StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.Overload");
       if !hostiles[i].IsBoss() {
-        StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.BlackwallHack");
+        StatusEffectHelper.ApplyStatusEffect(hostiles[i], t"BaseStatusEffect.SoMi_Q306_BlackwallHackUpload");
       }
       i += 1;
     }
@@ -652,6 +668,23 @@ public class BlackDeck extends ScriptableSystem {
       return 0;
     }
 
+    let tdbid = ItemID.GetTDBID(activeDeck);
+    if tdbid == t"Items.Mordeak_BlackDeck" {
+      return 1;
+    }
+    if tdbid == t"Items.Mordeak_BlackDeck_Uncommon" {
+      return 2;
+    }
+    if tdbid == t"Items.Mordeak_BlackDeck_Rare" {
+      return 3;
+    }
+    if tdbid == t"Items.Mordeak_BlackDeck_Epic" {
+      return 4;
+    }
+    if tdbid == t"Items.Mordeak_BlackDeck_Legendary" {
+      return 5;
+    }
+
     return this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
   }
 
@@ -709,7 +742,34 @@ public class BlackDeck extends ScriptableSystem {
     return EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
   }
 
-  private func GetRemainingCooldown(abilityName: String) -> Float {
+  private func HasEnoughRam(player: wref<PlayerPuppet>, ramCost: Float) -> Bool {
+    if ramCost <= 0.0 {
+      return true;
+    }
+    let pools = GameInstance.GetStatPoolsSystem(this.GetGameInstance());
+    if !IsDefined(pools) {
+      return true;
+    }
+    let currentRam = pools.GetStatPoolValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.Memory, false);
+    return currentRam >= ramCost;
+  }
+
+  private func ModifyPlayerRam(player: wref<PlayerPuppet>, delta: Float) -> Void {
+    let pools = GameInstance.GetStatPoolsSystem(this.GetGameInstance());
+    if !IsDefined(pools) {
+      return;
+    }
+    pools.RequestChangingStatPoolValue(
+      Cast<StatsObjectID>(player.GetEntityID()),
+      gamedataStatPoolType.Memory,
+      delta,
+      player,
+      false,
+      false
+    );
+  }
+
+  public func GetRemainingCooldown(abilityName: String) -> Float {
     let now = this.GetNow();
     let i = 0;
     while i < ArraySize(this.m_cooldowns) {
@@ -881,23 +941,23 @@ public class BlackDeck extends ScriptableSystem {
   public func HandleNativeScannerAction(player: wref<PlayerPuppet>, target: wref<GameObject>, actionName: CName) -> Bool {
     switch actionName {
       case n"Mordeak_Deck_BlackICE":
-        return this.ActivateAbility(player, "BlackICE", target);
+        return this.ActivateAbilityInternal(player, "BlackICE", target, false);
       case n"Mordeak_Deck_ViralAttack":
-        return this.ActivateAbility(player, "ViralAttack", target);
+        return this.ActivateAbilityInternal(player, "ViralAttack", target, false);
       case n"Mordeak_Deck_CorruptionSpread":
-        return this.ActivateAbility(player, "CorruptionSpread", target);
+        return this.ActivateAbilityInternal(player, "CorruptionSpread", target, false);
       case n"Mordeak_Deck_KillerApplication":
-        return this.ActivateAbility(player, "KillerApplication", target);
+        return this.ActivateAbilityInternal(player, "KillerApplication", target, false);
       case n"Mordeak_Deck_NetrunnerHunt":
-        return this.ActivateAbility(player, "NetrunnerHunt", target);
+        return this.ActivateAbilityInternal(player, "NetrunnerHunt", target, false);
       case n"Mordeak_Deck_DataTheft":
-        return this.ActivateAbility(player, "DataTheft", target);
+        return this.ActivateAbilityInternal(player, "DataTheft", target, false);
       case n"Mordeak_Deck_SuicideRunICE":
-        return this.ActivateAbility(player, "SuicideRunICE", target);
+        return this.ActivateAbilityInternal(player, "SuicideRunICE", target, false);
       case n"Mordeak_Deck_NetworkFracture":
-        return this.ActivateAbility(player, "NetworkFracture", target);
+        return this.ActivateAbilityInternal(player, "NetworkFracture", target, false);
       case n"Mordeak_Deck_TheBlackwall":
-        return this.ActivateAbility(player, "TheBlackwall", target);
+        return this.ActivateAbilityInternal(player, "TheBlackwall", target, false);
       default:
         return false;
     }

@@ -521,14 +521,16 @@ public class NixContactHandler extends ContactHandler {
 
     if hasDeck {
       if !this.m_phoneSys.HasRepliedToNetPhase(4) {
-        messenger.AddReply(4, "Got the Net Deck slotted. Clean pull, Nix.", false, true, true);
+        messenger.AddReply(4, "Net Deck's unlocked and ready. Clean work, Nix.", false, true, true);
       }
     } else if netPhase == 1 && !this.m_phoneSys.HasRepliedToNetPhase(1) {
-      messenger.AddReply(11, "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?", true, true, true);
+      messenger.AddReply(11, "NetWatch spying on Megabuilding H11? On my way — what am I walking into?", true, true, true);
     } else if netPhase == 2 && !this.m_phoneSys.HasRepliedToNetPhase(2) {
-      messenger.AddReply(12, "NetWatch detail's dealt with. How do I get past their ICE?", true, true, true);
+      messenger.AddReply(12, "NetWatch detail's down. You said the Boss has the Net Deck?", true, true, true);
     } else if netPhase == 3 && !this.m_phoneSys.HasRepliedToNetPhase(3) {
-      messenger.AddReply(13, "Locks popped. Grabbing the deck and daemons now.", true, true, true);
+      messenger.AddReply(13, "Got the locked Net Deck off their Boss. Jacking into the van's Access Point now.", true, true, true);
+    } else if netPhase == 5 && !this.m_phoneSys.HasRepliedToNetPhase(5) {
+      messenger.AddReply(15, "Sending you the firmware header now, Nix. Ping me once it cracks.", true, true, true);
     }
     return true;
   }
@@ -541,19 +543,23 @@ public class NixContactHandler extends ContactHandler {
     let playerText = "";
     switch replyId {
       case 11:
-        playerText = "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?";
+        playerText = "NetWatch spying on Megabuilding H11? On my way — what am I walking into?";
         this.m_phoneSys.MarkRepliedToNetPhase(1);
         break;
       case 12:
-        playerText = "NetWatch detail's dealt with. How do I get past their ICE?";
+        playerText = "NetWatch detail's down. You said the Boss has the Net Deck?";
         this.m_phoneSys.MarkRepliedToNetPhase(2);
         break;
       case 13:
-        playerText = "Locks popped. Grabbing the deck and daemons now.";
+        playerText = "Got the locked Net Deck off their Boss. Jacking into the van's Access Point now.";
         this.m_phoneSys.MarkRepliedToNetPhase(3);
         break;
+      case 15:
+        playerText = "Sending you the firmware header now, Nix. Ping me once it cracks.";
+        this.m_phoneSys.MarkRepliedToNetPhase(5);
+        break;
       default:
-        playerText = "Got the Net Deck slotted. Clean pull, Nix.";
+        playerText = "Net Deck's unlocked and ready. Clean work, Nix.";
         this.m_phoneSys.MarkRepliedToNetPhase(4);
         break;
     }
@@ -579,16 +585,19 @@ public class NixContactHandler extends ContactHandler {
     let replyText = "";
     switch replyId {
       case 11:
-        replyText = "[Nix]: Three-agent NetWatch field detail holding the relay warehouse. Drop 'em quiet or loud — your call — then crack their terminal to pop the main server rack.";
+        replyText = "[Nix]: Four-agent NetWatch crew guarding a surveillance van in Northside, led by a Senior Netrunner working the van's Access Point. Drop their detail and pull that Net Deck off the Boss.";
         break;
       case 12:
-        replyText = "[Nix]: Jack into any Access Point inside the Northside relay perimeter, or step right up to their marked relay terminal and let your personal link chew through the locks.";
+        replyText = "[Nix]: Yeah — pull the locked Mordeak Technica Net Deck off their Senior Netrunner's body, then jack into the van's Access Point to rip the unlock code.";
         break;
       case 13:
-        replyText = "[Nix]: Grab everything out of that server rack and ghost before NetWatch traces the ping. Catch you on the net.";
+        replyText = "[Nix]: Crack their ICE and pull the cipher clean. If the port locks you out, let me know — I'll see what I can brute-force from the Afterlife.";
+        break;
+      case 15:
+        replyText = "[Nix]: Header received — feeding it into my Afterlife rig now. Give me a day or so, V. I'll text you the second your Net Deck unlock code pops.";
         break;
       default:
-        replyText = "[Nix]: Told you it was worth the heat. Upgrade that chassis through Tier 5 at any ripperdoc when you're ready to run the whole grid.";
+        replyText = "[Nix]: Told you it was worth the heat. Slot it at any ripperdoc and upgrade that chassis through Tier 5 when you're ready to run the whole grid.";
         break;
     }
     this.m_phoneSys.AppendNixEntry(replyText, 0);
@@ -954,7 +963,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return !this.HasRepliedToNetPhase(4);
     }
     let netPhase = this.GetNetQuestPhase();
-    if netPhase >= 1 && netPhase <= 3 && !this.HasRepliedToNetPhase(netPhase) {
+    if ((netPhase >= 1 && netPhase <= 3) || netPhase == 5) && !this.HasRepliedToNetPhase(netPhase) {
       return true;
     }
     return false;
@@ -1025,7 +1034,13 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     let game = this.GetGameInstance();
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
-      if quests.GetFact(n"mordeak_net_deck_unlocked") > 0 || quests.GetFact(n"mordeak_nd_quest_phase") >= 4 {
+      let phase = quests.GetFact(n"mordeak_nd_quest_phase");
+      let unlocked = quests.GetFact(n"mordeak_net_deck_unlocked");
+      // While Dark Relay is in progress (including 24h Nix decrypt wait = phase 5), the deck is still firmware-locked
+      if phase != 0 && phase != 4 && unlocked <= 0 {
+        return false;
+      }
+      if unlocked > 0 || phase == 4 {
         return true;
       }
     }
@@ -1057,6 +1072,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       case 2: return quests.GetFact(n"mordeak_nix_replied_p2") > 0;
       case 3: return quests.GetFact(n"mordeak_nix_replied_p3") > 0;
       case 4: return quests.GetFact(n"mordeak_nix_replied_p4") > 0;
+      case 5: return quests.GetFact(n"mordeak_nix_replied_p5") > 0;
       default: return false;
     }
   }
@@ -1071,6 +1087,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       case 2: quests.SetFact(n"mordeak_nix_replied_p2", 1); break;
       case 3: quests.SetFact(n"mordeak_nix_replied_p3", 1); break;
       case 4: quests.SetFact(n"mordeak_nix_replied_p4", 1); break;
+      case 5: quests.SetFact(n"mordeak_nix_replied_p5", 1); break;
     }
   }
 
@@ -1490,7 +1507,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return 0;
     }
     let netPhase = this.GetNetQuestPhase();
-    if netPhase >= 1 && netPhase <= 3 && !this.HasRepliedToNetPhase(netPhase) {
+    if ((netPhase >= 1 && netPhase <= 3) || netPhase == 5) && !this.HasRepliedToNetPhase(netPhase) {
       return 10 + netPhase;
     }
     return 0;
@@ -1498,20 +1515,22 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   private func GetNixReplyText(replyId: Int32) -> String {
     switch replyId {
-      case 11: return "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?";
-      case 12: return "NetWatch detail's dealt with. How do I get past their ICE?";
-      case 13: return "Locks popped. Grabbing the deck and daemons now.";
-      case 4: return "Got the Net Deck slotted. Clean pull, Nix.";
+      case 11: return "NetWatch spying on Megabuilding H11? On my way — what am I walking into?";
+      case 12: return "NetWatch detail's down. You said the Boss has the Net Deck?";
+      case 13: return "Got the locked Net Deck off their Boss. Jacking into the van's Access Point now.";
+      case 15: return "Sending you the firmware header now, Nix. Ping me once it cracks.";
+      case 4: return "Net Deck's unlocked and ready. Clean work, Nix.";
       default: return "";
     }
   }
 
   private func BuildNixAnswerText(replyId: Int32) -> String {
     switch replyId {
-      case 11: return "[Nix]: Three-agent NetWatch field detail holding the relay warehouse. Drop 'em quiet or loud — your call — then crack their terminal to pop the main server rack.";
-      case 12: return "[Nix]: Jack into any Access Point inside the Northside relay perimeter, or step right up to their marked relay terminal and let your personal link chew through the locks.";
-      case 13: return "[Nix]: Grab everything out of that server rack and ghost before NetWatch traces the ping. Catch you on the net.";
-      default: return "[Nix]: Told you it was worth the heat. Upgrade that chassis through Tier 5 at any ripperdoc when you're ready to run the whole grid.";
+      case 11: return "[Nix]: Four-agent NetWatch crew guarding a surveillance van in Northside, led by a Senior Netrunner working the van's Access Point. Drop their detail and pull that Net Deck off the Boss.";
+      case 12: return "[Nix]: Yeah — pull the locked Mordeak Technica Net Deck off their Senior Netrunner's body, then jack into the van's Access Point to rip the unlock code.";
+      case 13: return "[Nix]: Crack their ICE and pull the cipher clean. If the port locks you out, let me know — I'll see what I can brute-force from the Afterlife.";
+      case 15: return "[Nix]: Header received — feeding it into my Afterlife rig now. Give me a day or so, V. I'll text you the second your Net Deck unlock code pops.";
+      default: return "[Nix]: Told you it was worth the heat. Slot it at any ripperdoc and upgrade that chassis through Tier 5 when you're ready to run the whole grid.";
     }
   }
 
@@ -1653,7 +1672,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       }
       if replyId == 4 {
         this.MarkRepliedToNetPhase(4);
-      } else if replyId >= 11 && replyId <= 13 {
+      } else if (replyId >= 11 && replyId <= 13) || replyId == 15 {
         this.MarkRepliedToNetPhase(replyId - 10);
       }
       this.AppendNixEntry(playerText, 1);

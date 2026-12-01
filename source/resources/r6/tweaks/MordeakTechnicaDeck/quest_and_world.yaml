@@ -61,10 +61,25 @@ MordeakTechnica.Quest.ValuedCustomer.h10AltPosition2:
 # 4 Access Point clue locations -> Kill & Loot target carrying Tier 1 Black Deck
 # ==============================================================================
 
+LootTables.Mordeak_BlackDeck_BossLoot:
+  $type: gamedataLootTable_Record
+  lootGenerationType: dropChance
+  minItemsToLoot: 1
+  maxItemsToLoot: 1
+  lootItems:
+    - $type: gamedataLootItem_Record
+      dropChance: 1
+      dropCountMin: 1
+      dropCountMax: 1
+      itemID: Items.Mordeak_BlackDeck
+      playerPrereqID: Prereqs.AlwaysTruePrereq
+
 Character.Mordeak_BlackDeck_Target:
   $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_black_quest_target_name
   rarity: NPCRarity.Boss
+  dropsControlledLoot: true
+  lootDrop: LootTables.Mordeak_BlackDeck_BossLoot
 
 MordeakTechnica.Quest.BlackDeck.questId: "mordeak_black_deck_quest_01"
 MordeakTechnica.Quest.BlackDeck.displayNameKey: "mordeak_black_quest_name"
@@ -104,27 +119,104 @@ MordeakTechnica.Quest.BlackDeck.targetPosition:
 # Clear 3-agent NetWatch relay detail -> Crack high-level terminal -> Loot Server Rack
 # ==============================================================================
 
+LootTables.Mordeak_NetDeck_BossLoot:
+  $type: gamedataLootTable_Record
+  lootGenerationType: dropChance
+  minItemsToLoot: 2
+  maxItemsToLoot: 2
+  lootItems:
+    - $type: gamedataLootItem_Record
+      dropChance: 1
+      dropCountMin: 1
+      dropCountMax: 1
+      itemID: Items.Mordeak_NetDeck
+      playerPrereqID: Prereqs.AlwaysTruePrereq
+    - $type: gamedataLootItem_Record
+      dropChance: 1
+      dropCountMin: 2
+      dropCountMax: 2
+      itemID: Items.QuickHackLegendaryMaterial1
+      playerPrereqID: Prereqs.AlwaysTruePrereq
+
+Character.Mordeak_NetDeck_NetWatchCommander:
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
+  displayName: LocKey#mordeak_net_quest_commander_name
+  rarity: NPCRarity.Boss
+  dropsControlledLoot: true
+  lootDrop: LootTables.Mordeak_NetDeck_BossLoot
+
 Character.Mordeak_NetDeck_NetWatchLead:
   $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_net_quest_lead_name
-  rarity: NPCRarity.Elite
+  rarity: NPCRarity.Rare
 
 Character.Mordeak_NetDeck_NetWatchAgent:
   $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_net_quest_agent_name
   rarity: NPCRarity.Normal
 
+Vehicle.Mordeak_NetDeck_NetWatchVan:
+  $base: Vehicle.v_standard25_villefort_columbus
+  appearanceName: villefort_columbus__basic_netwatch_van
+
+# Custom Breach Protocol Minigame for Hacking the NetWatch Van's Access Point
+QuickHack.Mordeak_NetVanBreachTrigger:
+  $type: gamedataObjectAction_Record
+  actionName: MordeakNetVanBreach
+  activationTime: []
+  hackCategory: HackCategory.CovertHack
+
+MinigameCategory.MordeakNetVan:
+  $type: gamedataMinigameCategory_Record
+  enumName: MordeakNetVan
+
+MinigameActionType.MordeakNetVanUnlock:
+  $type: gamedataMinigameActionType_Record
+  enumName: MordeakNetVanUnlock
+
+MinigameProgramActionUI.MordeakNetDeckUnlockCode:
+  $base: Interactions.NetworkGainAccessProgram
+  caption: LocKey#mordeak_net_minigame_daemon_name
+  description: LocKey#mordeak_net_minigame_daemon_desc
+  name: MordeakNetDeckUnlockCode
+
+MinigameProgramAction.MordeakNetDeckUnlockCode:
+  $base: MinigameAction.NetworkDataMineLootAllMaster
+  type: MinigameActionType.MordeakNetVanUnlock
+  category: MinigameCategory.MordeakNetVan
+  objectActionUI: MinigameProgramActionUI.MordeakNetDeckUnlockCode
+  complexity: 1.0
+  rewards:
+    - RPGActionRewards.Hacking
+
+MinigameProgram.MordeakNetDeckUnlockSeq:
+  $base: minigame_v2.DefaultItemMinigame_inline0
+  program: MinigameProgramAction.MordeakNetDeckUnlockCode
+  charactersChain: [-1, -1, -1]
+
+MordeakTechnica.Minigame.NetWatchVan:
+  $base: minigame_v2.DefaultMinigame
+  timeLimit: 45.0
+  gridSize: 6
+  bufferSize: 6
+  extraDifficulty: 0.0
+  overrideProgramsList:
+    - MinigameProgram.MordeakNetDeckUnlockSeq
+  forbiddenProgramsList: []
+
 MordeakTechnica.Quest.NetDeck.questId: "mordeak_net_deck_quest_01"
 MordeakTechnica.Quest.NetDeck.displayNameKey: "mordeak_net_quest_name"
 MordeakTechnica.Quest.NetDeck.requiredPlayerLevel: 20
+MordeakTechnica.Quest.NetDeck.commanderCharacter: "Character.Mordeak_NetDeck_NetWatchCommander"
 MordeakTechnica.Quest.NetDeck.leadCharacter: "Character.Mordeak_NetDeck_NetWatchLead"
 MordeakTechnica.Quest.NetDeck.agentCharacter: "Character.Mordeak_NetDeck_NetWatchAgent"
+MordeakTechnica.Quest.NetDeck.vanVehicle: "Vehicle.Mordeak_NetDeck_NetWatchVan"
 MordeakTechnica.Quest.NetDeck.rewardItem: "Items.Mordeak_NetDeck"
 MordeakTechnica.Quest.NetDeck.rewardEddies: 2500
 MordeakTechnica.Quest.NetDeck.rewardStreetCredXP: 200
 MordeakTechnica.Quest.NetDeck.spawnDistance: 85.0
 MordeakTechnica.Quest.NetDeck.terminalZoneRadius: 180.0
-MordeakTechnica.Quest.NetDeck.serverRackPickupRadius: 4.5
+MordeakTechnica.Quest.NetDeck.serverRackPickupRadius: 5.0
 
 # Nix SMS Localization Keys (defined in ArchiveXL onscreens.json)
 MordeakTechnica.Quest.NetDeck.smsHookKey: "mordeak_net_sms_hook"
@@ -132,13 +224,13 @@ MordeakTechnica.Quest.NetDeck.smsClearedKey: "mordeak_net_sms_cleared"
 MordeakTechnica.Quest.NetDeck.smsCrackedKey: "mordeak_net_sms_cracked"
 MordeakTechnica.Quest.NetDeck.smsCompleteKey: "mordeak_net_sms_complete"
 
-# Northside Industrial Relay Warehouse & Main Server Rack Coordinates (Watson)
+# NetWatch Surveillance Van & Server Rack Coordinates (Northside, Watson)
 MordeakTechnica.Quest.NetDeck.warehousePosition:
-  x: -1490.0
-  y: 2415.0
-  z: 18.0
+  x: -1368.7933
+  y: 1888.0337
+  z: 18.148224
 
 MordeakTechnica.Quest.NetDeck.serverRackPosition:
-  x: -1483.0
-  y: 2420.0
-  z: 18.0
+  x: -1365.2
+  y: 1888.0337
+  z: 18.148224

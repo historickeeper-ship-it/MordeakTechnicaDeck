@@ -324,7 +324,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
     if tier >= 3 {
-      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipe");
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipeLevel2");
     }
     if tier >= 4 {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
@@ -350,7 +350,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Overheat");
+    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.OverheatLevel4");
     if tier >= 3 {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Poisoned");
     }
@@ -378,14 +378,14 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     let npcs = this.GetNearbyNPCs(player, range, maxTargets);
     let i = 0;
     while i < ArraySize(npcs) {
-      StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.Ping");
+      StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
       i += 1;
     }
 
     let devices = this.GetNearbyDevices(player, range, maxTargets);
     let j = 0;
     while j < ArraySize(devices) {
-      StatusEffectHelper.ApplyStatusEffect(devices[j], t"BaseStatusEffect.Ping");
+      StatusEffectHelper.ApplyStatusEffect(devices[j], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
       j += 1;
     }
 
@@ -413,7 +413,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Contagion");
+    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Poisoned");
     if tier >= 4 {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
     }
@@ -431,7 +431,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       while i < ArraySize(candidates) && spreadCount < maxSpread {
         let enemy = candidates[i];
         if enemy.GetEntityID() != target.GetEntityID() && Vector4.Distance(enemy.GetWorldPosition(), origin) <= radius {
-          StatusEffectHelper.ApplyStatusEffect(enemy, t"BaseStatusEffect.Contagion");
+          StatusEffectHelper.ApplyStatusEffect(enemy, t"BaseStatusEffect.Poisoned");
           if tier >= 4 {
             StatusEffectHelper.ApplyStatusEffect(enemy, t"BaseStatusEffect.Blind");
           }
@@ -464,7 +464,8 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     this.ApplyTimedStatModifiers(player, mods, cloakDur);
 
     if tier >= 3 {
-      StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+      StatusEffectHelper.ApplyStatusEffect(player, t"BaseStatusEffect.RevealInterrupted");
+      player.SetIsBeingRevealed(false);
     }
 
     if tier >= 4 {
@@ -475,11 +476,11 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       let i = 0;
       while i < ArraySize(nearby) {
         if !nearby[i].IsBoss() {
-          StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.MemoryWipe");
+          StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.MemoryWipeLevel2");
           NPCPuppet.ChangeHighLevelState(nearby[i], gamedataNPCHighLevelState.Relaxed);
         }
         if hasNeverLock {
-          StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.Ping");
+          StatusEffectHelper.ApplyStatusEffect(nearby[i], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
         }
         i += 1;
       }
@@ -494,7 +495,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipe");
+    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipeLevel2");
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
 
     if tier >= 3 {
@@ -505,7 +506,8 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Unconscious");
     }
     if tier >= 5 {
-      StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+      StatusEffectHelper.ApplyStatusEffect(player, t"BaseStatusEffect.RevealInterrupted");
+      player.SetIsBeingRevealed(false);
       if this.PlayerHasCyberware(player, "VelvetTouch", n"mordeak_cw_velvettouch") {
         let mods: array<ref<gameStatModifierData>>;
         ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.40));
@@ -523,7 +525,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.CyberwareMalfunction");
+    StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.DisableCyberwareAndCyberwareStatusEffects");
     if tier >= 4 {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
     }
@@ -624,7 +626,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
 
     if tier >= 3 {
-      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.CyberwareMalfunction");
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.DisableCyberwareAndCyberwareStatusEffects");
     }
     if tier >= 4 {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Madness");
@@ -646,10 +648,10 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.LocomotionMalfunction");
     if tier >= 3 {
-      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipe");
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.MemoryWipeLevel2");
     }
     if tier >= 4 {
-      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.CyberwareMalfunction");
+      StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.DisableCyberwareAndCyberwareStatusEffects");
     }
     if tier >= 5 && this.PlayerHasCyberware(player, "VelvetTouch", n"mordeak_cw_velvettouch") {
       StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
@@ -995,4 +997,62 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
   }
   let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as NPCPuppet;
   qhSys.HandleNativeQuickHackAction(player, target, actionName);
+}
+
+// ==============================================================================
+// TAB SCANNER SKILL BAR ICON & LIST FIT HOOKS
+// 1. Locks our 160x160 custom quickhack & cyberdeck icons to 72x72 layout size
+//    (SetFitToContent(false) + SetSize(72, 72)) so every Mordeak row matches
+//    vanilla quickhacks' compact bar height (like Short Circuit) instead of
+//    stretching to 160px tall.
+// 2. Gently scales the list container only if 10+ rows appear together.
+// ==============================================================================
+
+@wrapMethod(QuickhacksListItemController)
+protected cb func OnDataChanged(value: ref<IScriptable>) -> Bool {
+  let result = wrappedMethod(value);
+
+  let iconWidget = inkImageRef.Get(this.m_icon) as inkImage;
+  if !IsDefined(iconWidget) {
+    return result;
+  }
+
+  let isMordeak = false;
+  if IsDefined(this.m_data) && IsDefined(this.m_data.m_action) {
+    let rec = this.m_data.m_action.GetObjectActionRecord();
+    if IsDefined(rec) && StrBeginsWith(NameToString(rec.ActionName()), "Mordeak_") {
+      isMordeak = true;
+    }
+  }
+
+  iconWidget.SetRenderTransformPivot(new Vector2(0.5, 0.5));
+  iconWidget.SetScale(new Vector2(1.0, 1.0));
+  if isMordeak {
+    iconWidget.SetFitToContent(false);
+    iconWidget.SetSize(new Vector2(72.0, 72.0));
+  } else {
+    iconWidget.SetFitToContent(true);
+  }
+  return result;
+}
+
+@wrapMethod(QuickhacksListGameController)
+private final func PopulateData(data: array<ref<QuickhackData>>) -> Void {
+  wrappedMethod(data);
+
+  let listWidget = inkWidgetRef.Get(this.m_listWidget);
+  if !IsDefined(listWidget) {
+    return;
+  }
+
+  let count = ArraySize(data);
+  let listScale = 1.0;
+  if count == 10 {
+    listScale = 0.94;
+  } else if count >= 11 {
+    listScale = 0.88;
+  }
+
+  listWidget.SetRenderTransformPivot(new Vector2(0.0, 0.5));
+  listWidget.SetScale(new Vector2(listScale, listScale));
 }

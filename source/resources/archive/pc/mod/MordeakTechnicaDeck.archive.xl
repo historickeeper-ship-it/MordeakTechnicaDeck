@@ -1,3 +1,6 @@
+journal:
+  - mordeak_technica\journal\mordeak_quests.journal
+
 localization:
   onscreens:
     en-us: mordeak_technica\localization\en-us\onscreens.json

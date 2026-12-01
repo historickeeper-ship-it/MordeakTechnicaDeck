@@ -17,6 +17,7 @@ public class JoyDeckAbility {
   public let displayName: String;
   public let description: String;
   public let requiredTier: Int32;
+  public let ramCost: Float;
   public let cooldown: Float;
   public let requiresTarget: Bool;
 }
@@ -156,64 +157,64 @@ public class JoyDeck extends ScriptableSystem {
     this.RegisterAbility(
       "SweetTalk",
       "Sweet Talk",
-      "Boosts Cool (+3) for dialogue checks and lowers enemy detection speed for 30s.",
-      1, 10.0, false
+      "+3 Cool, +25 Max HP, +50 Armor & 20% lower visibility for 30s.",
+      1, 1.0, 10.0, false
     );
     this.RegisterAbility(
       "VelvetVoice",
       "Velvet Voice",
-      "Calms target out of alert/combat, briefly dazes them, and grants +5 Cool for 30s.",
-      1, 15.0, true
+      "Calms & Blinds target NPC; grants +5 Cool & +35 Max HP for 30s.",
+      1, 2.0, 15.0, true
     );
 
     // Tier 2 (Uncommon): Professional Negotiation
     this.RegisterAbility(
       "NegotiableTerms",
       "Negotiable Terms",
-      "20% better vendor buy & sell prices for 120s.",
-      2, 30.0, false
+      "20% vendor discount, +4 Cool, +35 Max HP & +10% Mitigation for 120s.",
+      2, 2.0, 30.0, false
     );
     this.RegisterAbility(
       "CharmOffensive",
       "Charm Offensive",
-      "Turns up to 10 nearby NPCs within 15m Friendly and drops them out of combat for 15s.",
-      2, 45.0, false
+      "Turns up to 10 nearby non-boss NPCs in 15m Friendly & Relaxed for 15s.",
+      3, 4.0, 45.0, false
     );
 
     // Tier 3 (Rare): VIP & Loyalty
     this.RegisterAbility(
       "VelvetRopes",
       "Velvet Ropes",
-      "Sets Jig-Jig VIP facts and masks V's signature (85% reduced visibility) for 60s.",
-      3, 60.0, false
+      "+75 Max HP, +100 Armor, +20% Mitigation, +5 Cool & 60% stealth for 60s.",
+      3, 4.0, 60.0, false
     );
     this.RegisterAbility(
       "HeartStopper",
       "Heart Stopper",
-      "Converts target NPC into a devoted ally fighting for V for 30s.",
-      3, 90.0, true
+      "Converts target non-boss NPC into a devoted ally fighting for V (30s).",
+      3, 6.0, 90.0, true
     );
 
     // Tier 4 (Epic): Elite Joyware
     this.RegisterAbility(
       "DesireMachine",
       "Desire Machine",
-      "Boosts sell/payout value by +50% for 120s and grants Street Cred XP.",
-      4, 120.0, false
+      "35% vendor discount, +60 Max HP & +10% Crit (120s) + 500 Eddies & 150 Cred.",
+      4, 4.0, 120.0, false
     );
     this.RegisterAbility(
       "PureJoy",
       "Pure Joy",
-      "Complete emotional override: drops target out of combat and pacifies them non-lethally.",
-      4, 150.0, true
+      "Full emotional override: drops non-boss target out of combat & pacifies.",
+      4, 7.0, 150.0, true
     );
 
     // Tier 5 (Legendary): Joyware Mastery
     this.RegisterAbility(
       "NegotiableFate",
       "Negotiable Fate",
-      "Temporarily maxes all 5 Attributes to 20 for 60s to unlock every dialogue check and pacifies nearby hostiles.",
-      5, 180.0, false
+      "All Attributes 20, +100 HP, +150 Armor, +25% Mit, +15% Crit (60s) & calms hostiles.",
+      5, 10.0, 180.0, false
     );
   }
 
@@ -222,6 +223,7 @@ public class JoyDeck extends ScriptableSystem {
     displayName: String,
     description: String,
     requiredTier: Int32,
+    ramCost: Float,
     cooldown: Float,
     requiresTarget: Bool
   ) -> Void {
@@ -230,6 +232,7 @@ public class JoyDeck extends ScriptableSystem {
     ability.displayName = displayName;
     ability.description = description;
     ability.requiredTier = requiredTier;
+    ability.ramCost = ramCost;
     ability.cooldown = cooldown;
     ability.requiresTarget = requiresTarget;
     ArrayPush(this.m_abilities, ability);
@@ -252,6 +255,10 @@ public class JoyDeck extends ScriptableSystem {
   }
 
   public func ActivateAbility(player: wref<PlayerPuppet>, abilityName: String, target: wref<NPCPuppet>) -> Bool {
+    return this.ActivateAbilityInternal(player, abilityName, target, true);
+  }
+
+  private func ActivateAbilityInternal(player: wref<PlayerPuppet>, abilityName: String, target: wref<NPCPuppet>, consumeRam: Bool) -> Bool {
     if !IsDefined(player) {
       return false;
     }
@@ -294,6 +301,12 @@ public class JoyDeck extends ScriptableSystem {
       return false;
     }
 
+    // Check RAM only for direct API calls (native Tab scanner deducts RAM on upload)
+    if consumeRam && enforceReqs && !this.HasEnoughRam(player, ability.ramCost) {
+      this.ShowFeedback(player, "Insufficient RAM for " + ability.displayName + " (" + IntToString(Cast<Int32>(ability.ramCost)) + " RAM required).");
+      return false;
+    }
+
     let success = false;
     switch abilityName {
       case "SweetTalk":
@@ -326,6 +339,9 @@ public class JoyDeck extends ScriptableSystem {
     }
 
     if success {
+      if consumeRam && enforceReqs && ability.ramCost > 0.0 {
+        this.ModifyPlayerRam(player, -ability.ramCost);
+      }
       this.StartCooldown(abilityName, ability.cooldown);
       this.ShowFeedback(player, "Joy Deck: " + ability.displayName + " activated.");
     }
@@ -337,27 +353,30 @@ public class JoyDeck extends ScriptableSystem {
   // SKILL IMPLEMENTATIONS (All 9 adapted to real Cyberpunk 2077 2.x systems)
   // ============================================================================
 
-  // 1. SWEET TALK: +3 Cool for dialogue checks + 20% lower visibility for 30s
+  // 1. SWEET TALK: +3 Cool, +25 Max Health, +50 Armor & 20% lower visibility for 30s
   private func ExecuteSweetTalk(player: wref<PlayerPuppet>) -> Bool {
     let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 3.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 25.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 50.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.80));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
     return true;
   }
 
-  // 2. VELVET VOICE: Calms target out of combat, applies brief optic daze, +5 Cool for 30s
+  // 2. VELVET VOICE: Calms target out of combat, applies brief optic daze, +5 Cool & +35 Max Health for 30s
   private func ExecuteVelvetVoice(target: wref<NPCPuppet>, player: wref<PlayerPuppet>) -> Bool {
     NPCPuppet.ChangeHighLevelState(target, gamedataNPCHighLevelState.Relaxed);
     StatusEffectHelper.ApplyStatusEffect(target, t"BaseStatusEffect.Blind");
 
     let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 5.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 35.0));
     this.ApplyTimedStatModifiers(player, mods, 30.0);
     return true;
   }
 
-  // 3. NEGOTIABLE TERMS: 20% cheaper vendor buys & +4 Cool for 120s
+  // 3. NEGOTIABLE TERMS: 20% cheaper vendor buys, +4 Cool, +35 Max Health & +10% Mitigation Chance for 120s
   private func ExecuteNegotiableTerms(player: wref<PlayerPuppet>) -> Bool {
     if this.m_buyPriceMultiplier > 0.80 {
       this.m_buyPriceMultiplier = 0.80;
@@ -365,6 +384,8 @@ public class JoyDeck extends ScriptableSystem {
 
     let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 4.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 35.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MitigationChance, gameStatModifierType.Additive, 10.0));
     this.ApplyTimedStatModifiers(player, mods, 120.0);
 
     GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
@@ -389,18 +410,15 @@ public class JoyDeck extends ScriptableSystem {
     return true;
   }
 
-  // 5. VELVET ROPES: Unlocks companion-mod Jig-Jig VIP facts + 85% visibility reduction for 60s
+  // 5. VELVET ROPES: VIP Bodyguard Protocol — +75 Max Health, +100 Armor, +20% Mitigation Chance,
+  //    +5 Cool & 60% visibility reduction for 60s
   private func ExecuteVelvetRopes(player: wref<PlayerPuppet>) -> Bool {
-    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
-    if IsDefined(quests) {
-      quests.SetFact(n"mordeak_jigji_vip_access", 1);
-      quests.SetFact(n"mordeak_jigji_backroom", 1);
-      quests.SetFact(n"mordeak_jigji_secret_gigs", 1);
-    }
-
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.15));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 75.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 100.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MitigationChance, gameStatModifierType.Additive, 20.0));
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Cool, gameStatModifierType.Additive, 5.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.40));
     this.ApplyTimedStatModifiers(player, mods, 60.0);
     return true;
   }
@@ -416,10 +434,14 @@ public class JoyDeck extends ScriptableSystem {
     return true;
   }
 
-  // 7. DESIRE MACHINE: 35% vendor discount for 120s + Eddie dividend + Street Cred XP
+  // 7. DESIRE MACHINE: 35% vendor discount, +60 Max Health & +10% Crit Chance for 120s + 500 Eddies + 150 Street Cred XP
   private func ExecuteDesireMachine(player: wref<PlayerPuppet>) -> Bool {
     this.m_buyPriceMultiplier = 0.65;
-    this.m_sellPriceMultiplier = 1.50;
+
+    let mods: array<ref<gameStatModifierData>>;
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 60.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.CritChance, gameStatModifierType.Additive, 10.0));
+    this.ApplyTimedStatModifiers(player, mods, 120.0);
 
     GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
       JoyDeckExpireEconomyBuffCallback.Create(this, n"DesireMachine"),
@@ -455,8 +477,8 @@ public class JoyDeck extends ScriptableSystem {
     return true;
   }
 
-  // 9. NEGOTIABLE FATE: Boosts all 5 Attributes to 20 for 60s (unlocks all attribute dialogue checks)
-  //    and calms nearby hostiles within 20m
+  // 9. NEGOTIABLE FATE: Raises all 5 Attributes to 20, grants +100 Max Health, +150 Armor,
+  //    +25% Mitigation Chance & +15% Crit Chance for 60s, and calms nearby hostiles within 20m
   private func ExecuteNegotiableFate(player: wref<PlayerPuppet>) -> Bool {
     let stats = GameInstance.GetStatsSystem(this.GetGameInstance());
     let statsID = Cast<StatsObjectID>(player.GetEntityID());
@@ -480,9 +502,11 @@ public class JoyDeck extends ScriptableSystem {
       i += 1;
     }
 
-    if ArraySize(mods) > 0 {
-      this.ApplyTimedStatModifiers(player, mods, 60.0);
-    }
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Additive, 100.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 150.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MitigationChance, gameStatModifierType.Additive, 25.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.CritChance, gameStatModifierType.Additive, 15.0));
+    this.ApplyTimedStatModifiers(player, mods, 60.0);
 
     // Also pacify nearby hostiles within 20m for 20s
     let nearby = this.GetNearbyNPCs(player, 20.0, 12);
@@ -615,6 +639,23 @@ public class JoyDeck extends ScriptableSystem {
       return 0;
     }
 
+    let tdbid = ItemID.GetTDBID(activeDeck);
+    if tdbid == t"Items.Mordeak_JoyDeck" {
+      return 1;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Uncommon" {
+      return 2;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Rare" {
+      return 3;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Epic" {
+      return 4;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Legendary" {
+      return 5;
+    }
+
     return this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
   }
 
@@ -672,7 +713,34 @@ public class JoyDeck extends ScriptableSystem {
     return EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
   }
 
-  private func GetRemainingCooldown(abilityName: String) -> Float {
+  private func HasEnoughRam(player: wref<PlayerPuppet>, ramCost: Float) -> Bool {
+    if ramCost <= 0.0 {
+      return true;
+    }
+    let pools = GameInstance.GetStatPoolsSystem(this.GetGameInstance());
+    if !IsDefined(pools) {
+      return true;
+    }
+    let currentRam = pools.GetStatPoolValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.Memory, false);
+    return currentRam >= ramCost;
+  }
+
+  private func ModifyPlayerRam(player: wref<PlayerPuppet>, delta: Float) -> Void {
+    let pools = GameInstance.GetStatPoolsSystem(this.GetGameInstance());
+    if !IsDefined(pools) {
+      return;
+    }
+    pools.RequestChangingStatPoolValue(
+      Cast<StatsObjectID>(player.GetEntityID()),
+      gamedataStatPoolType.Memory,
+      delta,
+      player,
+      false,
+      false
+    );
+  }
+
+  public func GetRemainingCooldown(abilityName: String) -> Float {
     let now = this.GetNow();
     let i = 0;
     while i < ArraySize(this.m_cooldowns) {
@@ -740,27 +808,51 @@ public class JoyDeck extends ScriptableSystem {
     return this.m_abilities;
   }
 
+  // Permanent always-on Joy Deck vendor discount by equipped tier (T1: 5% -> T5: 35%)
+  public func GetEffectiveBuyPriceMultiplier(player: wref<PlayerPuppet>) -> Float {
+    let mult = this.m_buyPriceMultiplier;
+    if IsDefined(player) {
+      let tier = this.GetEquippedDeckTier(player);
+      let passiveMult = 1.0;
+      if tier == 1 {
+        passiveMult = 0.95;
+      } else if tier == 2 {
+        passiveMult = 0.85;
+      } else if tier == 3 {
+        passiveMult = 0.80;
+      } else if tier == 4 {
+        passiveMult = 0.70;
+      } else if tier >= 5 {
+        passiveMult = 0.65;
+      }
+      if passiveMult < mult {
+        mult = passiveMult;
+      }
+    }
+    return mult;
+  }
+
   // Triggered natively when a Joy Deck skill is uploaded via Cyberpunk's Tab scanner
   public func HandleNativeScannerAction(player: wref<PlayerPuppet>, target: wref<GameObject>, actionName: CName) -> Bool {
     switch actionName {
       case n"Mordeak_Deck_SweetTalk":
-        return this.ActivateAbility(player, "SweetTalk", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "SweetTalk", target as NPCPuppet, false);
       case n"Mordeak_Deck_VelvetVoice":
-        return this.ActivateAbility(player, "VelvetVoice", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "VelvetVoice", target as NPCPuppet, false);
       case n"Mordeak_Deck_NegotiableTerms":
-        return this.ActivateAbility(player, "NegotiableTerms", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "NegotiableTerms", target as NPCPuppet, false);
       case n"Mordeak_Deck_CharmOffensive":
-        return this.ActivateAbility(player, "CharmOffensive", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "CharmOffensive", target as NPCPuppet, false);
       case n"Mordeak_Deck_VelvetRopes":
-        return this.ActivateAbility(player, "VelvetRopes", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "VelvetRopes", target as NPCPuppet, false);
       case n"Mordeak_Deck_HeartStopper":
-        return this.ActivateAbility(player, "HeartStopper", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "HeartStopper", target as NPCPuppet, false);
       case n"Mordeak_Deck_DesireMachine":
-        return this.ActivateAbility(player, "DesireMachine", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "DesireMachine", target as NPCPuppet, false);
       case n"Mordeak_Deck_PureJoy":
-        return this.ActivateAbility(player, "PureJoy", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "PureJoy", target as NPCPuppet, false);
       case n"Mordeak_Deck_NegotiableFate":
-        return this.ActivateAbility(player, "NegotiableFate", target as NPCPuppet);
+        return this.ActivateAbilityInternal(player, "NegotiableFate", target as NPCPuppet, false);
       default:
         return false;
     }
@@ -794,7 +886,7 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
 }
 
 // ==============================================================================
-// VENDOR PRICE HOOKS (Powers Negotiable Terms & Desire Machine in-game)
+// VENDOR PRICE HOOKS (Always-on Joy Deck Tier Vendor Discount: 5% -> 35%)
 // ==============================================================================
 
 @wrapMethod(MarketSystem)
@@ -804,10 +896,11 @@ public final static func GetBuyPrice(vendorObject: wref<GameObject>, itemID: Ite
     return basePrice;
   }
 
-  let joyDeck = JoyDeck.Get(vendorObject.GetGame());
+  let game = vendorObject.GetGame();
+  let joyDeck = JoyDeck.Get(game);
   if IsDefined(joyDeck) {
-    let mult = joyDeck.GetBuyPriceMultiplier();
-    if mult != 1.0 {
+    let mult = joyDeck.GetEffectiveBuyPriceMultiplier(GetPlayer(game));
+    if mult < 1.0 {
       let adjusted = Cast<Int32>(Cast<Float>(basePrice) * mult);
       return adjusted > 1 ? adjusted : 1;
     }

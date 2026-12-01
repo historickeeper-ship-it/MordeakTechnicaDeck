@@ -12,6 +12,7 @@ module MordeakTechnica.Quests.BlackDeck
 
 import MordeakTechnica.Settings.*
 import MordeakTechnica.Phone.*
+import MordeakTechnica.Quests.Journal.*
 
 public class MordeakEchoClueReplyDelegate extends MordeakPhoneReplyDelegate {
   private let m_quest: wref<MordeakBlackDeckQuest>;
@@ -136,12 +137,13 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       phoneSys.SetEchoReplyDelegate(MordeakEchoClueReplyDelegate.Create(this));
     }
 
-    // Restore active mappin on save load
+    // Restore active mappin and Quest Journal entry quietly on save load
     if !Equals(this.m_phase, MordeakBlackQuestPhase.Inactive)
       && !Equals(this.m_phase, MordeakBlackQuestPhase.DecodingWait)
       && !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
       this.UpdateActiveMappin();
     }
+    MordeakQuestJournal.SyncBlackQuest(this.GetGameInstance(), EnumInt(this.m_phase), false, false);
 
     if !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
       this.OnTick();
@@ -164,10 +166,12 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
   private func SetPhase(newPhase: MordeakBlackQuestPhase) -> Void {
     this.m_phase = newPhase;
-    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       quests.SetFact(n"mordeak_bd_quest_phase", EnumInt(newPhase));
     }
+    MordeakQuestJournal.SyncBlackQuest(game, EnumInt(newPhase), true, !Equals(newPhase, MordeakBlackQuestPhase.Complete));
   }
 
   // ============================================================================
@@ -283,6 +287,11 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   // ============================================================================
 
   private func HasDogEatDogInJournal() -> Bool {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
+      return true;
+    }
+
     let journal = GameInstance.GetJournalManager(this.GetGameInstance());
     if !IsDefined(journal) {
       return false;
@@ -310,6 +319,11 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func IsPreviousQuestsComplete() -> Bool {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
+      return true;
+    }
+
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
     if !IsDefined(quests) {
       return false;
@@ -336,10 +350,20 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
   private func MeetsStartLevelRequirement(player: wref<PlayerPuppet>) -> Bool {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
-    if IsDefined(settings) && !settings.enforceRequirements {
+    if IsDefined(settings) && (!settings.enforceRequirements || settings.unlockAnyQuestAnyOrder) {
       return true;
     }
     return this.GetPlayerLevel(player) >= this.GetRequiredStartLevel();
+  }
+
+  public func ForceStartForTesting() -> Void {
+    this.CancelTick();
+    this.UnregisterActiveMappin();
+    this.m_targetSpawnRequested = false;
+    this.m_targetInitialized = false;
+    this.m_targetNPC = null;
+    this.StartQuest();
+    this.ScheduleNextTick();
   }
 
   private func BeginDecodingWait(player: wref<PlayerPuppet>) -> Void {
@@ -658,9 +682,68 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     data.mappinType = t"Mappins.DefaultStaticMappin";
     data.variant = variant;
     data.visibleThroughWalls = true;
+    data.scriptData = this.BuildMappinScriptData();
 
     this.m_activeMappinID = mappinSys.RegisterMappin(data, pos);
     this.m_hasMappin = true;
+  }
+
+  private func BuildMappinScriptData() -> ref<MordeakQuestMappinScriptData> {
+    let clueIdx = this.GetCurrentClueIndex();
+    if clueIdx == 0 {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_clue1",
+        "Hack an Access Point at Kabuki Market in Watson (Clue 1/4)."
+      );
+    }
+    if clueIdx == 1 {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_clue2",
+        "Hack an Access Point on Jig-Jig Street in Westbrook (Clue 2/4)."
+      );
+    }
+    if clueIdx == 2 {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_clue3",
+        "Hack an Access Point at Rancho Coronado Substation in Santo Domingo (Clue 3/4)."
+      );
+    }
+    if clueIdx == 3 {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_clue4",
+        "Hack an Access Point at Pacifica Coastview (Clue 4/4)."
+      );
+    }
+    if Equals(this.m_phase, MordeakBlackQuestPhase.HuntTarget) {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_hunt",
+        "Neutralize rogue broker Vektor Vance at the Coastview Pier lot in Pacifica."
+      );
+    }
+    if Equals(this.m_phase, MordeakBlackQuestPhase.LootTarget) {
+      return MordeakQuestMappinScriptData.Create(
+        n"mordeak_black_quest_name",
+        "Signal Beyond the Wall",
+        n"mordeak_jq_black_loot",
+        "Loot the Tier 1 Black Deck from Vektor Vance's body."
+      );
+    }
+    return MordeakQuestMappinScriptData.Create(
+      n"mordeak_black_quest_name",
+      "Signal Beyond the Wall",
+      n"mordeak_black_quest_desc",
+      "Trace ECHO-09's signal and recover the stolen Mordeak Technica Black Deck."
+    );
   }
 
   private func UnregisterActiveMappin() -> Void {

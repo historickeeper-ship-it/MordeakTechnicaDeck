@@ -1,4 +1,4 @@
-﻿{
+{
     "Header":  {
                    "WolvenKitVersion":  "8.14.0",
                    "WKitJsonVersion":  "0.0.8",
@@ -404,28 +404,28 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "[Nix]: V, got a live hit off a NetWatch surveillance van that just went dark in Northside Industrial. Word is they confiscated a corporate Mordeak Technica Net Deck prototype and stashed it inside their relay warehouse along with high-tier daemons. Hit the Northside relay station, clear the NetWatch detail, and crack their main terminal â€” the hardware\u0027s yours.",
+                                                                                 "femaleVariant":  "[Nix]: V, catching weird encrypted net traffic sweeping the Megabuilding H11 subnet in Northside. Traced the bounce to a parked NetWatch armored surveillance van — looks like their Senior Netrunner is running a Mordeak Technica Net Deck to spy on the whole building. Go check out the van, drop their detail, and pull that hardware.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_net_sms_hook"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "[Nix]: NetWatch detail\u0027s down â€” nice work, V. Now jack into an Access Point inside the Northside relay perimeter, or step up to their marked relay terminal to crack their high-level ICE and pop the main server rack.",
+                                                                                 "femaleVariant":  "[Nix]: NetWatch crew\u0027s down — clean work, V. Grab that Mordeak Technica Net Deck off their Senior Netrunner\u0027s body. Heads up: it\u0027ll be firmware-locked to their van\u0027s cipher until we hack the unlock code out of its Access Point.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_net_sms_cleared"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "[Nix]: ICE shattered â€” mag-locks on the main server rack are open. Move to the server rack marker to pull the confiscated Tier 1 Net Deck and NetWatch\u0027s high-tier quickhack cache before their backup traces the ping.",
+                                                                                 "femaleVariant":  "[Nix]: Got the Net Deck? Good — NetWatch firmware-locked its neural interface to their van\u0027s local cipher so you can\u0027t run it yet. Jack into the Access Point on the back of that NetWatch van and breach its ICE to pull the unlock code.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_net_sms_cracked"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "[Nix]: Clean pull, V. Confiscated Tier 1 Net Deck and those high-tier quickhacks (Chrome Tax, Friction Burn, Alibi Spoof) are yours â€” off NetWatch\u0027s ledger for good. Upgrade the deck through Tier 5 at any ripperdoc to unlock Total System Control. Stay ghost out there.",
+                                                                                 "femaleVariant":  "[Nix]: Boom — unlock code extracted and H11\u0027s subnet just went quiet. Your Mordeak Technica Net Deck is decrypted and ready to install at any ripperdoc, plus I scraped their high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) out of the van\u0027s buffer. Upgrade the deck through Tier 5 to unlock Total System Control.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_net_sms_complete"
@@ -439,7 +439,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 1): Boosts Cool (+3) for dialogue checks and lowers detection speed (0.80x visibility) for 30s.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 1): Grants +3 Cool, +25 Max Health, +50 Armor, and 20% lower visibility for 30s.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_sweet_talk_desc"
@@ -453,7 +453,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 1): Calms target NPC out of combat, applies brief optic daze, and grants +5 Cool for 30s.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 1): Calms target NPC out of combat, applies Blind, and grants +5 Cool and +35 Max Health for 30s.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_velvet_voice_desc"
@@ -467,7 +467,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 2): Grants 20% cheaper vendor purchases and +4 Cool for 120s.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 2): Grants 20% cheaper vendor purchases, +4 Cool, +35 Max Health, and +10% Mitigation Chance for 120s.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_negotiable_terms_desc"
@@ -495,7 +495,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 3): Unlocks Jig-Jig VIP flags, lowers visibility by 85%, and grants +5 Cool for 60s.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 3): VIP Bodyguard Protocol — grants +75 Max Health, +100 Armor, +20% Mitigation Chance, +5 Cool, and 60% lower visibility for 60s.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_velvet_ropes_desc"
@@ -523,7 +523,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 4): Grants 35% vendor discount for 120s, 500 Eddies dividend, and +150 Street Cred XP.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 4): Grants 35% vendor discount, +60 Max Health, and +10% Crit Chance for 120s, plus 500 Eddies and +150 Street Cred XP.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_desire_machine_desc"
@@ -551,7 +551,7 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joy Deck (Tier 5): Raises all 5 Attributes to 20 for 60s and calms up to 12 nearby hostiles within 20m.",
+                                                                                 "femaleVariant":  "Joy Deck (Tier 5): Raises all 5 Attributes to 20, grants +100 Max Health, +150 Armor, +25% Mitigation Chance, and +15% Crit Chance for 60s, and calms up to 12 hostiles in 20m.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_skill_negotiable_fate_desc"
@@ -824,126 +824,126 @@
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Joyware Suite: -{float_0}% enemy trace speed and +{float_1}% quickhack upload speed. Upgrades unlock via Bed Cred at supported ripperdocs.",
+                                                                                 "femaleVariant":  "+{float_0} Max Health, +{float_1} Armor, +{float_2} Cool, +{float_3}% Mitigation Chance, +{float_4}% Crit Chance, -{float_5}% enemy detection, and {float_6}% permanent vendor discount.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_passive_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Sweet Talk (+3 Cool, stealth), Velvet Voice (calm \u0026 daze target).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Velvet Voice (2 RAM - calm \u0026 blind target NPC).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_t1_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Sweet Talk, Velvet Voice, Negotiable Terms (20% better vendor prices), Charm Offensive (calms nearby NPCs).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Velvet Voice. Upgraded Joyware passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_t2_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Sweet Talk, Velvet Voice, Negotiable Terms, Charm Offensive, Velvet Ropes (Jig-Jig VIP \u0026 cloak), Heart Stopper (converts NPC into ally).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Velvet Voice, Charm Offensive (4 RAM - calm up to 10 nearby NPCs).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_t3_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Desire Machine (+50% sell/payout value \u0026 Street Cred) and Pure Joy (non-lethal emotional pacification) plus all Tier 1â€“3 Joy Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Velvet Voice, Charm Offensive. Elite Joyware passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_t4_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Negotiable Fate (raises all Attributes to 20 for 60s \u0026 calms nearby hostiles) plus all Tier 1â€“4 Joy Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Velvet Voice, Charm Offensive, Negotiable Fate (10 RAM - max attributes burst \u0026 calm 12 hostiles).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_joy_t5_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Precision Netrunning Suite: +{float_0}% quickhack upload speed and +{float_1}% RAM recovery rate.",
+                                                                                 "femaleVariant":  "+{float_0}% quickhack upload speed, +{float_1}% RAM recovery, +{float_2}% quickhack damage, +{float_3} Max Health, +{float_4} Intelligence, +{float_5}/s RAM regen, and -{float_6}% enemy detection.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_passive_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Scan Network (20m wall-hack ping), Quick Intrusion (+3 Int \u0026 combat RAM regen).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Scan Network (2 RAM - 20m wallhack ping).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_t1_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Scan Network, Quick Intrusion, Full System Dump (extract eddies/components \u0026 disable target), Cascading Quickhack (+15% upload speed \u0026 regen).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Scan Network. Upgraded Netrunning passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_t2_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Netrunner Mastery (+4 Max RAM, +3 Int) and Silent Breach (clear trace \u0026 wipe memory) plus Tier 1â€“2 Net Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Scan Network, Silent Breach (4 RAM - clear trace, cloak \u0026 wipe target).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_t3_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Phantom Trace (wipe trace \u0026 drop combat) and Multi-Quickhack (triple combat upload) plus Tier 1â€“3 Net Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Scan Network, Silent Breach. Elite Netrunning passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_t4_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Network Ghost (mass device shutdown \u0026 cloak) and Total System Control (friendly turrets/cameras \u0026 +6 RAM) plus Tier 1â€“4 Net Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Scan Network, Silent Breach, Total System Control (10 RAM - convert nearby turrets/cameras \u0026 +6 Max RAM).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_net_t5_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Rogue AI Architecture: +{float_0}% quickhack upload speed and +{float_1}% RAM recovery rate. High-tier Black ICE skills inflict non-lethal neural HP backlash.",
+                                                                                 "femaleVariant":  "+{float_0}% quickhack upload speed, +{float_1}% RAM recovery, +{float_2}% quickhack damage, +{float_3} Max Health, +{float_4} Armor, +{float_5} Intelligence, +{float_6}/s RAM regen, and +{float_7}% Crit Chance.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_passive_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Black ICE (Overload + Overheat, +4 Int), Viral Attack (spreading Contagion, 5% HP backlash).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Black ICE (4 RAM - Overload + Overheat strike \u0026 +4 Int).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_t1_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Black ICE, Viral Attack, Corruption Spread (AoE blind/glitch \u0026 device shutdown), Killer Application (Malfunction + Overload + System Collapse).",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skill: Black ICE. Upgraded Blackwall passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_t2_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Netrunner Hunt (40m ping \u0026 multi-target Overload) and Data Theft (siphons Eddies \u0026 Legendary component) plus Tier 1â€“2 Black Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Black ICE, Network Fracture (11 RAM - 30m device shutdown \u0026 AoE Overload/Blind/Cripple).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_t3_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes Suicide Run ICE (15% HP backlash) and Network Fracture (30m mass device \u0026 hostile strike, 10% HP backlash) plus Tier 1â€“3 Black Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Black ICE, Network Fracture. Elite Blackwall passives active.",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_t4_ui"
                                                                              },
                                                                              {
                                                                                  "$type":  "localizationPersistenceOnScreenEntry",
-                                                                                 "femaleVariant":  "Built-in Scanner Skills: Includes THE BLACKWALL (35m Blackwall Gateway strike, total shutdown, +12 RAM / +8 Int, 20% HP backlash) plus all Tier 1â€“4 Black Deck skills.",
+                                                                                 "femaleVariant":  "Built-in Tab Scanner Skills: Black ICE, Network Fracture, THE BLACKWALL (14 RAM - 35m Rogue AI Blackwall devastation).",
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_deck_black_t5_ui"
@@ -1619,6 +1619,160 @@
                                                                                  "maleVariant":  "",
                                                                                  "primaryKey":  "0",
                                                                                  "secondaryKey":  "mordeak_qh_velvet_locking_t5_scan"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Nix flagged unusual encrypted Net traffic sweeping nearby Megabuilding H11 in Northside and traced it to a parked NetWatch armored surveillance van. Their Senior Netrunner is running a confiscated Mordeak Technica Net Deck to spy on the building. Neutralize the NetWatch detail, loot the firmware-locked Net Deck off the Boss, and hack the van\u0027s Access Point to extract the unlock code so you can use it.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_quest_desc"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "A rogue AI calling itself ECHO-09 pinged your neural port off the Dogtown border relay. A broker named Vektor Vance stole an unshackled Mordeak Technica Black Deck prototype. Trace his routing across Night City access points, track him down in Pacifica, and claim the deck.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_black_quest_desc"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Open the Mordeak Technica parcel at your Megabuilding H10 apartment.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_joy_open_parcel"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Investigate the NetWatch surveillance van spying on Megabuilding H11 and neutralize the agents.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_net_infiltrate"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Loot the locked Mordeak Technica Net Deck from the NetWatch Senior Netrunner\u0027s body.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_net_crack_terminal"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Jack into the NetWatch van\u0027s Access Point and hack it to pull the Net Deck unlock code.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_net_loot_rack"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Wait for ECHO-09 to finish decoding the signal (requires Level 35).",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_decoding"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Hack an Access Point at Kabuki Market in Watson (Clue 1/4).",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_clue1"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Hack an Access Point on Jig-Jig Street in Westbrook (Clue 2/4).",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_clue2"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Hack an Access Point at Rancho Coronado Substation in Santo Domingo (Clue 3/4).",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_clue3"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Hack an Access Point at Pacifica Coastview (Clue 4/4).",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_clue4"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Neutralize rogue broker Vektor Vance at the Coastview Pier lot in Pacifica.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_hunt"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Loot the Tier 1 Black Deck from Vektor Vance\u0027s body.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_black_loot"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "NetWatch Senior Netrunner",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_quest_commander_name"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "NET DECK UNLOCK CODE",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_minigame_daemon_name"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Decrypts NetWatch\u0027s neural-lock firmware on the confiscated Mordeak Technica Net Deck.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_minigame_daemon_desc"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "[Nix]: Van\u0027s ICE slammed shut and scorched the port before you could pull the cipher, V. Don\u0027t sweat it — send me the deck\u0027s firmware header and give me a day or so. I might be able to brute-force the Net Deck unlock code from my rig at the Afterlife. Hang tight, I\u0027ll ping you once it cracks.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_sms_hack_failed"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "[Nix]: Good news, V — brute-force run just popped the NetWatch cipher. Pushing the unlock code to your Mordeak Technica Net Deck now, so you\u0027re cleared to install and use it at any ripperdoc. Pulled a few high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) from the dump too. Upgrade it through Tier 5 to unlock Total System Control.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_sms_nix_unlocked"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "Wait a day (24h) for Nix to brute-force the Net Deck unlock code.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_jq_net_wait_nix"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "You neutralized the NetWatch surveillance detail, looted the confiscated Mordeak Technica Net Deck from their Senior Netrunner, and breached the van\u0027s Access Point on site to pull the unlock code — shutting down NetWatch\u0027s H11 tap and unlocking the Net Deck for installation at any ripperdoc.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_quest_desc_done_hack"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "After the NetWatch van\u0027s ICE burned the Access Point port, Nix brute-forced the NetWatch cipher from his Afterlife rig and pushed the unlock code to your Mordeak Technica Net Deck — clearing it for installation and upgrades at any ripperdoc.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_quest_desc_done_nix"
+                                                                             },
+                                                                             {
+                                                                                 "$type":  "localizationPersistenceOnScreenEntry",
+                                                                                 "femaleVariant":  "The NetWatch van\u0027s ICE slammed shut and burned the Access Point port before you could extract the cipher. You sent the Net Deck\u0027s firmware header to Nix — give him about 24 hours at the Afterlife to brute-force the unlock code.",
+                                                                                 "maleVariant":  "",
+                                                                                 "primaryKey":  "0",
+                                                                                 "secondaryKey":  "mordeak_net_quest_desc_wait_nix"
                                                                              }
                                                                          ]
                                                          }

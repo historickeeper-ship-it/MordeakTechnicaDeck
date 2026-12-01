@@ -11,6 +11,7 @@ import MordeakTechnica.Settings.*
 import MordeakTechnica.Decks.JoyRipper.*
 import MordeakTechnica.Phone.*
 import MordeakTechnica.Quests.Parcel.*
+import MordeakTechnica.Quests.Journal.*
 
 public class MordeakJoyParcelOpenDelegate extends MordeakParcelOpenDelegate {
   private let m_quest: wref<MordeakJoyDeckQuest>;
@@ -146,6 +147,9 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       }
     }
 
+    // Sync native Quest Journal entry quietly on save load
+    MordeakQuestJournal.SyncJoyQuest(this.GetGameInstance(), EnumInt(this.m_questData.phase), false, false);
+
     if !this.m_questData.questComplete {
       this.OnTick();
     }
@@ -254,6 +258,11 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private func CheckForDollChipInstallation(player: wref<PlayerPuppet>) -> Void {
     let game = this.GetGameInstance();
     let settings = MordeakDeckSettings.Get(game);
+    if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
+      this.TriggerDeliveryDispatch();
+      return;
+    }
+
     let requireDollChip = !IsDefined(settings) || (settings.enforceRequirements && settings.enableDollChipIntegration);
 
     if !requireDollChip || this.HasDollChip(player) {
@@ -268,12 +277,28 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   private func CheckTriggerDelay() -> Void {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
+      this.TriggerDeliveryDispatch();
+      return;
+    }
+
     let delayHours = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours", 36);
     let elapsedHours = this.GetCurrentTotalHours() - this.m_questData.dollChipInstallTotalHour;
 
     if elapsedHours >= delayHours {
       this.TriggerDeliveryDispatch();
     }
+  }
+
+  public func ForceStartForTesting() -> Void {
+    this.CancelTick();
+    this.UnregisterPackageMappin();
+    this.m_questData.questComplete = false;
+    this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
+    this.SaveStateToFacts();
+    this.TriggerDeliveryDispatch();
+    this.ScheduleNextTick();
   }
 
   private func TriggerDeliveryDispatch() -> Void {
@@ -283,6 +308,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.SaveStateToFacts();
     this.RegisterPackageMappin();
     this.ActivateH10Parcel();
+    MordeakQuestJournal.SyncJoyQuest(this.GetGameInstance(), EnumInt(this.m_questData.phase), true, true);
 
     let initialText = this.GetLocalizedOrFallback(
       n"mordeak_sms_valued_customer",
@@ -299,6 +325,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.SaveStateToFacts();
     this.RegisterPackageMappin();
     this.ActivateH10Parcel();
+    MordeakQuestJournal.SyncJoyQuest(this.GetGameInstance(), EnumInt(this.m_questData.phase), true, true);
   }
 
   private func PlayerOwnsAnyJoyDeck(player: wref<PlayerPuppet>) -> Bool {
@@ -388,6 +415,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_questData.phase = MordeakJoyQuestPhase.Complete;
     this.m_questData.questComplete = true;
     this.SaveStateToFacts();
+    MordeakQuestJournal.SyncJoyQuest(game, EnumInt(this.m_questData.phase), true, false);
 
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
@@ -467,6 +495,12 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     data.mappinType = t"Mappins.DefaultStaticMappin";
     data.variant = gamedataMappinVariant.CourierVariant;
     data.visibleThroughWalls = true;
+    data.scriptData = MordeakQuestMappinScriptData.Create(
+      n"mordeak_quest_valued_customer_name",
+      "Valued Customer",
+      n"mordeak_jq_joy_open_parcel",
+      "Open the Mordeak Technica parcel at your Megabuilding H10 apartment."
+    );
 
     this.m_packageMappinID = mappinSys.RegisterMappin(data, this.GetH10Position());
     this.m_hasMappin = true;

@@ -1,19 +1,21 @@
 // Mordeak Technica - "Dark Relay" Net Deck Unlock Quest (Level 20)
 // Confiscated military/corporate hardware heist triggered automatically at Level 20.
-// The Hook: Nix texts V about a NetWatch surveillance van that went dark near the
-// Northside Industrial docks, leading to a guarded relay warehouse holding a
-// confiscated Mordeak Technica Net Deck prototype and high-tier quickhacks.
-// The Objective: Infiltrate the Northside relay warehouse, neutralize the 3-agent
-// NetWatch security detail (lethal or non-lethal), and crack their high-level terminal.
-// The Payoff: Loot the unlocked main server rack for the Tier 1 Net Deck
-// (Items.Mordeak_NetDeck), 3 high-tier Mordeak quickhacks (Chrome Tax, Friction Burn,
-// Alibi Spoof), quickhack components, Eddies, and Street Cred XP.
+// The Hook: Nix spots unusual encrypted Net traffic sweeping Megabuilding H11 in Northside
+// and traces it to a parked NetWatch Militech Behemoth surveillance van (same heavy
+// NetWatch command chassis seen in "I Walk the Line"), where a Boss NetWatch Senior
+// Netrunner is running a confiscated Mordeak Technica Net Deck to spy on H11.
+// Stage 1: Investigate the NetWatch surveillance van and neutralize the 4-agent squad.
+// Stage 2: Loot the firmware-locked Mordeak Technica Net Deck off the Boss's body.
+// Stage 3: Jack into the NetWatch van's mounted Access Point ([F]) and beat the native
+//          Breach Protocol hacking minigame to extract the Net Deck neural unlock code.
 
 module MordeakTechnica.Quests.NetDeck
 
 import MordeakTechnica.Settings.*
 import MordeakTechnica.Phone.*
 import MordeakTechnica.Vendors.*
+import MordeakTechnica.Quests.Journal.*
+import MordeakTechnica.Quests.VanAccessPoint.*
 
 public class MordeakNixStatusReplyDelegate extends MordeakPhoneReplyDelegate {
   private let m_quest: wref<MordeakNetDeckQuest>;
@@ -32,6 +34,34 @@ public class MordeakNixStatusReplyDelegate extends MordeakPhoneReplyDelegate {
   }
 }
 
+public class MordeakNetVanBreachCallback extends MordeakVanBreachDelegate {
+  private let m_quest: wref<MordeakNetDeckQuest>;
+
+  public static func Create(questSys: ref<MordeakNetDeckQuest>) -> ref<MordeakNetVanBreachCallback> {
+    let cb = new MordeakNetVanBreachCallback();
+    cb.m_quest = questSys;
+    return cb;
+  }
+
+  public func OnVanAccessPointHacked(player: wref<PlayerPuppet>) -> Void {
+    if IsDefined(this.m_quest) {
+      this.m_quest.OnVanAccessPointHacked(player);
+    }
+  }
+
+  public func OnVanAccessPointFailed(player: wref<PlayerPuppet>) -> Void {
+    if IsDefined(this.m_quest) {
+      this.m_quest.OnVanAccessPointFailed(player);
+    }
+  }
+
+  public func OnVanAccessPointLockedPrompt(player: wref<PlayerPuppet>) -> Void {
+    if IsDefined(this.m_quest) {
+      this.m_quest.OnVanAccessPointNeedsBossDeck(player);
+    }
+  }
+}
+
 // ==============================================================================
 // QUEST PHASE ENUM (Persisted in QuestsSystem fact "mordeak_nd_quest_phase")
 // ==============================================================================
@@ -39,9 +69,10 @@ public class MordeakNixStatusReplyDelegate extends MordeakPhoneReplyDelegate {
 public enum MordeakNetQuestPhase {
   Inactive = 0,
   InfiltrateWarehouse = 1,
-  CrackTerminal = 2,
-  LootServerRack = 3,
-  Complete = 4
+  LootBossDeck = 2,
+  HackVanAccessPoint = 3,
+  Complete = 4,
+  WaitingForNixDecrypt = 5
 }
 
 // ==============================================================================
@@ -76,21 +107,31 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   // World Mappin tracking
   private let m_activeMappinID: NewMappinID;
   private let m_hasMappin: Bool;
+  private let m_activeMappinPos: Vector4;
 
-  // HackingMinigame blackboard listener (detects high-level terminal breach)
+  // HackingMinigame blackboard listener (fallback for nearby vanilla Access Point breach)
   private let m_hackingBB: wref<IBlackboard>;
   private let m_hackingStateHandle: ref<CallbackHandle>;
 
-  // Spawned NetWatch security detail tracking (Codeware DynamicEntitySystem)
+  // Spawned NetWatch security detail & Behemoth surveillance van tracking (Codeware DynamicEntitySystem)
   private let m_squadSpawnRequested: Bool;
   private let m_expectedGuardCount: Int32;
+  private let m_commanderEntityID: EntityID;
+  private let m_commanderNPC: wref<NPCPuppet>;
   private let m_leadEntityID: EntityID;
   private let m_guardEntityIDs: array<EntityID>;
   private let m_guardInitialized: array<Bool>;
   private let m_guardNPCs: array<wref<NPCPuppet>>;
-
-  // In-world terminal direct breach progress (2 ticks / ~6s standing at marked terminal)
-  private let m_terminalBreachTicks: Int32;
+  private let m_patrolNPCs: array<wref<NPCPuppet>>;
+  private let m_patrolWaypointIdx: array<Int32>;
+  private let m_patrolDirection: array<Int32>;
+  private let m_patrolPauseTicks: array<Int32>;
+  private let m_vanSpawnRequested: Bool;
+  private let m_vanEntityID: EntityID;
+  private let m_vanAccessPointArmed: Bool;
+  private let m_bossDropVerified: Bool;
+  private let m_bossWorkingAtAP: Bool;
+  private let m_decryptReadyTotalHour: Int32;
 
   public static func Get(game: GameInstance) -> ref<MordeakNetDeckQuest> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"MordeakTechnica.Quests.NetDeck.MordeakNetDeckQuest") as MordeakNetDeckQuest;
@@ -100,11 +141,19 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     this.m_isAttached = true;
     this.m_hasMappin = false;
     this.m_squadSpawnRequested = false;
-    this.m_expectedGuardCount = 3;
-    this.m_terminalBreachTicks = 0;
+    this.m_vanSpawnRequested = false;
+    this.m_vanAccessPointArmed = false;
+    this.m_bossDropVerified = false;
+    this.m_bossWorkingAtAP = false;
+    this.m_expectedGuardCount = 4;
+    this.m_commanderNPC = null;
     ArrayClear(this.m_guardEntityIDs);
     ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
+    ArrayClear(this.m_patrolNPCs);
+    ArrayClear(this.m_patrolWaypointIdx);
+    ArrayClear(this.m_patrolDirection);
+    ArrayClear(this.m_patrolPauseTicks);
     this.m_phase = MordeakNetQuestPhase.Inactive;
 
     let callbacks = GameInstance.GetCallbackSystem();
@@ -122,6 +171,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     this.CancelTick();
     this.UnregisterHackingListener();
     this.UnregisterActiveMappin();
+    this.m_commanderNPC = null;
     ArrayClear(this.m_guardEntityIDs);
     ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
@@ -136,23 +186,38 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     this.UnregisterHackingListener();
     this.UnregisterActiveMappin();
     this.m_squadSpawnRequested = false;
-    this.m_terminalBreachTicks = 0;
+    this.m_vanSpawnRequested = false;
+    this.m_vanAccessPointArmed = false;
+    this.m_bossDropVerified = false;
+    this.m_bossWorkingAtAP = false;
+    this.m_commanderNPC = null;
     ArrayClear(this.m_guardEntityIDs);
     ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
+    ArrayClear(this.m_patrolNPCs);
+    ArrayClear(this.m_patrolWaypointIdx);
+    ArrayClear(this.m_patrolDirection);
+    ArrayClear(this.m_patrolPauseTicks);
 
     this.LoadPhaseFromFact();
     this.RegisterHackingListener();
 
-    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    let game = this.GetGameInstance();
+    let phoneSys = MordeakPhoneSystem.Get(game);
     if IsDefined(phoneSys) {
       phoneSys.SetNixReplyDelegate(MordeakNixStatusReplyDelegate.Create(this));
     }
 
-    // Restore active mappin on save load
+    let apSys = MordeakVanAccessPointSystem.Get(game);
+    if IsDefined(apSys) {
+      apSys.DisableHackInteraction(true);
+    }
+
+    // Restore active mappin and Quest Journal entry quietly on save load
     if !Equals(this.m_phase, MordeakNetQuestPhase.Inactive) && !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
       this.UpdateActiveMappin();
     }
+    MordeakQuestJournal.SyncNetQuest(game, EnumInt(this.m_phase), false, false);
 
     if !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
       this.OnTick();
@@ -171,51 +236,36 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
     let saved = quests.GetFact(n"mordeak_nd_quest_phase");
     this.m_phase = IntEnum<MordeakNetQuestPhase>(saved);
+    this.m_decryptReadyTotalHour = quests.GetFact(n"mordeak_nd_decrypt_ready_hour");
+  }
+
+  private func GetCurrentTotalHours() -> Int32 {
+    let now = GameInstance.GetTimeSystem(this.GetGameInstance()).GetGameTime();
+    return (GameTime.Days(now) * 24) + GameTime.Hours(now);
   }
 
   private func SetPhase(newPhase: MordeakNetQuestPhase) -> Void {
     this.m_phase = newPhase;
-    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       quests.SetFact(n"mordeak_nd_quest_phase", EnumInt(newPhase));
     }
+    MordeakQuestJournal.SyncNetQuest(game, EnumInt(newPhase), true, !Equals(newPhase, MordeakNetQuestPhase.Complete));
   }
 
   // ============================================================================
-  // LISTENERS (Access Point / Terminal Breach + Codeware DynamicEntitySystem)
+  // LISTENERS (Fallback Access Point Breach Listener)
   // ============================================================================
 
-  private func RegisterHackingListener() -> Void {
-    let bbSys = GameInstance.GetBlackboardSystem(this.GetGameInstance());
-    if !IsDefined(bbSys) {
-      return;
-    }
+  // HackingMinigame state is handled exclusively by MordeakVanAccessPointSystem
+  // so failed/cancelled van hacks properly branch into Nix's 24-hour decryption timer.
+  private func RegisterHackingListener() -> Void {}
 
-    this.m_hackingBB = bbSys.Get(GetAllBlackboardDefs().HackingMinigame);
-    if IsDefined(this.m_hackingBB) {
-      this.m_hackingStateHandle = this.m_hackingBB.RegisterListenerInt(
-        GetAllBlackboardDefs().HackingMinigame.State,
-        this,
-        n"OnHackingMinigameStateChanged"
-      );
-    }
-  }
-
-  private func UnregisterHackingListener() -> Void {
-    if IsDefined(this.m_hackingBB) && IsDefined(this.m_hackingStateHandle) {
-      this.m_hackingBB.UnregisterListenerInt(GetAllBlackboardDefs().HackingMinigame.State, this.m_hackingStateHandle);
-    }
-  }
-
-  protected cb func OnHackingMinigameStateChanged(state: Int32) -> Bool {
-    if state == EnumInt(HackingMinigameState.Succeeded) {
-      this.OnAccessPointBreached();
-    }
-    return true;
-  }
+  private func UnregisterHackingListener() -> Void {}
 
   // ============================================================================
-  // TICK LOOP (Level 20 check, NetWatch squad combat, server rack loot)
+  // TICK LOOP (Level 20 check, NetWatch squad combat, Boss loot, Van AP hack)
   // ============================================================================
 
   private func ScheduleNextTick() -> Void {
@@ -262,15 +312,24 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         break;
 
       case MordeakNetQuestPhase.InfiltrateWarehouse:
+        this.EnsureNetWatchVanSpawned(player);
         this.UpdateWarehouseEncounter(player);
         break;
 
-      case MordeakNetQuestPhase.CrackTerminal:
-        this.UpdateTerminalCrack(player);
+      case MordeakNetQuestPhase.LootBossDeck:
+        this.EnsureNetWatchVanSpawned(player);
+        this.EnsureVanAccessPointArmed(false);
+        this.CheckBossDeckLooted(player);
         break;
 
-      case MordeakNetQuestPhase.LootServerRack:
-        this.CheckServerRackLooted(player);
+      case MordeakNetQuestPhase.HackVanAccessPoint:
+        this.EnsureNetWatchVanSpawned(player);
+        this.EnsureVanAccessPointArmed(true);
+        this.SyncStage3MappinToLiveSocket();
+        break;
+
+      case MordeakNetQuestPhase.WaitingForNixDecrypt:
+        this.CheckNixDecryptTimer(player);
         break;
 
       default:
@@ -283,10 +342,15 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   // ============================================================================
-  // STAGE 0: THE HOOK (LEVEL 20 -> NIX SMS ABOUT DARK NETWATCH VAN)
+  // STAGE 0: THE HOOK (LEVEL 20 -> NIX SMS ABOUT NETWATCH SPYING ON H11)
   // ============================================================================
 
   private func IsJoyQuestComplete() -> Bool {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
+      return true;
+    }
+
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
     if !IsDefined(quests) {
       return false;
@@ -309,36 +373,88 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
   private func MeetsStartLevelRequirement(player: wref<PlayerPuppet>) -> Bool {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
-    if IsDefined(settings) && !settings.enforceRequirements {
+    if IsDefined(settings) && (!settings.enforceRequirements || settings.unlockAnyQuestAnyOrder) {
       return true;
     }
     return this.GetPlayerLevel(player) >= this.GetRequiredStartLevel();
   }
 
+  public func ForceStartForTesting() -> Void {
+    let game = this.GetGameInstance();
+    this.CancelTick();
+    this.UnregisterActiveMappin();
+
+    let apSys = MordeakVanAccessPointSystem.Get(game);
+    if IsDefined(apSys) {
+      apSys.DisableHackInteraction(true);
+    }
+
+    // Delete any previously spawned quest van / guards so a restart never stacks two vans on top of each other
+    let dynSys = GameInstance.GetDynamicEntitySystem();
+    if IsDefined(dynSys) {
+      dynSys.DeleteTagged(n"MordeakNetDeckVan");
+      dynSys.DeleteTagged(n"MordeakNetDeckGuard");
+    }
+
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      quests.SetFact(n"mordeak_net_deck_unlocked", 0);
+      quests.SetFact(n"mordeak_nd_decrypt_ready_hour", 0);
+      quests.SetFact(n"mordeak_nd_unlocked_by_nix", 0);
+      quests.SetFact(n"mordeak_nix_replied_p1", 0);
+      quests.SetFact(n"mordeak_nix_replied_p2", 0);
+      quests.SetFact(n"mordeak_nix_replied_p3", 0);
+      quests.SetFact(n"mordeak_nix_replied_p4", 0);
+      quests.SetFact(n"mordeak_nix_replied_p5", 0);
+    }
+    this.m_decryptReadyTotalHour = 0;
+    MordeakQuestJournal.ResetNetQuestForTesting(game);
+
+    this.m_squadSpawnRequested = false;
+    this.m_vanSpawnRequested = false;
+    this.m_vanAccessPointArmed = false;
+    this.m_bossDropVerified = false;
+    this.m_bossWorkingAtAP = false;
+    this.m_commanderNPC = null;
+    ArrayClear(this.m_guardEntityIDs);
+    ArrayClear(this.m_guardInitialized);
+    ArrayClear(this.m_guardNPCs);
+    ArrayClear(this.m_patrolNPCs);
+    ArrayClear(this.m_patrolWaypointIdx);
+    ArrayClear(this.m_patrolDirection);
+    ArrayClear(this.m_patrolPauseTicks);
+    this.StartQuest();
+    this.ScheduleNextTick();
+  }
+
   private func StartQuest() -> Void {
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if IsDefined(quests) {
+      quests.SetFact(n"mordeak_net_deck_unlocked", 0);
+    }
+
     this.SetPhase(MordeakNetQuestPhase.InfiltrateWarehouse);
     this.UpdateActiveMappin();
 
     let hookMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_hook",
-      "[Nix]: V, got a live hit off a NetWatch surveillance van that just went dark in Northside Industrial. Word is they confiscated a corporate Mordeak Technica Net Deck prototype and stashed it inside their relay warehouse along with high-tier daemons. Hit the Northside relay station, clear the NetWatch detail, and crack their main terminal — the hardware's yours."
+      "[Nix]: V, catching weird encrypted net traffic sweeping the Megabuilding H11 subnet in Northside. Traced the bounce to a parked NetWatch surveillance van — looks like their Senior Netrunner is running a Mordeak Technica Net Deck to spy on the whole building. Go check out the van, drop their detail, and pull that hardware."
     );
     this.SendNixText(hookMsg);
     LogChannel(n"NetDeckQuest", "Dark Relay started at Level 20+ (Nix hook sent).");
   }
 
   // ============================================================================
-  // STAGE 1: INFILTRATE WAREHOUSE & CLEAR NETWATCH AGENTS
+  // STAGE 1: INVESTIGATE NETWATCH VAN & NEUTRALIZE 4-AGENT DETAIL
   // ============================================================================
 
   private func UpdateWarehouseEncounter(player: wref<PlayerPuppet>) -> Void {
-    let warehousePos = this.GetWarehousePosition();
+    let vanPos = this.GetWarehousePosition();
     let spawnDist = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.NetDeck.spawnDistance", 85.0);
-    let dist = Vector4.Distance2D(player.GetWorldPosition(), warehousePos);
+    let dist = Vector4.Distance2D(player.GetWorldPosition(), vanPos);
 
-    // Spawn 3-agent NetWatch detail when player enters Northside relay perimeter
     if !this.m_squadSpawnRequested && dist <= spawnDist {
-      this.SpawnNetWatchSquad(warehousePos);
+      this.SpawnNetWatchSquad(vanPos);
       return;
     }
 
@@ -373,13 +489,17 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         let spawnedNpc = GameInstance.FindEntityByID(game, this.m_guardEntityIDs[idx]) as NPCPuppet;
         if IsDefined(spawnedNpc) {
           this.m_guardInitialized[idx] = true;
-          this.InitializeSpawnedGuard(spawnedNpc, player, Equals(this.m_guardEntityIDs[idx], this.m_leadEntityID));
+          this.InitializeSpawnedGuard(
+            spawnedNpc,
+            player,
+            Equals(this.m_guardEntityIDs[idx], this.m_leadEntityID),
+            Equals(this.m_guardEntityIDs[idx], this.m_commanderEntityID)
+          );
         }
       }
       idx += 1;
     }
 
-    // Wait until all spawned agents have registered before checking clear condition
     if ArraySize(this.m_guardNPCs) < this.m_expectedGuardCount {
       return;
     }
@@ -396,7 +516,54 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
 
     if allCleared {
-      this.OnWarehouseCleared();
+      this.OnNetWatchSquadCleared(player);
+      return;
+    }
+
+    // Keep the Boss working at the van's Access Point and the other 3 agents patrolling around the van while out of combat
+    this.UpdateBossWorkstation();
+    this.UpdateGuardPatrols();
+  }
+
+  private func EnsureNetWatchVanSpawned(player: wref<PlayerPuppet>) -> Void {
+    let vanPos = this.GetWarehousePosition();
+    let spawnDist = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.NetDeck.spawnDistance", 85.0);
+    let dist = Vector4.Distance2D(player.GetWorldPosition(), vanPos);
+    let game = this.GetGameInstance();
+
+    if !this.m_vanSpawnRequested && dist <= spawnDist {
+      let dynSys = GameInstance.GetDynamicEntitySystem();
+      if !IsDefined(dynSys) {
+        return;
+      }
+
+      let spec = new DynamicEntitySpec();
+      spec.recordID = t"Vehicle.Mordeak_NetDeck_NetWatchVan";
+      spec.appearanceName = n"villefort_columbus__basic_netwatch_van";
+      spec.position = vanPos;
+      let rot: EulerAngles;
+      rot.Yaw = 90.0;
+      spec.orientation = EulerAngles.ToQuat(rot);
+      spec.persistState = false;
+      spec.persistSpawn = false;
+      spec.alwaysSpawned = false;
+      spec.tags = [n"MordeakNetDeckVan"];
+
+      this.m_vanEntityID = dynSys.CreateEntity(spec);
+      this.m_vanSpawnRequested = true;
+      this.m_vanAccessPointArmed = false;
+
+      let apSys = MordeakVanAccessPointSystem.Get(game);
+      if IsDefined(apSys) {
+        apSys.MountOnVan(vanPos, 90.0, this.m_vanEntityID);
+      }
+
+      LogChannel(n"NetDeckQuest", "Spawned I Walk the Line NetWatch Villefort Columbus surveillance van with Access Point at Dark Relay site.");
+    } else if this.m_vanSpawnRequested && dist > spawnDist + 65.0 {
+      if !IsDefined(GameInstance.FindEntityByID(game, this.m_vanEntityID)) {
+        this.m_vanSpawnRequested = false;
+        this.m_vanAccessPointArmed = false;
+      }
     }
   }
 
@@ -407,43 +574,63 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
 
     this.m_squadSpawnRequested = true;
+    this.m_bossWorkingAtAP = false;
     ArrayClear(this.m_guardEntityIDs);
     ArrayClear(this.m_guardInitialized);
     ArrayClear(this.m_guardNPCs);
+    ArrayClear(this.m_patrolNPCs);
+    ArrayClear(this.m_patrolWaypointIdx);
+    ArrayClear(this.m_patrolDirection);
+    ArrayClear(this.m_patrolPauseTicks);
 
-    // 1. NetWatch Field Lead (Elite) at relay core
+    // 1. Boss NetWatch Senior Netrunner stationed outside the van's open left-side Access Point
+    // (van at Yaw 90 -> open left doorway faces South (-Y), Boss stands cleanly clear at -1.95m facing North)
+    this.m_commanderEntityID = this.SpawnSingleGuard(
+      dynSys,
+      t"Character.Mordeak_NetDeck_NetWatchCommander",
+      new Vector4(center.X + 0.45, center.Y - 1.95, center.Z, 1.0),
+      0.0
+    );
+
+    // 2. NetWatch Field Lead patrolling clockwise starting at North-East corner of van perimeter
     this.m_leadEntityID = this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchLead",
-      center
+      this.GetPatrolWaypoint(center, 0),
+      180.0
     );
 
-    // 2. Flanking NetWatch Security Agent (East)
+    // 3. NetWatch Security Agent patrolling clockwise starting at South-West corner
     this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchAgent",
-      new Vector4(center.X + 6.0, center.Y - 4.0, center.Z, 1.0)
+      this.GetPatrolWaypoint(center, 2),
+      0.0
     );
 
-    // 3. Flanking NetWatch Security Agent (West)
+    // 4. NetWatch Security Agent patrolling counter-clockwise starting at North-West corner
     this.SpawnSingleGuard(
       dynSys,
       t"Character.Mordeak_NetDeck_NetWatchAgent",
-      new Vector4(center.X - 6.0, center.Y + 4.0, center.Z, 1.0)
+      this.GetPatrolWaypoint(center, 3),
+      90.0
     );
 
-    LogChannel(n"NetDeckQuest", "Requested DynamicEntitySystem spawn for 3-agent NetWatch relay detail.");
+    LogChannel(n"NetDeckQuest", "Spawned Boss NetWatch Senior Netrunner at van Access Point + 3 patrolling NetWatch agents around the van.");
   }
 
   private func SpawnSingleGuard(
     dynSys: ref<DynamicEntitySystem>,
     recordID: TweakDBID,
-    pos: Vector4
+    pos: Vector4,
+    yaw: Float
   ) -> EntityID {
     let spec = new DynamicEntitySpec();
     spec.recordID = recordID;
     spec.position = pos;
-    spec.orientation = EulerAngles.ToQuat(new EulerAngles(0.0, 0.0, 0.0));
+    let rot: EulerAngles;
+    rot.Yaw = yaw;
+    spec.orientation = EulerAngles.ToQuat(rot);
     spec.persistState = false;
     spec.persistSpawn = false;
     spec.alwaysSpawned = false;
@@ -455,10 +642,10 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     return entityID;
   }
 
-  private func InitializeSpawnedGuard(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>, isLead: Bool) -> Void {
+  private func InitializeSpawnedGuard(npc: wref<NPCPuppet>, player: wref<PlayerPuppet>, isLead: Bool, isCommander: Bool) -> Void {
     ArrayPush(this.m_guardNPCs, npc);
 
-    // Make NetWatch detail hostile to V
+    // Make NetWatch detail hostile to V (stays relaxed/patrolling until they detect V or combat breaks out)
     if IsDefined(player) {
       let npcAtt = npc.GetAttitudeAgent();
       let playerAtt = player.GetAttitudeAgent();
@@ -467,136 +654,454 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       }
     }
 
-    // Add bonus quickhack components on the Field Lead
-    if isLead {
-      let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-      if IsDefined(ts) {
+    // Add bonus quickhack components on the Field Lead; Boss Commander's Net Deck drops natively via LootTables.Mordeak_NetDeck_BossLoot
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if IsDefined(ts) {
+      if isLead {
         ts.GiveItem(npc, ItemID.FromTDBID(t"Items.QuickHackEpicMaterial1"), 3);
       }
+      if isCommander {
+        this.m_commanderNPC = npc;
+        this.m_bossDropVerified = false;
+        this.m_bossWorkingAtAP = false;
+      }
+    }
+
+    // Reinforce the high-level NetWatch Commander with extra combat durability
+    if isCommander {
+      let stats = GameInstance.GetStatsSystem(this.GetGameInstance());
+      if IsDefined(stats) {
+        let statsID = Cast<StatsObjectID>(npc.GetEntityID());
+        stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 1.65));
+        stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 150.0));
+      }
+    } else {
+      // Register the 3 non-boss agents onto the van perimeter patrol loop
+      let patrolSlot = ArraySize(this.m_patrolNPCs);
+      ArrayPush(this.m_patrolNPCs, npc);
+      if patrolSlot == 0 {
+        ArrayPush(this.m_patrolWaypointIdx, 1);
+        ArrayPush(this.m_patrolDirection, 1);
+      } else if patrolSlot == 1 {
+        ArrayPush(this.m_patrolWaypointIdx, 3);
+        ArrayPush(this.m_patrolDirection, 1);
+      } else {
+        ArrayPush(this.m_patrolWaypointIdx, 2);
+        ArrayPush(this.m_patrolDirection, -1);
+      }
+      ArrayPush(this.m_patrolPauseTicks, 0);
     }
 
     LogChannel(n"NetDeckQuest", "NetWatch agent spawned (" + IntToString(ArraySize(this.m_guardNPCs)) + "/" + IntToString(this.m_expectedGuardCount) + ").");
   }
 
-  private func OnWarehouseCleared() -> Void {
-    this.m_terminalBreachTicks = 0;
-    this.SetPhase(MordeakNetQuestPhase.CrackTerminal);
+  // ============================================================================
+  // BOSS ACCESS POINT WORKSTATION & 3-AGENT VAN PERIMETER PATROL
+  // ============================================================================
+
+  private func IsGuardRelaxed(npc: wref<NPCPuppet>) -> Bool {
+    if !IsDefined(npc) || !ScriptedPuppet.IsAlive(npc) || ScriptedPuppet.IsDefeated(npc) {
+      return false;
+    }
+    let state = npc.GetHighLevelStateFromBlackboard();
+    return !Equals(state, gamedataNPCHighLevelState.Combat) && !Equals(state, gamedataNPCHighLevelState.Alerted);
+  }
+
+  private func GetLiveVanCenterOrDefault() -> Vector4 {
+    let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+    if IsDefined(apSys) && apSys.IsAlignedToLiveVan() {
+      let c = apSys.GetLiveVanCenter();
+      if c.X != 0.0 || c.Y != 0.0 || c.Z != 0.0 {
+        return c;
+      }
+    }
+    return this.GetWarehousePosition();
+  }
+
+  private func GetBossWorkstationPos() -> Vector4 {
+    let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+    if IsDefined(apSys) && apSys.IsAlignedToLiveVan() {
+      let center = apSys.GetLiveVanCenter();
+      let left = apSys.GetLiveVanLeftDir();
+      let fwd = apSys.GetLiveVanForward();
+      return new Vector4(
+        center.X + left.X * 1.90 - fwd.X * 0.45,
+        center.Y + left.Y * 1.90 - fwd.Y * 0.45,
+        center.Z,
+        1.0
+      );
+    }
+    let fallback = this.GetWarehousePosition();
+    return new Vector4(fallback.X + 0.45, fallback.Y - 1.90, fallback.Z, 1.0);
+  }
+
+  private func GetBossAccessPointFocusPos() -> Vector4 {
+    let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+    if IsDefined(apSys) {
+      let ap = apSys.GetAccessPointPosition();
+      if ap.X != 0.0 || ap.Y != 0.0 || ap.Z != 0.0 {
+        return ap;
+      }
+    }
+    let fallback = this.GetWarehousePosition();
+    return new Vector4(fallback.X + 0.45, fallback.Y - 0.52, fallback.Z + 1.08, 1.0);
+  }
+
+  private func UpdateBossWorkstation() -> Void {
+    let boss = this.m_commanderNPC;
+    if !this.IsGuardRelaxed(boss) {
+      this.m_bossWorkingAtAP = false;
+      return;
+    }
+
+    let ai = boss.GetAIControllerComponent();
+    if !IsDefined(ai) {
+      return;
+    }
+
+    let workPos = this.GetBossWorkstationPos();
+    let apFocus = this.GetBossAccessPointFocusPos();
+    let dist = Vector4.Distance2D(boss.GetWorldPosition(), workPos);
+
+    if dist > 1.15 {
+      this.m_bossWorkingAtAP = false;
+      let moveCmd = new AIMoveToCommand();
+      let spec = new AIPositionSpec();
+      let wp: WorldPosition;
+      WorldPosition.SetVector4(wp, workPos);
+      AIPositionSpec.SetWorldPosition(spec, wp);
+      moveCmd.movementTarget = spec;
+      moveCmd.movementType = moveMovementType.Walk;
+      moveCmd.useStart = true;
+      moveCmd.useStop = true;
+      moveCmd.ignoreNavigation = false;
+      ai.SendCommand(moveCmd);
+      return;
+    }
+
+    // Face directly into the van's open Access Point server console and hold workstation until combat starts
+    let rotCmd = new AIRotateToCommand();
+    let rotSpec: AIPositionSpec;
+    let rotWp: WorldPosition;
+    WorldPosition.SetVector4(rotWp, apFocus);
+    AIPositionSpec.SetWorldPosition(rotSpec, rotWp);
+    rotCmd.target = rotSpec;
+    rotCmd.angleTolerance = 8.0;
+    rotCmd.speed = 2.0;
+    ai.SendCommand(rotCmd);
+
+    if !this.m_bossWorkingAtAP || !ai.IsCommandExecuting(n"AIHoldPositionCommand", false) {
+      let holdCmd = new AIHoldPositionCommand();
+      holdCmd.duration = 15.0;
+      holdCmd.removeAfterCombat = true;
+      holdCmd.ignoreInCombat = true;
+      ai.SendCommand(holdCmd);
+      this.m_bossWorkingAtAP = true;
+    }
+  }
+
+  private func GetPatrolWaypoint(center: Vector4, index: Int32) -> Vector4 {
+    let wrapped = ((index % 4) + 4) % 4;
+    switch wrapped {
+      case 0: // North-East corner
+        return new Vector4(center.X + 4.8, center.Y + 3.6, center.Z, 1.0);
+      case 1: // South-East corner
+        return new Vector4(center.X + 4.8, center.Y - 4.0, center.Z, 1.0);
+      case 2: // South-West corner
+        return new Vector4(center.X - 4.8, center.Y - 4.0, center.Z, 1.0);
+      default: // North-West corner
+        return new Vector4(center.X - 4.8, center.Y + 3.6, center.Z, 1.0);
+    }
+  }
+
+  private func UpdateGuardPatrols() -> Void {
+    let center = this.GetLiveVanCenterOrDefault();
+    let i = 0;
+    while i < ArraySize(this.m_patrolNPCs) {
+      let npc = this.m_patrolNPCs[i];
+      if this.IsGuardRelaxed(npc) {
+        let ai = npc.GetAIControllerComponent();
+        if IsDefined(ai) {
+          let targetPos = this.GetPatrolWaypoint(center, this.m_patrolWaypointIdx[i]);
+          let dist = Vector4.Distance2D(npc.GetWorldPosition(), targetPos);
+
+          if dist <= 1.85 {
+            // Brief 1-tick (3s) lookout pause at each corner before moving to the next perimeter corner
+            if this.m_patrolPauseTicks[i] < 1 {
+              this.m_patrolPauseTicks[i] += 1;
+            } else {
+              this.m_patrolPauseTicks[i] = 0;
+              this.m_patrolWaypointIdx[i] = ((this.m_patrolWaypointIdx[i] + this.m_patrolDirection[i]) % 4 + 4) % 4;
+              let nextPos = this.GetPatrolWaypoint(center, this.m_patrolWaypointIdx[i]);
+              this.SendGuardWalkTo(ai, nextPos);
+            }
+          } else if !ai.IsCommandExecuting(n"AIMoveToCommand", false) {
+            this.SendGuardWalkTo(ai, targetPos);
+          }
+        }
+      }
+      i += 1;
+    }
+  }
+
+  private func SendGuardWalkTo(ai: ref<AIHumanComponent>, dest: Vector4) -> Void {
+    let moveCmd = new AIMoveToCommand();
+    let spec = new AIPositionSpec();
+    let wp: WorldPosition;
+    WorldPosition.SetVector4(wp, dest);
+    AIPositionSpec.SetWorldPosition(spec, wp);
+    moveCmd.movementTarget = spec;
+    moveCmd.movementType = moveMovementType.Walk;
+    moveCmd.useStart = true;
+    moveCmd.useStop = true;
+    moveCmd.ignoreNavigation = false;
+    ai.SendCommand(moveCmd);
+  }
+
+  private func PlayerHasNetDeck(player: wref<PlayerPuppet>) -> Bool {
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if !IsDefined(ts) || !IsDefined(player) {
+      return false;
+    }
+    let ownedDecks: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, n"NetDeck", ownedDecks);
+    return ArraySize(ownedDecks) > 0;
+  }
+
+  private func OnNetWatchSquadCleared(player: wref<PlayerPuppet>) -> Void {
+    // If V already looted the Net Deck off the Boss mid-fight, advance straight to hacking the van's Access Point!
+    if this.PlayerHasNetDeck(player) {
+      this.BeginVanAccessPointStage(true);
+      return;
+    }
+
+    this.m_vanAccessPointArmed = false;
+    this.SetPhase(MordeakNetQuestPhase.LootBossDeck);
+    this.EnsureVanAccessPointArmed(false);
     this.UpdateActiveMappin();
 
     let clearedMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_cleared",
-      "[Nix]: NetWatch detail's down — nice work, V. Now jack into an Access Point inside the Northside relay perimeter, or step up to their marked relay terminal to crack their high-level ICE and pop the main server rack."
+      "[Nix]: NetWatch crew's down — clean work, V. Grab that Mordeak Technica Net Deck off their Senior Netrunner's body. Heads up: it'll be firmware-locked to their van's cipher until we hack the unlock code out of its Access Point."
     );
     this.SendNixText(clearedMsg);
-    LogChannel(n"NetDeckQuest", "NetWatch detail neutralized — awaiting high-level terminal crack.");
+    LogChannel(n"NetDeckQuest", "NetWatch detail neutralized — awaiting Net Deck loot from Boss Senior Netrunner.");
   }
 
   // ============================================================================
-  // STAGE 2: CRACK HIGH-LEVEL TERMINAL (Access Point Breach or Terminal Uplink)
+  // STAGE 2: LOOT FIRMWARE-LOCKED NET DECK FROM BOSS COMMANDER'S BODY
   // ============================================================================
 
-  private func OnAccessPointBreached() -> Void {
-    if !Equals(this.m_phase, MordeakNetQuestPhase.CrackTerminal) {
+  private func CheckBossDeckLooted(player: wref<PlayerPuppet>) -> Void {
+    if this.PlayerHasNetDeck(player) {
+      this.BeginVanAccessPointStage(false);
       return;
     }
 
-    let game = this.GetGameInstance();
-    let settings = MordeakDeckSettings.Get(game);
-    if IsDefined(settings) && (!settings.enabled || !settings.enableNetDeckQuest) {
-      return;
-    }
-
-    let player = GetPlayer(game);
-    if !IsDefined(player) {
-      return;
-    }
-
-    let warehousePos = this.GetWarehousePosition();
-    let zoneRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.NetDeck.terminalZoneRadius", 180.0);
-    let dist = Vector4.Distance2D(player.GetWorldPosition(), warehousePos);
-
-    if dist > zoneRadius {
-      this.SendNixText("[Nix]: Wrong subnet, V — that's outside NetWatch's relay grid. Head back to the Northside Industrial relay warehouse and crack their terminal there.");
-      return;
-    }
-
-    this.OnTerminalCracked();
-  }
-
-  // Automatic in-world personal-link breach when standing at the marked relay terminal (~6s)
-  private func UpdateTerminalCrack(player: wref<PlayerPuppet>) -> Void {
-    let terminalPos = this.GetWarehousePosition();
-    let playerPos = player.GetWorldPosition();
-    let dist2D = Vector4.Distance2D(playerPos, terminalPos);
-    let deltaZ = AbsF(playerPos.Z - terminalPos.Z);
-
-    if dist2D <= 4.5 && deltaZ <= 6.0 {
-      this.m_terminalBreachTicks += 1;
-      if this.m_terminalBreachTicks == 1 {
-        this.ShowQuickFeedback("NetWatch Relay Terminal: Jacking in — cracking high-level ICE (50%)...");
-      } else if this.m_terminalBreachTicks >= 2 {
-        this.m_terminalBreachTicks = 0;
-        this.OnTerminalCracked();
+    // Belt-and-suspenders guarantee: if Boss died and native lootDrop didn't place Items.Mordeak_NetDeck
+    // onto his corpse (e.g. overridden by a loot-rebalance mod), drop a real loot bag at his feet.
+    if !this.m_bossDropVerified && IsDefined(this.m_commanderNPC) {
+      let game = this.GetGameInstance();
+      let ts = GameInstance.GetTransactionSystem(game);
+      if IsDefined(ts) {
+        let bossDecks: array<wref<gameItemData>>;
+        ts.GetItemListByTag(this.m_commanderNPC, n"NetDeck", bossDecks);
+        if ArraySize(bossDecks) > 0 {
+          this.m_bossDropVerified = true;
+          LogChannel(n"NetDeckQuest", "Verified native Boss corpse loot contains Items.Mordeak_NetDeck.");
+        } else {
+          let lootMgr = GameInstance.GetLootManager(game);
+          if IsDefined(lootMgr) {
+            let deckQueryID = ItemID.CreateQuery(t"Items.Mordeak_NetDeck");
+            ts.GiveItem(this.m_commanderNPC, deckQueryID, 1);
+            let dropList: array<DropInstruction>;
+            ArrayPush(dropList, DropInstruction.Create(deckQueryID, 1));
+            let dropPos = this.m_commanderNPC.GetWorldPosition() + new Vector4(0.0, 0.0, 0.25, 0.0);
+            let dropRot = this.m_commanderNPC.GetWorldOrientation();
+            lootMgr.SpawnItemDropOfManyItems(this.m_commanderNPC, dropList, n"playerDropBag", dropPos, dropRot);
+            this.m_bossDropVerified = true;
+            LogChannel(n"NetDeckQuest", "Spawned fallback Boss loot bag with Items.Mordeak_NetDeck at Boss Commander's body.");
+          }
+        }
       }
-    } else if this.m_terminalBreachTicks > 0 {
-      this.m_terminalBreachTicks = 0;
-      this.ShowQuickFeedback("NetWatch Relay Terminal: Uplink interrupted — stay by the terminal or breach a nearby Access Point.");
+    }
+
+    // Fallback safety: if Boss body streamed out/despawned, walking to the marker claims the locked deck
+    if !IsDefined(this.m_commanderNPC) {
+      let fallbackPos = this.GetServerRackPosition();
+      let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.NetDeck.serverRackPickupRadius", 5.0);
+      let playerPos = player.GetWorldPosition();
+      let dist2D = Vector4.Distance2D(playerPos, fallbackPos);
+      let deltaZ = AbsF(playerPos.Z - fallbackPos.Z);
+      if dist2D <= pickupRadius && deltaZ <= 6.0 {
+        let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+        if IsDefined(ts) {
+          ts.GiveItem(player, ItemID.FromTDBID(t"Items.Mordeak_NetDeck"), 1);
+        }
+        this.BeginVanAccessPointStage(false);
+      }
     }
   }
 
-  private func OnTerminalCracked() -> Void {
-    this.m_terminalBreachTicks = 0;
-    this.SetPhase(MordeakNetQuestPhase.LootServerRack);
+  // ============================================================================
+  // STAGE 3: HACK NETWATCH VAN ACCESS POINT TO EXTRACT NET DECK UNLOCK CODE
+  // ============================================================================
+
+  private func BeginVanAccessPointStage(skippedLootStep: Bool) -> Void {
+    this.m_vanAccessPointArmed = false;
+    this.SetPhase(MordeakNetQuestPhase.HackVanAccessPoint);
+    this.EnsureVanAccessPointArmed(true);
     this.UpdateActiveMappin();
 
     let crackedMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_cracked",
-      "[Nix]: ICE shattered — mag-locks on the main server rack are open. Move to the server rack marker to pull the confiscated Tier 1 Net Deck and NetWatch's high-tier quickhack cache before their backup traces the ping."
+      "[Nix]: Got the Net Deck? Good — NetWatch firmware-locked its neural interface to their van's local cipher so you can't run it yet. Jack into the Access Point inside the open side bay of that NetWatch van and breach its ICE to pull the unlock code."
     );
     this.SendNixText(crackedMsg);
-    LogChannel(n"NetDeckQuest", "NetWatch high-level terminal cracked — server rack unlocked for looting.");
-  }
-
-  // ============================================================================
-  // STAGE 3: THE PAYOFF (LOOT MAIN SERVER RACK -> NET DECK + HIGH-TIER QUICKHACKS)
-  // ============================================================================
-
-  private func CheckServerRackLooted(player: wref<PlayerPuppet>) -> Void {
-    let rackPos = this.GetServerRackPosition();
-    let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.NetDeck.serverRackPickupRadius", 4.5);
-    let playerPos = player.GetWorldPosition();
-    let dist2D = Vector4.Distance2D(playerPos, rackPos);
-    let deltaZ = AbsF(playerPos.Z - rackPos.Z);
-
-    if dist2D <= pickupRadius && deltaZ <= 6.0 {
-      this.CompleteQuest(player);
+    if skippedLootStep {
+      LogChannel(n"NetDeckQuest", "Boss Net Deck already looted — armed NetWatch van Access Point for Breach Protocol unlock.");
+    } else {
+      LogChannel(n"NetDeckQuest", "Boss Net Deck looted — armed NetWatch van Access Point for Breach Protocol unlock.");
     }
   }
 
-  private func CompleteQuest(player: wref<PlayerPuppet>) -> Void {
+  private func EnsureVanAccessPointArmed(hackUnlocked: Bool) -> Void {
+    if this.m_vanAccessPointArmed {
+      return;
+    }
+    let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+    if !IsDefined(apSys) {
+      return;
+    }
+
+    let label = hackUnlocked
+      ? "Jack In — Hack NetWatch Van (Unlock Net Deck)"
+      : "Jack In — Loot Locked Net Deck From Boss First";
+
+    apSys.EnableHackInteraction(
+      this.GetWarehousePosition(),
+      90.0,
+      this.m_vanEntityID,
+      "NETWATCH VAN // ACCESS POINT",
+      label,
+      hackUnlocked,
+      MordeakNetVanBreachCallback.Create(this)
+    );
+    this.m_vanAccessPointArmed = true;
+    if hackUnlocked {
+      this.UpdateActiveMappin();
+    }
+  }
+
+  public func OnVanAccessPointNeedsBossDeck(player: wref<PlayerPuppet>) -> Void {
+    this.ShowQuickFeedback("NetWatch Van Access Point: Grab the locked Net Deck off the Boss NetWatch Senior Netrunner's body first, then jack in here to pull the unlock code.");
+  }
+
+  // Primary completion callback invoked by MordeakVanAccessPointSystem when V beats the van's Breach Protocol
+  public func OnVanAccessPointHacked(player: wref<PlayerPuppet>) -> Void {
+    if !Equals(this.m_phase, MordeakNetQuestPhase.HackVanAccessPoint) {
+      return;
+    }
+    let p: wref<PlayerPuppet> = player;
+    if !IsDefined(p) {
+      p = GetPlayer(this.GetGameInstance());
+    }
+    if IsDefined(p) {
+      this.CompleteQuest(p, false);
+    }
+  }
+
+  // Fallback branch when V fails or backs out of the van's Breach Protocol hack:
+  // NetWatch ICE burns the port, the Net Deck remains locked, and Nix starts a 24h decryption run.
+  public func OnVanAccessPointFailed(player: wref<PlayerPuppet>) -> Void {
+    if !Equals(this.m_phase, MordeakNetQuestPhase.HackVanAccessPoint) {
+      return;
+    }
+
     let game = this.GetGameInstance();
     this.UnregisterActiveMappin();
-    this.SetPhase(MordeakNetQuestPhase.Complete);
+    this.m_vanAccessPointArmed = false;
+
+    let readyHour = this.GetCurrentTotalHours() + 24;
+    this.m_decryptReadyTotalHour = readyHour;
+
+    let quests = GameInstance.GetQuestsSystem(game);
+    if IsDefined(quests) {
+      quests.SetFact(n"mordeak_net_deck_unlocked", 0);
+      quests.SetFact(n"mordeak_nd_decrypt_ready_hour", readyHour);
+    }
+
+    this.SetPhase(MordeakNetQuestPhase.WaitingForNixDecrypt);
+
+    let failMsg = this.GetLocalizedOrFallback(
+      n"mordeak_net_sms_hack_failed",
+      "[Nix]: Van's ICE slammed shut and scorched the port before you could pull the cipher, V. Don't sweat it — send me the deck's firmware header and give me a day or so. I might be able to brute-force the Net Deck unlock code from my rig at the Afterlife. Hang tight, I'll ping you once it cracks."
+    );
+    this.SendNixText(failMsg);
+    this.ShowQuickFeedback("Van ICE tripped — Nix will text you in 24h once he cracks the Net Deck unlock code.");
+    LogChannel(n"NetDeckQuest", "Van hack failed — started 24h Nix decryption timer (ready at total hour " + IntToString(readyHour) + ").");
+  }
+
+  private func CheckNixDecryptTimer(player: wref<PlayerPuppet>) -> Void {
+    if this.m_decryptReadyTotalHour <= 0 {
+      let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+      if IsDefined(quests) {
+        this.m_decryptReadyTotalHour = quests.GetFact(n"mordeak_nd_decrypt_ready_hour");
+      }
+      if this.m_decryptReadyTotalHour <= 0 {
+        this.m_decryptReadyTotalHour = this.GetCurrentTotalHours() + 24;
+        if IsDefined(quests) {
+          quests.SetFact(n"mordeak_nd_decrypt_ready_hour", this.m_decryptReadyTotalHour);
+        }
+      }
+    }
+
+    if this.GetCurrentTotalHours() >= this.m_decryptReadyTotalHour {
+      this.CompleteQuest(player, true);
+    }
+  }
+
+  public func GetRemainingDecryptHours() -> Int32 {
+    if !Equals(this.m_phase, MordeakNetQuestPhase.WaitingForNixDecrypt) {
+      return 0;
+    }
+    let rem = this.m_decryptReadyTotalHour - this.GetCurrentTotalHours();
+    return rem > 0 ? rem : 0;
+  }
+
+  private func CompleteQuest(player: wref<PlayerPuppet>, unlockedByNix: Bool) -> Void {
+    let game = this.GetGameInstance();
+    this.UnregisterActiveMappin();
+    this.m_vanAccessPointArmed = false;
+
+    let apSys = MordeakVanAccessPointSystem.Get(game);
+    if IsDefined(apSys) {
+      apSys.DisableHackInteraction(false);
+    }
 
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       quests.SetFact(n"mordeak_net_deck_unlocked", 1);
+      quests.SetFact(n"mordeak_nd_decrypt_ready_hour", 0);
+      quests.SetFact(n"mordeak_nd_unlocked_by_nix", unlockedByNix ? 1 : 0);
     }
+    this.m_decryptReadyTotalHour = 0;
+    this.SetPhase(MordeakNetQuestPhase.Complete);
 
-    // Grant confiscated Tier 1 Net Deck + 3 high-tier custom quickhacks + components + Eddies
+    // Ensure V has the Tier 1 Net Deck + grant scraped high-tier custom quickhacks + components + Eddies
     let ts = GameInstance.GetTransactionSystem(game);
     if IsDefined(ts) {
       let netDeckID = ItemID.FromTDBID(t"Items.Mordeak_NetDeck");
-      if ts.GetItemQuantity(player, netDeckID) <= 0 {
+      if !this.PlayerHasNetDeck(player) {
         ts.GiveItem(player, netDeckID, 1);
       }
 
-      // High-tier confiscated quickhacks (Tier 4 Epic Chrome Tax, Tier 4 Epic Friction Burn, Tier 5 Legendary Alibi Spoof)
+      // High-tier confiscated quickhacks pulled from the van's buffer
       this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_ChromeTaxProgram_Epic");
       this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_FrictionBurnProgram_Epic");
       this.GrantQuickhackOrComponents(ts, player, t"Items.Mordeak_AlibiSpoofProgram_Legendary");
 
-      // Bonus server rack quickhack components
+      // Bonus quickhack components
       ts.GiveItem(player, ItemID.FromTDBID(t"Items.QuickHackEpicMaterial1"), 5);
       ts.GiveItem(player, ItemID.FromTDBID(t"Items.QuickHackLegendaryMaterial1"), 3);
 
@@ -622,12 +1127,22 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       vendorSys.CheckCollectionMilestones(player);
     }
 
-    let completeMsg = this.GetLocalizedOrFallback(
-      n"mordeak_net_sms_complete",
-      "[Nix]: Clean pull, V. Confiscated Tier 1 Net Deck and those high-tier quickhacks (Chrome Tax, Friction Burn, Alibi Spoof) are yours — off NetWatch's ledger for good. Upgrade the deck through Tier 5 at any ripperdoc to unlock Total System Control. Stay ghost out there."
-    );
+    let completeMsg = unlockedByNix
+      ? this.GetLocalizedOrFallback(
+          n"mordeak_net_sms_nix_unlocked",
+          "[Nix]: Good news, V — brute-force run just popped the NetWatch cipher. Pushing the unlock code to your Mordeak Technica Net Deck now, so you're cleared to install and use it at any ripperdoc. Pulled a few high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) from the dump too. Upgrade it through Tier 5 to unlock Total System Control."
+        )
+      : this.GetLocalizedOrFallback(
+          n"mordeak_net_sms_complete",
+          "[Nix]: Boom — unlock code extracted and H11's subnet just went quiet. Your Mordeak Technica Net Deck is decrypted and ready to install at any ripperdoc, plus I scraped their high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) out of the van's buffer. Upgrade the deck through Tier 5 to unlock Total System Control."
+        );
     this.SendNixText(completeMsg);
-    LogChannel(n"NetDeckQuest", "Dark Relay complete — Tier 1 Net Deck & high-tier quickhacks looted from server rack.");
+    this.ShowQuickFeedback(
+      unlockedByNix
+        ? "NET DECK UNLOCKED — Nix cracked the NetWatch cipher; ready to install at any ripperdoc."
+        : "NET DECK UNLOCKED — Decryption code extracted from NetWatch surveillance van."
+    );
+    LogChannel(n"NetDeckQuest", "Dark Relay complete — Net Deck firmware unlocked.");
   }
 
   private func GrantQuickhackOrComponents(
@@ -650,7 +1165,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   private func GetWarehousePosition() -> Vector4 {
     let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.NetDeck.warehousePosition"));
     if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
-      return new Vector4(-1490.0, 2415.0, 18.0, 1.0);
+      return new Vector4(-1368.7933, 1888.0337, 18.148224, 1.0);
     }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
@@ -658,7 +1173,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   private func GetServerRackPosition() -> Vector4 {
     let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.NetDeck.serverRackPosition"));
     if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
-      return new Vector4(-1483.0, 2420.0, 18.0, 1.0);
+      return new Vector4(-1365.2, 1888.0337, 18.148224, 1.0);
     }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
   }
@@ -668,15 +1183,35 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       case MordeakNetQuestPhase.InfiltrateWarehouse:
         this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.ExclamationMarkVariant);
         break;
-      case MordeakNetQuestPhase.CrackTerminal:
-        this.RegisterMappinAt(this.GetWarehousePosition(), gamedataMappinVariant.DefaultQuestVariant);
+      case MordeakNetQuestPhase.LootBossDeck:
+        let lootPos = IsDefined(this.m_commanderNPC) ? this.m_commanderNPC.GetWorldPosition() : this.GetServerRackPosition();
+        this.RegisterMappinAt(lootPos, gamedataMappinVariant.RetrievingVariant);
         break;
-      case MordeakNetQuestPhase.LootServerRack:
-        this.RegisterMappinAt(this.GetServerRackPosition(), gamedataMappinVariant.RetrievingVariant);
+      case MordeakNetQuestPhase.HackVanAccessPoint:
+        let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+        let apPos = IsDefined(apSys) ? apSys.GetAccessPointPosition() : this.GetServerRackPosition();
+        if apPos.X == 0.0 && apPos.Y == 0.0 && apPos.Z == 0.0 {
+          apPos = this.GetServerRackPosition();
+        }
+        this.RegisterMappinAt(apPos, gamedataMappinVariant.JackInVariant);
         break;
       default:
         this.UnregisterActiveMappin();
         break;
+    }
+  }
+
+  private func SyncStage3MappinToLiveSocket() -> Void {
+    let apSys = MordeakVanAccessPointSystem.Get(this.GetGameInstance());
+    if !IsDefined(apSys) {
+      return;
+    }
+    let livePos = apSys.GetAccessPointPosition();
+    if livePos.X == 0.0 && livePos.Y == 0.0 && livePos.Z == 0.0 {
+      return;
+    }
+    if !this.m_hasMappin || Vector4.Distance(livePos, this.m_activeMappinPos) > 0.15 {
+      this.RegisterMappinAt(livePos, gamedataMappinVariant.JackInVariant);
     }
   }
 
@@ -692,9 +1227,44 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     data.mappinType = t"Mappins.DefaultStaticMappin";
     data.variant = variant;
     data.visibleThroughWalls = true;
+    data.scriptData = this.BuildMappinScriptData();
 
     this.m_activeMappinID = mappinSys.RegisterMappin(data, pos);
+    this.m_activeMappinPos = pos;
     this.m_hasMappin = true;
+  }
+
+  private func BuildMappinScriptData() -> ref<MordeakQuestMappinScriptData> {
+    switch this.m_phase {
+      case MordeakNetQuestPhase.InfiltrateWarehouse:
+        return MordeakQuestMappinScriptData.Create(
+          n"mordeak_net_quest_name",
+          "Dark Relay",
+          n"mordeak_jq_net_infiltrate",
+          "Investigate the NetWatch surveillance van spying on Megabuilding H11 and neutralize the agents."
+        );
+      case MordeakNetQuestPhase.LootBossDeck:
+        return MordeakQuestMappinScriptData.Create(
+          n"mordeak_net_quest_name",
+          "Dark Relay",
+          n"mordeak_jq_net_crack_terminal",
+          "Loot the locked Mordeak Technica Net Deck from the NetWatch Senior Netrunner's body."
+        );
+      case MordeakNetQuestPhase.HackVanAccessPoint:
+        return MordeakQuestMappinScriptData.Create(
+          n"mordeak_net_quest_name",
+          "Dark Relay",
+          n"mordeak_jq_net_loot_rack",
+          "Jack into the NetWatch van's Access Point and hack it to pull the Net Deck unlock code."
+        );
+      default:
+        return MordeakQuestMappinScriptData.Create(
+          n"mordeak_net_quest_name",
+          "Dark Relay",
+          n"mordeak_net_quest_desc",
+          "Investigate the NetWatch surveillance van spying on Megabuilding H11."
+        );
+    }
   }
 
   private func UnregisterActiveMappin() -> Void {
@@ -757,20 +1327,23 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       case MordeakNetQuestPhase.InfiltrateWarehouse:
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_hook",
-          "[Nix]: Infiltrate the Northside Industrial relay warehouse in Watson and neutralize the 3-agent NetWatch detail holding the site."
+          "[Nix]: Investigate the NetWatch surveillance van spying on Megabuilding H11 in Northside and neutralize their detail."
         );
-      case MordeakNetQuestPhase.CrackTerminal:
+      case MordeakNetQuestPhase.LootBossDeck:
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_cleared",
-          "[Nix]: Breach an Access Point inside the Northside relay perimeter, or step up to the marked relay terminal to crack their high-level ICE and pop the main server rack."
+          "[Nix]: Loot the locked Mordeak Technica Net Deck off the NetWatch Senior Netrunner's body, then hack the van's Access Point for the unlock code."
         );
-      case MordeakNetQuestPhase.LootServerRack:
+      case MordeakNetQuestPhase.HackVanAccessPoint:
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_cracked",
-          "[Nix]: Move to the unlocked main server rack marker in Northside Industrial to loot the Tier 1 Net Deck and high-tier quickhacks."
+          "[Nix]: Jack into the Access Point inside the open side bay of the NetWatch surveillance van and hack it to pull the Net Deck unlock code."
         );
+      case MordeakNetQuestPhase.WaitingForNixDecrypt:
+        let remHrs = this.GetRemainingDecryptHours();
+        return "[Nix]: Still brute-forcing that NetWatch cipher at the Afterlife, V — about " + IntToString(remHrs) + "h left before I can push the unlock code to your Net Deck.";
       case MordeakNetQuestPhase.Complete:
-        return "[Nix]: Dark Relay complete. Confiscated Tier 1 Net Deck and high-tier quickhacks secured.";
+        return "[Nix]: Dark Relay complete. Net Deck firmware unlocked and high-tier quickhacks secured.";
       default:
         return "[Nix]: Signal dormant.";
     }
@@ -791,4 +1364,23 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   public func IsQuestComplete() -> Bool {
     return Equals(this.m_phase, MordeakNetQuestPhase.Complete);
   }
+}
+
+// ==============================================================================
+// BOSS SKULL INDICATOR HOOK
+// Displays Cyberpunk's floating skull icon (m_levelIcon) over our Boss NetWatch
+// Senior Netrunner (and Black Deck Boss target) alongside their Boss health bar.
+// ==============================================================================
+
+@wrapMethod(StealthMappinController)
+protected cb func OnUpdate() -> Bool {
+  let result = wrappedMethod();
+  if IsDefined(this.m_ownerNPC) {
+    let recID = this.m_ownerNPC.GetRecordID();
+    if recID == t"Character.Mordeak_NetDeck_NetWatchCommander" || recID == t"Character.Mordeak_BlackDeck_Target" {
+      let showBossSkull = !this.m_statusEffectShowing && !this.m_detectionVisible;
+      inkImageRef.SetVisible(this.m_levelIcon, showBossSkull);
+    }
+  }
+  return result;
 }

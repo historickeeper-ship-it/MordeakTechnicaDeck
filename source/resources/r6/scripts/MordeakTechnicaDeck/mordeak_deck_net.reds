@@ -196,6 +196,20 @@ public class NetDeck extends ScriptableSystem {
     return this.ExecuteAbilityInternal(player, abilityName, target, true);
   }
 
+  public static func IsNetDeckCodeUnlocked(game: GameInstance) -> Bool {
+    let quests = GameInstance.GetQuestsSystem(game);
+    if !IsDefined(quests) {
+      return true;
+    }
+    let phase = quests.GetFact(n"mordeak_nd_quest_phase");
+    let unlocked = quests.GetFact(n"mordeak_net_deck_unlocked");
+    // Firmware-locked while Dark Relay is in progress (phases 1..3 or 5=WaitingForNixDecrypt) until unlocked
+    if phase != 0 && phase != 4 && unlocked <= 0 {
+      return false;
+    }
+    return true;
+  }
+
   private func ExecuteAbilityInternal(player: wref<PlayerPuppet>, abilityName: String, target: wref<GameObject>, consumeRam: Bool) -> Bool {
     if !IsDefined(player) {
       return false;
@@ -204,6 +218,11 @@ public class NetDeck extends ScriptableSystem {
     let game = this.GetGameInstance();
     let settings = MordeakDeckSettings.Get(game);
     if IsDefined(settings) && !settings.enabled {
+      return false;
+    }
+
+    if !NetDeck.IsNetDeckCodeUnlocked(game) {
+      this.ShowFeedback(player, "NetWatch Firmware Lock Active — Hack the NetWatch van's Access Point to extract the Net Deck unlock code.");
       return false;
     }
 
@@ -299,14 +318,14 @@ public class NetDeck extends ScriptableSystem {
     let npcs = this.GetNearbyNPCs(player, 25.0, 24);
     let i = 0;
     while i < ArraySize(npcs) {
-      StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.Ping");
+      StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
       i += 1;
     }
 
     let devices = this.GetNearbyDevices(player, 25.0, 24);
     let j = 0;
     while j < ArraySize(devices) {
-      StatusEffectHelper.ApplyStatusEffect(devices[j], t"BaseStatusEffect.Ping");
+      StatusEffectHelper.ApplyStatusEffect(devices[j], t"BaseStatusEffect.PingLvl2MarkStatusEffect");
       j += 1;
     }
 
@@ -333,8 +352,8 @@ public class NetDeck extends ScriptableSystem {
 
     let npc = target as NPCPuppet;
     if IsDefined(npc) && ScriptedPuppet.IsAlive(npc) {
-      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.MemoryWipe");
-      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.CyberwareMalfunction");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.MemoryWipeLevel2");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.DisableCyberwareAndCyberwareStatusEffects");
       return true;
     }
 
@@ -368,7 +387,8 @@ public class NetDeck extends ScriptableSystem {
 
   // 6. SILENT BREACH: Clears trace on V, lowers visibility, silently disables target
   private func ExecuteSilentBreach(target: wref<GameObject>, player: wref<PlayerPuppet>) -> Bool {
-    StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+    StatusEffectHelper.ApplyStatusEffect(player, t"BaseStatusEffect.RevealInterrupted");
+    player.SetIsBeingRevealed(false);
 
     let mods: array<ref<gameStatModifierData>>;
     ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.35));
@@ -376,7 +396,7 @@ public class NetDeck extends ScriptableSystem {
 
     let npc = target as NPCPuppet;
     if IsDefined(npc) && ScriptedPuppet.IsAlive(npc) {
-      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.MemoryWipe");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.MemoryWipeLevel2");
       NPCPuppet.ChangeHighLevelState(npc, gamedataNPCHighLevelState.Relaxed);
     }
 
@@ -390,13 +410,14 @@ public class NetDeck extends ScriptableSystem {
 
   // 7. PHANTOM TRACE: Clears active trace, resets nearby enemy alerts, stealth buff for 35s
   private func ExecutePhantomTrace(player: wref<PlayerPuppet>) -> Bool {
-    StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+    StatusEffectHelper.ApplyStatusEffect(player, t"BaseStatusEffect.RevealInterrupted");
+    player.SetIsBeingRevealed(false);
 
     let npcs = this.GetNearbyNPCs(player, 18.0, 10);
     let i = 0;
     while i < ArraySize(npcs) {
       if !npcs[i].IsBoss() {
-        StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.MemoryWipe");
+        StatusEffectHelper.ApplyStatusEffect(npcs[i], t"BaseStatusEffect.MemoryWipeLevel2");
         NPCPuppet.ChangeHighLevelState(npcs[i], gamedataNPCHighLevelState.Relaxed);
       }
       i += 1;
@@ -416,7 +437,7 @@ public class NetDeck extends ScriptableSystem {
       return false;
     }
 
-    StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overheat");
+    StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.OverheatLevel4");
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.WeaponMalfunction");
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.LocomotionMalfunction");
     return true;
@@ -424,7 +445,8 @@ public class NetDeck extends ScriptableSystem {
 
   // 9. NETWORK GHOST: Disables devices in 20m, clears traces, stealth for 30s
   private func ExecuteNetworkGhost(player: wref<PlayerPuppet>) -> Bool {
-    StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
+    StatusEffectHelper.ApplyStatusEffect(player, t"BaseStatusEffect.RevealInterrupted");
+    player.SetIsBeingRevealed(false);
 
     let devices = this.GetNearbyDevices(player, 20.0, 20);
     let i = 0;
@@ -637,6 +659,23 @@ public class NetDeck extends ScriptableSystem {
       return 0;
     }
 
+    let tdbid = ItemID.GetTDBID(activeDeck);
+    if tdbid == t"Items.Mordeak_NetDeck" {
+      return 1;
+    }
+    if tdbid == t"Items.Mordeak_NetDeck_Uncommon" {
+      return 2;
+    }
+    if tdbid == t"Items.Mordeak_NetDeck_Rare" {
+      return 3;
+    }
+    if tdbid == t"Items.Mordeak_NetDeck_Epic" {
+      return 4;
+    }
+    if tdbid == t"Items.Mordeak_NetDeck_Legendary" {
+      return 5;
+    }
+
     return this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
   }
 
@@ -694,7 +733,7 @@ public class NetDeck extends ScriptableSystem {
     return EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
   }
 
-  private func GetRemainingCooldown(abilityName: String) -> Float {
+  public func GetRemainingCooldown(abilityName: String) -> Float {
     let now = this.GetNow();
     let i = 0;
     while i < ArraySize(this.m_cooldowns) {
@@ -855,4 +894,34 @@ public final const func GetItemFinalUpgradeCost(itemData: wref<gameItemData>) ->
     i += 1;
   }
   return ingredients;
+}
+
+// ==============================================================================
+// NETWATCH FIRMWARE LOCK GATE (Blocks Ripperdoc Install Until Van AP Is Hacked)
+// ==============================================================================
+
+@wrapMethod(RipperDocGameController)
+private final func EquipCyberware(itemData: wref<gameItemData>) -> Bool {
+  if IsDefined(itemData) && itemData.HasTag(n"NetDeck") {
+    let game = GetGameInstance();
+    if !NetDeck.IsNetDeckCodeUnlocked(game) {
+      let player = GetPlayer(game);
+      if IsDefined(player) {
+        GameObject.PlaySoundEvent(player, n"ui_menu_item_crafting_fail");
+      }
+      let quests = GameInstance.GetQuestsSystem(game);
+      let waitingNix = IsDefined(quests) && quests.GetFact(n"mordeak_nd_quest_phase") == 5;
+      let msg: SimpleScreenMessage;
+      msg.isShown = true;
+      msg.duration = 6.0;
+      msg.message = waitingNix
+        ? "NETWATCH FIRMWARE LOCK — Wait for Nix to crack the Net Deck unlock code (24h timer active)."
+        : "NETWATCH FIRMWARE LOCK — Hack the NetWatch van's Access Point to unlock the Net Deck code first.";
+      GameInstance.GetBlackboardSystem(game)
+        .Get(GetAllBlackboardDefs().UI_Notifications)
+        .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
+      return false;
+    }
+  }
+  return wrappedMethod(itemData);
 }

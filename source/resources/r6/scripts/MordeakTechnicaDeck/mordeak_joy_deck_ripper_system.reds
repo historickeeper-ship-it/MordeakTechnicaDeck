@@ -1,6 +1,6 @@
 // Mordeak Technica - Joy Deck Ripper System
 // Negotiable Affection Integration with Ripper-Locked Installations & Upgrades.
-// Bed Cred Levels (tracked via QuestsSystem fact "JoyBedCredLevel", NOT spent)
+// Bed Cred Levels (tracked via Negotiable Affection fact "na_bed_cred_level", NOT spent)
 // + Eddie Costs (TransactionSystem) at 8 supported Night City ripperdocs.
 
 module MordeakTechnica.Decks.JoyRipper
@@ -526,12 +526,12 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       return;
     }
 
-    this.m_playerBedCredLevel = this.ClampBedCred(quests.GetFact(n"JoyBedCredLevel"));
+    this.m_playerBedCredLevel = this.FetchBedCredLevelFromFacts();
     this.m_installedJoyDeckLevel = quests.GetFact(n"mordeak_joy_deck_level");
 
     if IsDefined(this.m_negotiableAffectionTracker) {
       this.m_negotiableAffectionTracker.bedCredLevel = this.m_playerBedCredLevel;
-      this.m_negotiableAffectionTracker.questProgress = Cast<Float>(this.m_playerBedCredLevel) / 10.0;
+      this.m_negotiableAffectionTracker.questProgress = ClampF(Cast<Float>(this.m_playerBedCredLevel) / 10.0, 0.0, 1.0);
       this.m_negotiableAffectionTracker.questStartDate = GameInstance.GetTimeSystem(game).GetGameTime();
     }
   }
@@ -542,7 +542,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       return;
     }
 
-    this.m_bedCredListenerID = quests.RegisterListener(n"JoyBedCredLevel", this, n"OnBedCredFactChanged");
+    this.m_bedCredListenerID = quests.RegisterListener(n"na_bed_cred_level", this, n"OnBedCredFactChanged");
   }
 
   private func UnsubscribeFromBedCredFact() -> Void {
@@ -552,12 +552,12 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
     if IsDefined(quests) {
-      quests.UnregisterListener(n"JoyBedCredLevel", this.m_bedCredListenerID);
+      quests.UnregisterListener(n"na_bed_cred_level", this.m_bedCredListenerID);
     }
     this.m_bedCredListenerID = 0u;
   }
 
-  // Fired automatically by QuestsSystem whenever "JoyBedCredLevel" changes
+  // Fired automatically by QuestsSystem whenever "na_bed_cred_level" changes
   public func OnBedCredFactChanged(val: Int32) -> Void {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.enabled || !settings.enableNegotiableAffectionIntegration) {
@@ -565,7 +565,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     }
 
     let oldLevel = this.m_playerBedCredLevel;
-    let newLevel = this.ClampBedCred(val);
+    let newLevel = this.FetchBedCredLevelFromFacts();
 
     if newLevel != oldLevel {
       this.HandleBedCredLevelChange(oldLevel, newLevel);
@@ -578,15 +578,17 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       return 0;
     }
 
-    return this.ClampBedCred(quests.GetFact(n"JoyBedCredLevel"));
+    // Negotiable Affection stores live Bed Cred in "na_bed_cred_level"
+    // (fallback to legacy "JoyBedCredLevel" if manually set)
+    let naLevel = quests.GetFact(n"na_bed_cred_level");
+    let legacyLevel = quests.GetFact(n"JoyBedCredLevel");
+    let best = naLevel > legacyLevel ? naLevel : legacyLevel;
+    return this.ClampBedCred(best);
   }
 
   private func ClampBedCred(val: Int32) -> Int32 {
     if val < 0 {
       return 0;
-    }
-    if val > 10 {
-      return 10;
     }
     return val;
   }

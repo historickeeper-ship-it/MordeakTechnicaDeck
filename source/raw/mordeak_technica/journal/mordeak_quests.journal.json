@@ -1,0 +1,327 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.14.0",
+    "WKitJsonVersion": "0.0.8",
+    "GameFile": "mordeak_technica\\journal\\mordeak_quests.journal",
+    "ExportedDateTime": "2026-12-01T00:00:00.0000000Z",
+    "DataType": "CR2W"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "gameJournalResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "entry": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "gameJournalRootFolderEntry",
+          "entries": [
+            {
+              "HandleId": "1",
+              "Data": {
+                "$type": "gameJournalPrimaryFolderEntry",
+                "entries": [
+                  {
+                    "HandleId": "2",
+                    "Data": {
+                      "$type": "gameJournalFolderEntry",
+                      "entries": [
+                        {
+                          "HandleId": "3",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.LittleChina",
+                            "entries": [
+                              {
+                                "HandleId": "4",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_quest_valued_customer_desc"
+                                  },
+                                  "id": "description"
+                                }
+                              },
+                              {
+                                "HandleId": "5",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "entries": [
+                                    {
+                                      "HandleId": "6",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_joy_open_parcel"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_open_parcel"
+                                      }
+                                    }
+                                  ],
+                                  "id": "phases"
+                                }
+                              }
+                            ],
+                            "id": "mordeak_joy_deck_quest",
+                            "title": {
+                              "unk1": "0",
+                              "value": "mordeak_quest_valued_customer_name"
+                            },
+                            "type": "SideQuest"
+                          }
+                        },
+                        {
+                          "HandleId": "7",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Northside",
+                            "entries": [
+                              {
+                                "HandleId": "8",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_net_quest_desc"
+                                  },
+                                  "id": "description"
+                                }
+                              },
+                              {
+                                "HandleId": "24",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_net_quest_desc_wait_nix"
+                                  },
+                                  "id": "desc_waiting_nix"
+                                }
+                              },
+                              {
+                                "HandleId": "25",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_net_quest_desc_done_hack"
+                                  },
+                                  "id": "desc_complete_hacked"
+                                }
+                              },
+                              {
+                                "HandleId": "26",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_net_quest_desc_done_nix"
+                                  },
+                                  "id": "desc_complete_nix"
+                                }
+                              },
+                              {
+                                "HandleId": "9",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "entries": [
+                                    {
+                                      "HandleId": "10",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_net_infiltrate"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_infiltrate"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "11",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_net_crack_terminal"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_crack_terminal"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "12",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_net_loot_rack"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_loot_rack"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "23",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_net_wait_nix"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_wait_nix"
+                                      }
+                                    }
+                                  ],
+                                  "id": "phases"
+                                }
+                              }
+                            ],
+                            "id": "mordeak_net_deck_quest",
+                            "title": {
+                              "unk1": "0",
+                              "value": "mordeak_net_quest_name"
+                            },
+                            "type": "SideQuest"
+                          }
+                        },
+                        {
+                          "HandleId": "13",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Coastview",
+                            "entries": [
+                              {
+                                "HandleId": "14",
+                                "Data": {
+                                  "$type": "gameJournalQuestDescription",
+                                  "description": {
+                                    "unk1": "0",
+                                    "value": "mordeak_black_quest_desc"
+                                  },
+                                  "id": "description"
+                                }
+                              },
+                              {
+                                "HandleId": "15",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "entries": [
+                                    {
+                                      "HandleId": "16",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_decoding"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_decoding"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "17",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_clue1"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_clue1"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "18",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_clue2"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_clue2"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "19",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_clue3"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_clue3"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "20",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_clue4"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_clue4"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "21",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_hunt"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_hunt_target"
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "22",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "mordeak_jq_black_loot"
+                                        },
+                                        "entries": [],
+                                        "id": "obj_loot_target"
+                                      }
+                                    }
+                                  ],
+                                  "id": "phases"
+                                }
+                              }
+                            ],
+                            "id": "mordeak_black_deck_quest",
+                            "title": {
+                              "unk1": "0",
+                              "value": "mordeak_black_quest_name"
+                            },
+                            "type": "SideQuest"
+                          }
+                        }
+                      ],
+                      "id": "side_quest"
+                    }
+                  }
+                ],
+                "id": "quests"
+              }
+            }
+          ],
+          "id": ""
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}
