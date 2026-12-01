@@ -20,19 +20,19 @@ A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black
 Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)**, **Tier 3 (Rare)**, **Tier 4 (Epic)**, and **Tier 5 (Legendary)** at any ripperdoc. Skills unlock automatically when your equipped deck reaches the corresponding tier (or immediately in **Creative** difficulty mode).
 
 ### 1. Joy Deck (`Items.Mordeak_JoyDeck`)
-*Playstyle: Social, Charm, Stealth & Economy — aligned with [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064). Joy Deck upgrades must be installed **at a ripperdoc** and are gated by **Bed Cred** from [Negotiable Affection](https://www.nexusmods.com/cyberpunk2077/mods/31612) (**Tier 2**: Bed Cred 2, **Tier 3**: Bed Cred 4, **Tier 4**: Bed Cred 7, **Tier 5**: Bed Cred 10). Mordeak Technica texts you when a new tier is authorized and reminds you to visit a chop-doc. Bypass the Bed Cred gate anytime in `F8` settings (**Require Bed Cred for Joy Deck Ripper Upgrades** / **Enable Negotiable Affection Integration** / **Enforce Requirements**).*
+*Playstyle: Social, Charm, Stealth & Economy — aligned with [Mordeak Technica - Joyware Line](https://www.nexusmods.com/cyberpunk2077/mods/33064). Joy Deck upgrades must be installed **at a ripperdoc** (with **1.75x–3.25x** component costs) and are gated by **Bed Cred** from [Negotiable Affection](https://www.nexusmods.com/cyberpunk2077/mods/31612) (**Tier 2**: Bed Cred 2, **Tier 3**: Bed Cred 4, **Tier 4**: Bed Cred 7, **Tier 5**: Bed Cred 10). Mordeak Technica texts you when a new tier is authorized and reminds you to visit a chop-doc. Bypass the Bed Cred gate anytime in `F8` settings (**Require Bed Cred for Joy Deck Ripper Upgrades** / **Enable Negotiable Affection Integration** / **Enforce Requirements**).*
 
-| Deck Tier | Skill | Effect |
-| --- | --- | --- |
-| **Tier 1** | **Sweet Talk** | `+3 Cool` for dialogue checks and `0.80x` visibility for 30s. |
-| **Tier 1** | **Velvet Voice** | Calms target NPC out of combat, applies `Blind`, and grants `+5 Cool` for 30s. |
-| **Tier 2** | **Negotiable Terms** | `20%` cheaper vendor purchases and `20%` higher sell prices for 120s. |
-| **Tier 2** | **Charm Offensive** | Turns up to 10 nearby non-boss NPCs within 15m Friendly & Relaxed for 15s. |
-| **Tier 3** | **Velvet Ropes** | Sets Jig-Jig VIP facts, reduces visibility by `85%`, and grants `+5 Cool` for 60s. |
-| **Tier 3** | **Heart Stopper** | Converts a non-boss target NPC into a devoted ally fighting alongside V for 30s. |
-| **Tier 4** | **Desire Machine** | `+50%` sell/payout value for 120s and grants `+150` Street Cred XP. |
-| **Tier 4** | **Pure Joy** | Full emotional override: drops non-boss target out of combat and pacifies them non-lethally. |
-| **Tier 5** | **Negotiable Fate** | Temporarily raises all 5 Attributes to `20` for 60s (unlocking every attribute dialogue check) and calms up to 12 nearby hostiles within 20m. |
+| Deck Tier | Skill | RAM | Effect |
+| --- | --- | --- | --- |
+| **Tier 1** | **Sweet Talk** | 1 | `+3 Cool` for dialogue checks and `0.80x` visibility for 30s. |
+| **Tier 1** | **Velvet Voice** | 2 | Calms target NPC out of combat, applies `Blind`, and grants `+5 Cool` for 30s. |
+| **Tier 2** | **Negotiable Terms** | 2 | `20%` cheaper vendor purchases and `20%` higher sell prices for 120s. |
+| **Tier 2** | **Charm Offensive** | 4 | Turns up to 10 nearby non-boss NPCs within 15m Friendly & Relaxed for 15s. |
+| **Tier 3** | **Velvet Ropes** | 4 | Sets Jig-Jig VIP facts, reduces visibility by `85%`, and grants `+5 Cool` for 60s. |
+| **Tier 3** | **Heart Stopper** | 6 | Converts a non-boss target NPC into a devoted ally fighting alongside V for 30s. |
+| **Tier 4** | **Desire Machine** | 4 | `+50%` sell/payout value for 120s and grants `+150` Street Cred XP. |
+| **Tier 4** | **Pure Joy** | 7 | Full emotional override: drops non-boss target out of combat and pacifies them non-lethally. |
+| **Tier 5** | **Negotiable Fate** | 10 | Temporarily raises all 5 Attributes to `20` for 60s (unlocking every attribute dialogue check) and calms up to 12 nearby hostiles within 20m. |
 
 ### 2. Net Deck (`Items.Mordeak_NetDeck`)
 *Playstyle: Precision Netrunning, Stealth Breach & Network Control (consumes RAM; ripperdoc upgrades carry **2.0x–4.25x** component costs).*
@@ -53,17 +53,17 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 ### 3. Black Deck (`Items.Mordeak_BlackDeck`)
 *Playstyle: Rogue AI, Black ICE & Network Warfare (high-danger abilities inflict non-lethal neural HP backlash). To prevent early-game power spikes, Black Deck upgrades carry **3.5x–7.0x crafting component costs** and strict **Level + Street Cred** gates at ripperdocs (bypassed in Creative mode).*
 
-| Deck Tier | Upgrade Gate (Cost Mult) | Skill | Danger | Effect |
-| --- | --- | --- | --- | --- |
-| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Black ICE** | 2 | Deploys `Overload` + `Overheat` on target NPC (or powers off device) and grants `+4 Intelligence` for 15s. |
-| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Viral Attack** | 3 | Injects `Contagion` on target and spreads to up to 6 hostiles within 15m (`5%` HP backlash). |
-| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Corruption Spread** | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
-| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Killer Application** | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
-| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Netrunner Hunt** | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
-| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Data Theft** | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
-| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Suicide Run ICE** | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
-| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Network Fracture** | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
-| **Tier 5** | Lv. 55 / Cred 50 (**7.0x** Components) | **THE BLACKWALL** | 10 | Unleashes `BlackwallHack` + `Overload` across up to 15 hostiles in 35m, shuts down all devices, grants `+12` Max RAM / `+8 Int` / `+4/s` RAM regen for 60s, and permanently marks `mordeak_blackwall_liberated = 1` (`20%` HP backlash). |
+| Deck Tier | Upgrade Gate (Cost Mult) | Skill | RAM | Danger | Effect |
+| --- | --- | --- | --- | --- | --- |
+| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Black ICE** | 4 | 2 | Deploys `Overload` + `Overheat` on target NPC (or powers off device) and grants `+4 Intelligence` for 15s. |
+| **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Viral Attack** | 5 | 3 | Injects `Contagion` on target and spreads to up to 6 hostiles within 15m (`5%` HP backlash). |
+| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Corruption Spread** | 6 | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
+| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Killer Application** | 8 | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Netrunner Hunt** | 7 | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Data Theft** | 5 | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
+| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Suicide Run ICE** | 10 | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
+| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Network Fracture** | 11 | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
+| **Tier 5** | Lv. 55 / Cred 50 (**7.0x** Components) | **THE BLACKWALL** | 14 | 10 | Unleashes `BlackwallHack` + `Overload` across up to 15 hostiles in 35m, shuts down all devices, grants `+12` Max RAM / `+8 Int` / `+4/s` RAM regen for 60s, and permanently marks `mordeak_blackwall_liberated = 1` (`20%` HP backlash). |
 
 ---
 
@@ -71,7 +71,7 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 
 > *Not ready to part with your favorite stock chrome, valued customer? Every Mordeak Technica quickhack is **fully plug-and-play with any default or vanilla cyberdeck** — slip our Joyware programs straight into the deck you already wear and let the velvet do the talking.*
 
-Every custom quickhack is available across **4 tiers** (**Tier 2 Uncommon**, **Tier 3 Rare**, **Tier 4 Epic**, and **Tier 5 Legendary**) — with abilities unlocking progressively at each tier, faster upload times, and tiered pricing (`1,500–4,000` Eddies at Tier 2 up to `9,000–22,500` Eddies at Tier 5). Sold individually at **6 Netrunner/Tech vendors** (**Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** — unlocking T3 at Lv.20, T4 at Lv.30, T5 at Lv.40) and awarded through quest progression. RAM costs are hard-floored so quickhacks never go negative or grant RAM.
+Every custom quickhack is available across **4 tiers** (**Tier 2 Uncommon**, **Tier 3 Rare**, **Tier 4 Epic**, and **Tier 5 Legendary**) — with abilities unlocking progressively at each tier, per-tier tooltip and scanner descriptions, custom scanner icons, faster upload times, tier-scaled RAM costs, and tiered pricing (`1,500–4,000` Eddies at Tier 2 up to `9,000–22,500` Eddies at Tier 5). Sold individually at **6 Netrunner/Tech vendors** (**Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** — unlocking T3 at Lv.20, T4 at Lv.30, T5 at Lv.40) and awarded through quest progression. RAM costs are hard-floored at `>= 1` RAM so perks and cyberware cost reductions can never push a hack negative or grant RAM.
 
 | Quickhack | Category | Base Price (T2 → T5) | RAM (T2 → T5) | Tier-Unlocked Progression (T2 → T3 → T4 → T5) |
 | --- | --- | --- | --- | --- |
@@ -159,6 +159,15 @@ Game.AddToInventory("Items.Mordeak_BlackDeck_Legendary", 1)
 Game.AddToInventory("Items.Mordeak_SkimLedgerProgram_Legendary", 1)
 Game.AddToInventory("Items.Mordeak_AlibiSpoofProgram_Legendary", 1)
 ```
+
+---
+
+## Recent Updates & Fixes
+
+- **Native Scanner Integration, Unique `shardType` Slots & Custom Icons**: Added `ScriptedPuppetPS.GetAllChoices` matching so all 12 custom quickhacks (T2–T5) and all 28 built-in cyberdeck skills register cleanly on hackable enemies (fixing the `"No quickhacks installed in cyberware"` scanner message when slotting only Mordeak programs), assigned every quickhack its own unique `shardType` so any combination of Mordeak and vanilla quickhacks can be fitted simultaneously without conflicting or unequipping each other, and added custom neon scanner icons via `ChoiceCaptionIconPart_Record`.
+- **Clean TweakXL Record Loading**: Fixed vanilla base references across `decks.yaml`, `deck_skills.yaml`, `quickhacks.yaml`, and `quest_and_world.yaml` (`QuickHack.PingHack`, `QuickHack.CyberwareMalfunctionHack`, `Interactions.WeaponMalfunctionHack`, `Items.GenericJunkItem1`, `Character.arasaka_netrunner_netrunner2_yukimura_ma_rare`, and quoted TweakDB flats), restoring all 19 previously dropped built-in deck skills, Chrome Tax (T2–T5), and Net/Black Deck quest spawns.
+- **Tiered Quickhack Rebalance & RAM Scaling**: Reworked all 12 quickhacks to unlock abilities progressively from Tier 2 → Tier 5 with per-tier card/scanner descriptions (no inherited vanilla descriptions), tier-scaled RAM costs, a hard RAM floor (`>= 1` RAM so hacks never grant RAM), and per-NPC loot limits on Skim Ledger and Chrome Tax.
+- **2.0+ Cyberdeck Cards, Upgrade Costs & Detection**: Updated all 3 decks to Cyberpunk 2.0+ `Advanced*` chassis with accurate card stats/abilities, higher ripperdoc upgrade component multipliers (`1.75x–3.25x` Joy, `2.0x–4.25x` Net, `3.5x–7.0x` Black), seed-agnostic Joy Deck tier detection for upgraded Tier 2+ decks, and a Codeware 3D interactive delivery parcel (`[F] Open Parcel`, despawns after opening).
 
 ---
 

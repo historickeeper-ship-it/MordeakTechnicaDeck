@@ -338,77 +338,161 @@ UIIcon.Mordeak_VelvetLocking:
   atlasResourcePath: mordeak_technica\ui\icons\quickhacks\mordeaktechnicaquickhack_icons.inkatlas
   atlasPartName: mordeak_velvet_locking
 
+ChoiceCaptionParts.Mordeak_SkimLedgerIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_SkimLedgerIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_SkimLedger
+
+ChoiceCaptionParts.Mordeak_DollhouseLoopIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_DollhouseLoopIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_DollhouseLoop
+
+ChoiceCaptionParts.Mordeak_FrictionBurnIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_FrictionBurnIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_FrictionBurn
+
+ChoiceCaptionParts.Mordeak_DeadZonePingIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_DeadZonePingIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_DeadZonePing
+
+ChoiceCaptionParts.Mordeak_BadBatchIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_BadBatchIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_BadBatch
+
+ChoiceCaptionParts.Mordeak_AlibiSpoofIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_AlibiSpoofIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_AlibiSpoof
+
+ChoiceCaptionParts.Mordeak_BlackoutTabIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_BlackoutTabIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_BlackoutTab
+
+ChoiceCaptionParts.Mordeak_ChromeTaxIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_ChromeTaxIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_ChromeTax
+
+ChoiceCaptionParts.Mordeak_PhantomPulseIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_PhantomPulseIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_PhantomPulse
+
+ChoiceCaptionParts.Mordeak_SiphonChargeIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_SiphonChargeIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_SiphonCharge
+
+ChoiceCaptionParts.Mordeak_BlackMarketSpoofIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_BlackMarketSpoofIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_BlackMarketSpoof
+
+ChoiceCaptionParts.Mordeak_VelvetLockingIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_VelvetLockingIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_VelvetLocking
+
 Interactions.Mordeak_SkimLedger:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_qh_skim_ledger_name
   description: LocKey#mordeak_qh_skim_ledger_t2_scan
-  actionIcon: UIIcon.Mordeak_SkimLedger
+  captionIcon: ChoiceCaptionParts.Mordeak_SkimLedgerIcon
 
 Interactions.Mordeak_DollhouseLoop:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_qh_dollhouse_loop_name
   description: LocKey#mordeak_qh_dollhouse_loop_t2_scan
-  actionIcon: UIIcon.Mordeak_DollhouseLoop
+  captionIcon: ChoiceCaptionParts.Mordeak_DollhouseLoopIcon
 
 Interactions.Mordeak_FrictionBurn:
   $base: Interactions.OverheatHack
   caption: LocKey#mordeak_qh_friction_burn_name
   description: LocKey#mordeak_qh_friction_burn_t2_scan
-  actionIcon: UIIcon.Mordeak_FrictionBurn
+  captionIcon: ChoiceCaptionParts.Mordeak_FrictionBurnIcon
 
 Interactions.Mordeak_DeadZonePing:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_qh_deadzone_ping_name
   description: LocKey#mordeak_qh_deadzone_ping_t2_scan
-  actionIcon: UIIcon.Mordeak_DeadZonePing
+  captionIcon: ChoiceCaptionParts.Mordeak_DeadZonePingIcon
 
 Interactions.Mordeak_BadBatch:
   $base: Interactions.ContagionHack
   caption: LocKey#mordeak_qh_bad_batch_name
   description: LocKey#mordeak_qh_bad_batch_t2_scan
-  actionIcon: UIIcon.Mordeak_BadBatch
+  captionIcon: ChoiceCaptionParts.Mordeak_BadBatchIcon
 
 Interactions.Mordeak_AlibiSpoof:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_qh_alibi_spoof_name
   description: LocKey#mordeak_qh_alibi_spoof_t2_scan
-  actionIcon: UIIcon.Mordeak_AlibiSpoof
+  captionIcon: ChoiceCaptionParts.Mordeak_AlibiSpoofIcon
 
 Interactions.Mordeak_BlackoutTab:
   $base: Interactions.SystemCollapseHack
   caption: LocKey#mordeak_qh_blackout_tab_name
   description: LocKey#mordeak_qh_blackout_tab_t2_scan
-  actionIcon: UIIcon.Mordeak_BlackoutTab
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackoutTabIcon
 
 Interactions.Mordeak_ChromeTax:
-  $base: Interactions.DisableCyberwareHack
+  $base: Interactions.WeaponMalfunctionHack
   caption: LocKey#mordeak_qh_chrome_tax_name
   description: LocKey#mordeak_qh_chrome_tax_t2_scan
-  actionIcon: UIIcon.Mordeak_ChromeTax
+  captionIcon: ChoiceCaptionParts.Mordeak_ChromeTaxIcon
 
 Interactions.Mordeak_PhantomPulse:
   $base: Interactions.WhistleHack
   caption: LocKey#mordeak_qh_phantom_pulse_name
   description: LocKey#mordeak_qh_phantom_pulse_t2_scan
-  actionIcon: UIIcon.Mordeak_PhantomPulse
+  captionIcon: ChoiceCaptionParts.Mordeak_PhantomPulseIcon
 
 Interactions.Mordeak_SiphonCharge:
   $base: Interactions.WeaponMalfunctionHack
   caption: LocKey#mordeak_qh_siphon_charge_name
   description: LocKey#mordeak_qh_siphon_charge_t2_scan
-  actionIcon: UIIcon.Mordeak_SiphonCharge
+  captionIcon: ChoiceCaptionParts.Mordeak_SiphonChargeIcon
 
 Interactions.Mordeak_BlackMarketSpoof:
   $base: Interactions.MadnessHack
   caption: LocKey#mordeak_qh_blackmarket_spoof_name
   description: LocKey#mordeak_qh_blackmarket_spoof_t2_scan
-  actionIcon: UIIcon.Mordeak_BlackMarketSpoof
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackMarketSpoofIcon
 
 Interactions.Mordeak_VelvetLocking:
   $base: Interactions.LocomotionMalfunctionHack
   caption: LocKey#mordeak_qh_velvet_locking_name
   description: LocKey#mordeak_qh_velvet_locking_t2_scan
-  actionIcon: UIIcon.Mordeak_VelvetLocking
+  captionIcon: ChoiceCaptionParts.Mordeak_VelvetLockingIcon
 
 
 # ==============================================================================
@@ -928,6 +1012,7 @@ QuickHack.Mordeak_SkimLedgerHack_T5:
 
 Items.Mordeak_SkimLedgerProgram_Base:
   $base: Items.PingLvl3Program
+  shardType: Mordeak_SkimLedger
   displayName: LocKey#mordeak_qh_skim_ledger_name
   localizedDescription: LocKey#mordeak_qh_skim_ledger_desc
   icon: UIIcon.Mordeak_SkimLedger
@@ -1079,6 +1164,7 @@ QuickHack.Mordeak_DollhouseLoopHack_T5:
 
 Items.Mordeak_DollhouseLoopProgram_Base:
   $base: Items.LocomotionMalfunctionLvl4Program
+  shardType: Mordeak_DollhouseLoop
   displayName: LocKey#mordeak_qh_dollhouse_loop_name
   localizedDescription: LocKey#mordeak_qh_dollhouse_loop_desc
   icon: UIIcon.Mordeak_DollhouseLoop
@@ -1230,6 +1316,7 @@ QuickHack.Mordeak_FrictionBurnHack_T5:
 
 Items.Mordeak_FrictionBurnProgram_Base:
   $base: Items.OverheatLvl4Program
+  shardType: Mordeak_FrictionBurn
   displayName: LocKey#mordeak_qh_friction_burn_name
   localizedDescription: LocKey#mordeak_qh_friction_burn_desc
   icon: UIIcon.Mordeak_FrictionBurn
@@ -1381,6 +1468,7 @@ QuickHack.Mordeak_DeadZonePingHack_T5:
 
 Items.Mordeak_DeadZonePingProgram_Base:
   $base: Items.PingLvl3Program
+  shardType: Mordeak_DeadZonePing
   displayName: LocKey#mordeak_qh_deadzone_ping_name
   localizedDescription: LocKey#mordeak_qh_deadzone_ping_desc
   icon: UIIcon.Mordeak_DeadZonePing
@@ -1532,6 +1620,7 @@ QuickHack.Mordeak_BadBatchHack_T5:
 
 Items.Mordeak_BadBatchProgram_Base:
   $base: Items.ContagionLvl4Program
+  shardType: Mordeak_BadBatch
   displayName: LocKey#mordeak_qh_bad_batch_name
   localizedDescription: LocKey#mordeak_qh_bad_batch_desc
   icon: UIIcon.Mordeak_BadBatch
@@ -1683,6 +1772,7 @@ QuickHack.Mordeak_AlibiSpoofHack_T5:
 
 Items.Mordeak_AlibiSpoofProgram_Base:
   $base: Items.MemoryWipeLvl4Program
+  shardType: Mordeak_AlibiSpoof
   displayName: LocKey#mordeak_qh_alibi_spoof_name
   localizedDescription: LocKey#mordeak_qh_alibi_spoof_desc
   icon: UIIcon.Mordeak_AlibiSpoof
@@ -1834,6 +1924,7 @@ QuickHack.Mordeak_BlackoutTabHack_T5:
 
 Items.Mordeak_BlackoutTabProgram_Base:
   $base: Items.LocomotionMalfunctionLvl4Program
+  shardType: Mordeak_BlackoutTab
   displayName: LocKey#mordeak_qh_blackout_tab_name
   localizedDescription: LocKey#mordeak_qh_blackout_tab_desc
   icon: UIIcon.Mordeak_BlackoutTab
@@ -1911,7 +2002,7 @@ Items.Mordeak_BlackoutTabProgram_Legendary:
 # ==============================================================================
 
 QuickHack.Mordeak_ChromeTaxHack:
-  $base: QuickHack.DisableCyberwareLvl4Hack
+  $base: QuickHack.CyberwareMalfunctionHack
   actionName: Mordeak_ChromeTax
   objectActionUI: Interactions.Mordeak_ChromeTax
   completionEffects: []
@@ -1985,6 +2076,7 @@ QuickHack.Mordeak_ChromeTaxHack_T5:
 
 Items.Mordeak_ChromeTaxProgram_Base:
   $base: Items.DisableCyberwareLvl4Program
+  shardType: Mordeak_ChromeTax
   displayName: LocKey#mordeak_qh_chrome_tax_name
   localizedDescription: LocKey#mordeak_qh_chrome_tax_desc
   icon: UIIcon.Mordeak_ChromeTax
@@ -2136,6 +2228,7 @@ QuickHack.Mordeak_PhantomPulseHack_T5:
 
 Items.Mordeak_PhantomPulseProgram_Base:
   $base: Items.WhistleLvl2Program
+  shardType: Mordeak_PhantomPulse
   displayName: LocKey#mordeak_qh_phantom_pulse_name
   localizedDescription: LocKey#mordeak_qh_phantom_pulse_desc
   icon: UIIcon.Mordeak_PhantomPulse
@@ -2287,6 +2380,7 @@ QuickHack.Mordeak_SiphonChargeHack_T5:
 
 Items.Mordeak_SiphonChargeProgram_Base:
   $base: Items.OverheatLvl4Program
+  shardType: Mordeak_SiphonCharge
   displayName: LocKey#mordeak_qh_siphon_charge_name
   localizedDescription: LocKey#mordeak_qh_siphon_charge_desc
   icon: UIIcon.Mordeak_SiphonCharge
@@ -2438,6 +2532,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack_T5:
 
 Items.Mordeak_BlackMarketSpoofProgram_Base:
   $base: Items.OverheatLvl4Program
+  shardType: Mordeak_BlackMarketSpoof
   displayName: LocKey#mordeak_qh_blackmarket_spoof_name
   localizedDescription: LocKey#mordeak_qh_blackmarket_spoof_desc
   icon: UIIcon.Mordeak_BlackMarketSpoof
@@ -2589,6 +2684,7 @@ QuickHack.Mordeak_VelvetLockingHack_T5:
 
 Items.Mordeak_VelvetLockingProgram_Base:
   $base: Items.LocomotionMalfunctionLvl4Program
+  shardType: Mordeak_VelvetLocking
   displayName: LocKey#mordeak_qh_velvet_locking_name
   localizedDescription: LocKey#mordeak_qh_velvet_locking_desc
   icon: UIIcon.Mordeak_VelvetLocking
@@ -2750,39 +2846,39 @@ MordeakTechnica.Synergies.VelvetTouch.damageMultiplier: 1.5
 MordeakTechnica.Synergies.VelvetTouch.effectivenessMultiplier: 1.5
 MordeakTechnica.Synergies.VelvetTouch.durationMultiplier: 1.25
 MordeakTechnica.Synergies.VelvetTouch.affectedPrograms:
-  - Items.Mordeak_SkimLedgerProgram
-  - Items.Mordeak_DollhouseLoopProgram
-  - Items.Mordeak_BlackoutTabProgram
-  - Items.Mordeak_VelvetLockingProgram
+  - "Items.Mordeak_SkimLedgerProgram"
+  - "Items.Mordeak_DollhouseLoopProgram"
+  - "Items.Mordeak_BlackoutTabProgram"
+  - "Items.Mordeak_VelvetLockingProgram"
 
 MordeakTechnica.Synergies.NeverLock.requiredCyberware: "NeverLock"
 MordeakTechnica.Synergies.NeverLock.radiusMultiplier: 1.5
 MordeakTechnica.Synergies.NeverLock.detectionRangeMultiplier: 1.5
 MordeakTechnica.Synergies.NeverLock.cooldownMultiplier: 0.8
 MordeakTechnica.Synergies.NeverLock.affectedPrograms:
-  - Items.Mordeak_DollhouseLoopProgram
-  - Items.Mordeak_DeadZonePingProgram
-  - Items.Mordeak_PhantomPulseProgram
-  - Items.Mordeak_AlibiSpoofProgram
+  - "Items.Mordeak_DollhouseLoopProgram"
+  - "Items.Mordeak_DeadZonePingProgram"
+  - "Items.Mordeak_PhantomPulseProgram"
+  - "Items.Mordeak_AlibiSpoofProgram"
 
 MordeakTechnica.Synergies.RawDog.requiredCyberware: "RawDog"
 MordeakTechnica.Synergies.RawDog.selfDamageMultiplier: 0.0
 MordeakTechnica.Synergies.RawDog.meleeDamageMultiplier: 1.3
 MordeakTechnica.Synergies.RawDog.ramRefundMultiplier: 0.0
 MordeakTechnica.Synergies.RawDog.affectedPrograms:
-  - Items.Mordeak_FrictionBurnProgram
-  - Items.Mordeak_BadBatchProgram
-  - Items.Mordeak_SiphonChargeProgram
+  - "Items.Mordeak_FrictionBurnProgram"
+  - "Items.Mordeak_BadBatchProgram"
+  - "Items.Mordeak_SiphonChargeProgram"
 
 MordeakTechnica.Synergies.SmoothSkin.requiredCyberware: "SmoothSkin"
 MordeakTechnica.Synergies.SmoothSkin.signatureMasking: 1.0
 MordeakTechnica.Synergies.SmoothSkin.detectionAvoidanceMultiplier: 1.5
 MordeakTechnica.Synergies.SmoothSkin.affectedPrograms:
-  - Items.Mordeak_BadBatchProgram
-  - Items.Mordeak_BlackMarketSpoofProgram
+  - "Items.Mordeak_BadBatchProgram"
+  - "Items.Mordeak_BlackMarketSpoofProgram"
 
-MordeakTechnica.Synergies.SkimLedgerCombo.requiredProgram: Items.Mordeak_SkimLedgerProgram
+MordeakTechnica.Synergies.SkimLedgerCombo.requiredProgram: "Items.Mordeak_SkimLedgerProgram"
 MordeakTechnica.Synergies.SkimLedgerCombo.eurodollarMultiplier: 2.0
 MordeakTechnica.Synergies.SkimLedgerCombo.lootMultiplier: 2.0
 MordeakTechnica.Synergies.SkimLedgerCombo.affectedPrograms:
-  - Items.Mordeak_ChromeTaxProgram
+  - "Items.Mordeak_ChromeTaxProgram"

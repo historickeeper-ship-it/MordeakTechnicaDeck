@@ -844,6 +844,101 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
 }
 
 // ==============================================================================
+// NATIVE NPC QUICKHACK MATCHING HOOK
+// Cyberpunk 2077 matches slotted quickhacks and built-in deck skills against a
+// target NPC's Character_Record.objectActions by ActionName(). Because Mordeak
+// custom quickhacks (Mordeak_*) and built-in deck skills (Mordeak_Deck_*) use
+// custom ActionNames not present on vanilla Character records, the scanner drops
+// them and shows "No quickhacks installed" if only Mordeak programs are slotted.
+// This hook registers active player Mordeak quickhacks/skills onto any hackable
+// NPC's remote PuppetAction list while preserving all vanilla exposure/ICE rules.
+// ==============================================================================
+
+@wrapMethod(ScriptedPuppetPS)
+public const func GetAllChoices(const actions: script_ref<[wref<ObjectAction_Record>]>, const context: script_ref<GetActionsContext>, puppetActions: script_ref<[ref<PuppetAction>]>) -> Void {
+  wrappedMethod(actions, context, puppetActions);
+
+  if !Equals(Deref(context).requestType, gamedeviceRequestType.Remote) {
+    return;
+  }
+
+  // Only inject onto NPCs that already accept at least one vanilla quickhack
+  // (preserves unhackable story NPCs and skips empty GetPingDuration queries).
+  if ArraySize(Deref(puppetActions)) == 0 {
+    return;
+  }
+
+  let game = this.GetGameInstance();
+  let instigator = Deref(context).processInitiatorObject;
+  let player = instigator as PlayerPuppet;
+  if !IsDefined(player) {
+    player = GetPlayer(game);
+  }
+  if !IsDefined(player) {
+    return;
+  }
+
+  let qhSys = MordeakQuickHackSystem.Get(game);
+  if !IsDefined(qhSys) {
+    return;
+  }
+
+  let playerQHacks = RPGManager.GetPlayerQuickHackListWithQuality(player);
+  if ArraySize(playerQHacks) == 0 {
+    return;
+  }
+
+  let ownerEntity = this.GetOwnerEntity();
+  let isQuickHackExposed = this.IsQuickHacksExposed();
+  let attitude = ownerEntity.GetAttitudeTowards(player);
+  let isPuppetActive = ScriptedPuppet.IsActive(ownerEntity);
+  let requesterID = PersistentID.ExtractEntityID(this.GetID());
+
+  let i = 0;
+  while i < ArraySize(playerQHacks) {
+    let rec = playerQHacks[i].actionRecord;
+    if IsDefined(rec)
+       && Equals(rec.ObjectActionType().Type(), gamedataObjectActionType.PuppetQuickHack)
+       && qhSys.IsAnyMordeakActionName(rec.ActionName())
+       && TweakDBInterface.GetBool(rec.GetID() + t".isQuickHack", false) {
+      let alreadyPresent = false;
+      let j = 0;
+      while j < ArraySize(Deref(puppetActions)) {
+        let existingRec = Deref(puppetActions)[j].GetObjectActionRecord();
+        if IsDefined(existingRec) && Equals(existingRec.ActionName(), rec.ActionName()) {
+          alreadyPresent = true;
+          break;
+        }
+        j += 1;
+      }
+
+      if !alreadyPresent {
+        let puppetAction = this.GetAction(rec);
+        if IsDefined(puppetAction) {
+          puppetAction.SetExecutor(IsDefined(instigator) ? instigator : player);
+          puppetAction.RegisterAsRequester(requesterID);
+          puppetAction.SetObjectActionID(rec.GetID());
+          puppetAction.SetUp(this);
+          if puppetAction.IsQuickHack() {
+            if !isQuickHackExposed {
+              if NotEquals(attitude, EAIAttitude.AIA_Friendly) {
+                puppetAction.SetInactiveWithReason(false, "LocKey#7017");
+              } else {
+                puppetAction.SetInactiveWithReason(false, "LocKey#27694");
+              }
+            } else if !isPuppetActive {
+              puppetAction.SetInactiveWithReason(false, "LocKey#7018");
+            }
+            ArrayPush(Deref(puppetActions), puppetAction);
+          }
+        }
+      }
+    }
+    i += 1;
+  }
+}
+
+// ==============================================================================
 // HARD RAM COST FLOOR HOOK
 // Guarantees no quickhack or Mordeak deck skill can ever evaluate to a negative
 // RAM cost (which would add RAM to the player), and clamps Mordeak quickhacks

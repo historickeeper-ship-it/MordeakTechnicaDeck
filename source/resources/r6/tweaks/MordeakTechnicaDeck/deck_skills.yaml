@@ -5,17 +5,42 @@
 # consuming quickhack shard slots.
 
 # ==============================================================================
-# JOY DECK UI & QUICKHACK ACTIONS (9 Tier-Unlocked Skills — 0 RAM Cost)
+# SCANNER CHOICE CAPTION ICONS FOR DECK SKILLS
+# ==============================================================================
+
+ChoiceCaptionParts.Mordeak_JoyDeckIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_JoyDeckIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_JoyDeck
+
+ChoiceCaptionParts.Mordeak_NetDeckIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_NetDeckIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_NetDeck
+
+ChoiceCaptionParts.Mordeak_BlackDeckIcon:
+  $type: gamedataChoiceCaptionIconPart_Record
+  enumName: Mordeak_BlackDeckIcon
+  mappinVariant: Mappins.InvalidVariant
+  partType: ChoiceCaptionPartType.Icon
+  texturePartID: UIIcon.Mordeak_BlackDeck
+
+# ==============================================================================
+# JOY DECK UI & QUICKHACK ACTIONS (9 Tier-Unlocked Skills — 1 to 10 RAM)
 # ==============================================================================
 
 Interactions.Mordeak_Deck_SweetTalk:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_sweet_talk_name
   description: LocKey#mordeak_skill_sweet_talk_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_SweetTalk:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_SweetTalk
   objectActionUI: Interactions.Mordeak_Deck_SweetTalk
   completionEffects: []
@@ -37,10 +62,10 @@ Interactions.Mordeak_Deck_VelvetVoice:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_skill_velvet_voice_name
   description: LocKey#mordeak_skill_velvet_voice_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_VelvetVoice:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_VelvetVoice
   objectActionUI: Interactions.Mordeak_Deck_VelvetVoice
   completionEffects: []
@@ -62,10 +87,10 @@ Interactions.Mordeak_Deck_NegotiableTerms:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_negotiable_terms_name
   description: LocKey#mordeak_skill_negotiable_terms_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_NegotiableTerms:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_NegotiableTerms
   objectActionUI: Interactions.Mordeak_Deck_NegotiableTerms
   completionEffects: []
@@ -87,10 +112,10 @@ Interactions.Mordeak_Deck_CharmOffensive:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_skill_charm_offensive_name
   description: LocKey#mordeak_skill_charm_offensive_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_CharmOffensive:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_CharmOffensive
   objectActionUI: Interactions.Mordeak_Deck_CharmOffensive
   completionEffects: []
@@ -112,10 +137,10 @@ Interactions.Mordeak_Deck_VelvetRopes:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_velvet_ropes_name
   description: LocKey#mordeak_skill_velvet_ropes_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_VelvetRopes:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_VelvetRopes
   objectActionUI: Interactions.Mordeak_Deck_VelvetRopes
   completionEffects: []
@@ -137,10 +162,10 @@ Interactions.Mordeak_Deck_HeartStopper:
   $base: Interactions.MadnessHack
   caption: LocKey#mordeak_skill_heart_stopper_name
   description: LocKey#mordeak_skill_heart_stopper_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_HeartStopper:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_HeartStopper
   objectActionUI: Interactions.Mordeak_Deck_HeartStopper
   completionEffects: []
@@ -162,10 +187,10 @@ Interactions.Mordeak_Deck_DesireMachine:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_desire_machine_name
   description: LocKey#mordeak_skill_desire_machine_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_DesireMachine:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_DesireMachine
   objectActionUI: Interactions.Mordeak_Deck_DesireMachine
   completionEffects: []
@@ -187,10 +212,10 @@ Interactions.Mordeak_Deck_PureJoy:
   $base: Interactions.SystemCollapseHack
   caption: LocKey#mordeak_skill_pure_joy_name
   description: LocKey#mordeak_skill_pure_joy_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_PureJoy:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_PureJoy
   objectActionUI: Interactions.Mordeak_Deck_PureJoy
   completionEffects: []
@@ -212,10 +237,10 @@ Interactions.Mordeak_Deck_NegotiableFate:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_negotiable_fate_name
   description: LocKey#mordeak_skill_negotiable_fate_desc
-  actionIcon: UIIcon.Mordeak_JoyDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_JoyDeckIcon
 
 QuickHack.Mordeak_Deck_NegotiableFate:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_NegotiableFate
   objectActionUI: Interactions.Mordeak_Deck_NegotiableFate
   completionEffects: []
@@ -241,10 +266,10 @@ Interactions.Mordeak_Deck_ScanNetwork:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_scan_network_name
   description: LocKey#mordeak_skill_scan_network_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_ScanNetwork:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_ScanNetwork
   objectActionUI: Interactions.Mordeak_Deck_ScanNetwork
   completionEffects: []
@@ -266,10 +291,10 @@ Interactions.Mordeak_Deck_QuickIntrusion:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_quick_intrusion_name
   description: LocKey#mordeak_skill_quick_intrusion_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_QuickIntrusion:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_QuickIntrusion
   objectActionUI: Interactions.Mordeak_Deck_QuickIntrusion
   completionEffects: []
@@ -288,13 +313,13 @@ QuickHack.Mordeak_Deck_QuickIntrusion:
           value: 2.0
 
 Interactions.Mordeak_Deck_FullSystemDump:
-  $base: Interactions.DisableCyberwareHack
+  $base: Interactions.WeaponMalfunctionHack
   caption: LocKey#mordeak_skill_full_system_dump_name
   description: LocKey#mordeak_skill_full_system_dump_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_FullSystemDump:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_FullSystemDump
   objectActionUI: Interactions.Mordeak_Deck_FullSystemDump
   completionEffects: []
@@ -316,10 +341,10 @@ Interactions.Mordeak_Deck_CascadingQuickhack:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_cascading_quickhack_name
   description: LocKey#mordeak_skill_cascading_quickhack_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_CascadingQuickhack:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_CascadingQuickhack
   objectActionUI: Interactions.Mordeak_Deck_CascadingQuickhack
   completionEffects: []
@@ -341,10 +366,10 @@ Interactions.Mordeak_Deck_NetrunnerMastery:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_netrunner_mastery_name
   description: LocKey#mordeak_skill_netrunner_mastery_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_NetrunnerMastery:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_NetrunnerMastery
   objectActionUI: Interactions.Mordeak_Deck_NetrunnerMastery
   completionEffects: []
@@ -366,10 +391,10 @@ Interactions.Mordeak_Deck_SilentBreach:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_skill_silent_breach_name
   description: LocKey#mordeak_skill_silent_breach_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_SilentBreach:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_SilentBreach
   objectActionUI: Interactions.Mordeak_Deck_SilentBreach
   completionEffects: []
@@ -391,10 +416,10 @@ Interactions.Mordeak_Deck_PhantomTrace:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_skill_phantom_trace_name
   description: LocKey#mordeak_skill_phantom_trace_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_PhantomTrace:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_PhantomTrace
   objectActionUI: Interactions.Mordeak_Deck_PhantomTrace
   completionEffects: []
@@ -416,7 +441,7 @@ Interactions.Mordeak_Deck_MultiQuickhack:
   $base: Interactions.OverheatHack
   caption: LocKey#mordeak_skill_multi_quickhack_name
   description: LocKey#mordeak_skill_multi_quickhack_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_MultiQuickhack:
   $base: QuickHack.OverheatLvl4Hack
@@ -441,10 +466,10 @@ Interactions.Mordeak_Deck_NetworkGhost:
   $base: Interactions.MemoryWipeHack
   caption: LocKey#mordeak_skill_network_ghost_name
   description: LocKey#mordeak_skill_network_ghost_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_NetworkGhost:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_NetworkGhost
   objectActionUI: Interactions.Mordeak_Deck_NetworkGhost
   completionEffects: []
@@ -466,10 +491,10 @@ Interactions.Mordeak_Deck_TotalSystemControl:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_total_system_control_name
   description: LocKey#mordeak_skill_total_system_control_desc
-  actionIcon: UIIcon.Mordeak_NetDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_NetDeckIcon
 
 QuickHack.Mordeak_Deck_TotalSystemControl:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_TotalSystemControl
   objectActionUI: Interactions.Mordeak_Deck_TotalSystemControl
   completionEffects: []
@@ -495,7 +520,7 @@ Interactions.Mordeak_Deck_BlackICE:
   $base: Interactions.OverheatHack
   caption: LocKey#mordeak_skill_black_ice_name
   description: LocKey#mordeak_skill_black_ice_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_BlackICE:
   $base: QuickHack.OverheatLvl4Hack
@@ -520,7 +545,7 @@ Interactions.Mordeak_Deck_ViralAttack:
   $base: Interactions.ContagionHack
   caption: LocKey#mordeak_skill_viral_attack_name
   description: LocKey#mordeak_skill_viral_attack_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_ViralAttack:
   $base: QuickHack.ContagionLvl3Hack
@@ -545,7 +570,7 @@ Interactions.Mordeak_Deck_CorruptionSpread:
   $base: Interactions.WeaponMalfunctionHack
   caption: LocKey#mordeak_skill_corruption_spread_name
   description: LocKey#mordeak_skill_corruption_spread_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_CorruptionSpread:
   $base: QuickHack.OverheatLvl4Hack
@@ -570,7 +595,7 @@ Interactions.Mordeak_Deck_KillerApplication:
   $base: Interactions.SystemCollapseHack
   caption: LocKey#mordeak_skill_killer_application_name
   description: LocKey#mordeak_skill_killer_application_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_KillerApplication:
   $base: QuickHack.OverheatLvl4Hack
@@ -595,7 +620,7 @@ Interactions.Mordeak_Deck_NetrunnerHunt:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_netrunner_hunt_name
   description: LocKey#mordeak_skill_netrunner_hunt_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_NetrunnerHunt:
   $base: QuickHack.OverheatLvl4Hack
@@ -620,10 +645,10 @@ Interactions.Mordeak_Deck_DataTheft:
   $base: Interactions.PingHack
   caption: LocKey#mordeak_skill_data_theft_name
   description: LocKey#mordeak_skill_data_theft_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_DataTheft:
-  $base: QuickHack.PingLvl1Hack
+  $base: QuickHack.PingHack
   actionName: Mordeak_Deck_DataTheft
   objectActionUI: Interactions.Mordeak_Deck_DataTheft
   completionEffects: []
@@ -645,7 +670,7 @@ Interactions.Mordeak_Deck_SuicideRunICE:
   $base: Interactions.SystemCollapseHack
   caption: LocKey#mordeak_skill_suicide_run_ice_name
   description: LocKey#mordeak_skill_suicide_run_ice_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_SuicideRunICE:
   $base: QuickHack.OverheatLvl4Hack
@@ -670,7 +695,7 @@ Interactions.Mordeak_Deck_NetworkFracture:
   $base: Interactions.OverheatHack
   caption: LocKey#mordeak_skill_network_fracture_name
   description: LocKey#mordeak_skill_network_fracture_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_NetworkFracture:
   $base: QuickHack.OverheatLvl4Hack
@@ -695,7 +720,7 @@ Interactions.Mordeak_Deck_TheBlackwall:
   $base: Interactions.SystemCollapseHack
   caption: LocKey#mordeak_skill_the_blackwall_name
   description: LocKey#mordeak_skill_the_blackwall_desc
-  actionIcon: UIIcon.Mordeak_BlackDeck
+  captionIcon: ChoiceCaptionParts.Mordeak_BlackDeckIcon
 
 QuickHack.Mordeak_Deck_TheBlackwall:
   $base: QuickHack.OverheatLvl4Hack

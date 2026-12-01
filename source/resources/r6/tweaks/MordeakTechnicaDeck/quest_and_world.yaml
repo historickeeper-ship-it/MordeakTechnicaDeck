@@ -29,8 +29,8 @@ MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours: 36
 MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 0
 MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.2
 MordeakTechnica.Quest.ValuedCustomer.parcelYaw: 25.0
-MordeakTechnica.Quest.ValuedCustomer.rewardItem: Items.Mordeak_JoyDeck
-MordeakTechnica.Quest.ValuedCustomer.packageItem: Items.Mordeak_JoyDeck_QuestPackage
+MordeakTechnica.Quest.ValuedCustomer.rewardItem: "Items.Mordeak_JoyDeck"
+MordeakTechnica.Quest.ValuedCustomer.packageItem: "Items.Mordeak_JoyDeck_QuestPackage"
 MordeakTechnica.Quest.ValuedCustomer.rewardEddies: 500
 MordeakTechnica.Quest.ValuedCustomer.rewardStreetCredXP: 100
 
@@ -62,7 +62,7 @@ MordeakTechnica.Quest.ValuedCustomer.h10AltPosition2:
 # ==============================================================================
 
 Character.Mordeak_BlackDeck_Target:
-  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_black_quest_target_name
   rarity: NPCRarity.Boss
 
@@ -70,8 +70,8 @@ MordeakTechnica.Quest.BlackDeck.questId: "mordeak_black_deck_quest_01"
 MordeakTechnica.Quest.BlackDeck.displayNameKey: "mordeak_black_quest_name"
 MordeakTechnica.Quest.BlackDeck.triggerQuestSubstring: "q301"
 MordeakTechnica.Quest.BlackDeck.requiredPlayerLevel: 35
-MordeakTechnica.Quest.BlackDeck.targetCharacter: Character.Mordeak_BlackDeck_Target
-MordeakTechnica.Quest.BlackDeck.rewardItem: Items.Mordeak_BlackDeck
+MordeakTechnica.Quest.BlackDeck.targetCharacter: "Character.Mordeak_BlackDeck_Target"
+MordeakTechnica.Quest.BlackDeck.rewardItem: "Items.Mordeak_BlackDeck"
 MordeakTechnica.Quest.BlackDeck.rewardStreetCredXP: 250
 MordeakTechnica.Quest.BlackDeck.accessPointZoneRadius: 140.0
 MordeakTechnica.Quest.BlackDeck.targetSpawnDistance: 85.0
@@ -105,21 +105,21 @@ MordeakTechnica.Quest.BlackDeck.targetPosition:
 # ==============================================================================
 
 Character.Mordeak_NetDeck_NetWatchLead:
-  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_net_quest_lead_name
   rarity: NPCRarity.Elite
 
 Character.Mordeak_NetDeck_NetWatchAgent:
-  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma
+  $base: Character.arasaka_netrunner_netrunner2_yukimura_ma_rare
   displayName: LocKey#mordeak_net_quest_agent_name
   rarity: NPCRarity.Normal
 
 MordeakTechnica.Quest.NetDeck.questId: "mordeak_net_deck_quest_01"
 MordeakTechnica.Quest.NetDeck.displayNameKey: "mordeak_net_quest_name"
 MordeakTechnica.Quest.NetDeck.requiredPlayerLevel: 20
-MordeakTechnica.Quest.NetDeck.leadCharacter: Character.Mordeak_NetDeck_NetWatchLead
-MordeakTechnica.Quest.NetDeck.agentCharacter: Character.Mordeak_NetDeck_NetWatchAgent
-MordeakTechnica.Quest.NetDeck.rewardItem: Items.Mordeak_NetDeck
+MordeakTechnica.Quest.NetDeck.leadCharacter: "Character.Mordeak_NetDeck_NetWatchLead"
+MordeakTechnica.Quest.NetDeck.agentCharacter: "Character.Mordeak_NetDeck_NetWatchAgent"
+MordeakTechnica.Quest.NetDeck.rewardItem: "Items.Mordeak_NetDeck"
 MordeakTechnica.Quest.NetDeck.rewardEddies: 2500
 MordeakTechnica.Quest.NetDeck.rewardStreetCredXP: 200
 MordeakTechnica.Quest.NetDeck.spawnDistance: 85.0

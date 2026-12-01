@@ -903,7 +903,7 @@ Items.Mordeak_BlackDeck_Legendary:
 # ==============================================================================
 
 Items.Mordeak_JoyDeck_MasterCertificate:
-  $base: Items.GenericJunkItem
+  $base: Items.GenericJunkItem1
   displayName: LocKey#mordeak_joy_deck_master_cert_name
   localizedDescription: LocKey#mordeak_joy_deck_master_cert_desc
   quality: Quality.Legendary
@@ -953,7 +953,7 @@ MordeakTechnica.JoyDeck.Upgrades.PureJoy.cooldown: 150.0
 
 MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.requiredTier: 5
 MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.cooldown: 180.0
-MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.rewardItem: Items.Mordeak_JoyDeck_MasterCertificate
+MordeakTechnica.JoyDeck.Upgrades.NegotiableFate.rewardItem: "Items.Mordeak_JoyDeck_MasterCertificate"
 
 MordeakTechnica.NetDeck.AbilityIds:
   - "ScanNetwork"
