@@ -812,20 +812,20 @@ public class BlackDeck extends ScriptableSystem {
   public func GetUpgradeCostMultiplierForCurrentQuality(quality: gamedataQuality) -> Float {
     let currentTier = this.QualityToTier(quality);
     let nextTier = currentTier + 1;
-    let mult = 6.0;
+    let mult = 7.0;
 
     switch nextTier {
       case 2:
-        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier", 3.0);
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier", 3.5);
         break;
       case 3:
-        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier", 4.0);
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier", 4.5);
         break;
       case 4:
-        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier", 5.0);
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier", 5.5);
         break;
       default:
-        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier5.upgradeCostMultiplier", 6.0);
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.BlackDeck.Tiers.Tier5.upgradeCostMultiplier", 7.0);
         break;
     }
 

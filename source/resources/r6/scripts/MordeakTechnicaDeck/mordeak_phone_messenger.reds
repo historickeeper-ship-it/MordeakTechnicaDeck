@@ -1187,13 +1187,13 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     let nextTier = tier + 1;
     let reqLvl = 40;
     let reqCred = 30;
-    let costLabel = "3x";
+    let costLabel = "3.5x";
     if nextTier == 3 {
-      reqLvl = 45; reqCred = 38; costLabel = "4x";
+      reqLvl = 45; reqCred = 38; costLabel = "4.5x";
     } else if nextTier == 4 {
-      reqLvl = 50; reqCred = 45; costLabel = "5x";
+      reqLvl = 50; reqCred = 45; costLabel = "5.5x";
     } else if nextTier == 5 {
-      reqLvl = 55; reqCred = 50; costLabel = "6x";
+      reqLvl = 55; reqCred = 50; costLabel = "7x";
     }
 
     let game = this.GetGameInstance();

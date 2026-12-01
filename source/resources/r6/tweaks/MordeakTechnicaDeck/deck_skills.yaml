@@ -19,7 +19,14 @@ QuickHack.Mordeak_Deck_SweetTalk:
   actionName: Mordeak_Deck_SweetTalk
   objectActionUI: Interactions.Mordeak_Deck_SweetTalk
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 1.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -37,7 +44,14 @@ QuickHack.Mordeak_Deck_VelvetVoice:
   actionName: Mordeak_Deck_VelvetVoice
   objectActionUI: Interactions.Mordeak_Deck_VelvetVoice
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 2.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -55,7 +69,14 @@ QuickHack.Mordeak_Deck_NegotiableTerms:
   actionName: Mordeak_Deck_NegotiableTerms
   objectActionUI: Interactions.Mordeak_Deck_NegotiableTerms
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 2.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -73,7 +94,14 @@ QuickHack.Mordeak_Deck_CharmOffensive:
   actionName: Mordeak_Deck_CharmOffensive
   objectActionUI: Interactions.Mordeak_Deck_CharmOffensive
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -91,7 +119,14 @@ QuickHack.Mordeak_Deck_VelvetRopes:
   actionName: Mordeak_Deck_VelvetRopes
   objectActionUI: Interactions.Mordeak_Deck_VelvetRopes
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -109,7 +144,14 @@ QuickHack.Mordeak_Deck_HeartStopper:
   actionName: Mordeak_Deck_HeartStopper
   objectActionUI: Interactions.Mordeak_Deck_HeartStopper
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 6.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -127,7 +169,14 @@ QuickHack.Mordeak_Deck_DesireMachine:
   actionName: Mordeak_Deck_DesireMachine
   objectActionUI: Interactions.Mordeak_Deck_DesireMachine
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 4.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -145,7 +194,14 @@ QuickHack.Mordeak_Deck_PureJoy:
   actionName: Mordeak_Deck_PureJoy
   objectActionUI: Interactions.Mordeak_Deck_PureJoy
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 7.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -163,7 +219,14 @@ QuickHack.Mordeak_Deck_NegotiableFate:
   actionName: Mordeak_Deck_NegotiableFate
   objectActionUI: Interactions.Mordeak_Deck_NegotiableFate
   completionEffects: []
-  costs: []
+  costs:
+    - $type: gamedataStatPoolCost_Record
+      statPool: BaseStatPools.Memory
+      costMods:
+        - $type: gamedataConstantStatModifier_Record
+          statType: BaseStats.MemoryCost
+          modifierType: Additive
+          value: 10.0
   activationTime:
     - $type: gamedataConstantStatModifier_Record
       statType: BaseStats.QuickHackUpload
@@ -197,7 +260,7 @@ QuickHack.Mordeak_Deck_ScanNetwork:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 1.0
+          value: 2.0
 
 Interactions.Mordeak_Deck_QuickIntrusion:
   $base: Interactions.PingHack
@@ -222,7 +285,7 @@ QuickHack.Mordeak_Deck_QuickIntrusion:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 1.0
+          value: 2.0
 
 Interactions.Mordeak_Deck_FullSystemDump:
   $base: Interactions.DisableCyberwareHack
@@ -247,7 +310,7 @@ QuickHack.Mordeak_Deck_FullSystemDump:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 2.0
+          value: 4.0
 
 Interactions.Mordeak_Deck_CascadingQuickhack:
   $base: Interactions.PingHack
@@ -272,7 +335,7 @@ QuickHack.Mordeak_Deck_CascadingQuickhack:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 2.0
+          value: 3.0
 
 Interactions.Mordeak_Deck_NetrunnerMastery:
   $base: Interactions.PingHack
@@ -297,7 +360,7 @@ QuickHack.Mordeak_Deck_NetrunnerMastery:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 3.0
+          value: 5.0
 
 Interactions.Mordeak_Deck_SilentBreach:
   $base: Interactions.MemoryWipeHack
@@ -322,7 +385,7 @@ QuickHack.Mordeak_Deck_SilentBreach:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 2.0
+          value: 4.0
 
 Interactions.Mordeak_Deck_PhantomTrace:
   $base: Interactions.MemoryWipeHack
@@ -347,7 +410,7 @@ QuickHack.Mordeak_Deck_PhantomTrace:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 3.0
+          value: 6.0
 
 Interactions.Mordeak_Deck_MultiQuickhack:
   $base: Interactions.OverheatHack
@@ -372,7 +435,7 @@ QuickHack.Mordeak_Deck_MultiQuickhack:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 4.0
+          value: 7.0
 
 Interactions.Mordeak_Deck_NetworkGhost:
   $base: Interactions.MemoryWipeHack
@@ -397,7 +460,7 @@ QuickHack.Mordeak_Deck_NetworkGhost:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 5.0
+          value: 8.0
 
 Interactions.Mordeak_Deck_TotalSystemControl:
   $base: Interactions.PingHack
@@ -422,7 +485,7 @@ QuickHack.Mordeak_Deck_TotalSystemControl:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 6.0
+          value: 10.0
 
 # ==============================================================================
 # BLACK DECK UI & QUICKHACK ACTIONS (9 Tier-Unlocked Rogue AI Skills)
@@ -451,7 +514,7 @@ QuickHack.Mordeak_Deck_BlackICE:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 2.0
+          value: 4.0
 
 Interactions.Mordeak_Deck_ViralAttack:
   $base: Interactions.ContagionHack
@@ -476,7 +539,7 @@ QuickHack.Mordeak_Deck_ViralAttack:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 3.0
+          value: 5.0
 
 Interactions.Mordeak_Deck_CorruptionSpread:
   $base: Interactions.WeaponMalfunctionHack
@@ -501,7 +564,7 @@ QuickHack.Mordeak_Deck_CorruptionSpread:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 4.0
+          value: 6.0
 
 Interactions.Mordeak_Deck_KillerApplication:
   $base: Interactions.SystemCollapseHack
@@ -510,7 +573,7 @@ Interactions.Mordeak_Deck_KillerApplication:
   actionIcon: UIIcon.Mordeak_BlackDeck
 
 QuickHack.Mordeak_Deck_KillerApplication:
-  $base: QuickHack.SystemCollapseLvl4Hack
+  $base: QuickHack.OverheatLvl4Hack
   actionName: Mordeak_Deck_KillerApplication
   objectActionUI: Interactions.Mordeak_Deck_KillerApplication
   completionEffects: []
@@ -526,7 +589,7 @@ QuickHack.Mordeak_Deck_KillerApplication:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 5.0
+          value: 8.0
 
 Interactions.Mordeak_Deck_NetrunnerHunt:
   $base: Interactions.PingHack
@@ -551,7 +614,7 @@ QuickHack.Mordeak_Deck_NetrunnerHunt:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 4.0
+          value: 7.0
 
 Interactions.Mordeak_Deck_DataTheft:
   $base: Interactions.PingHack
@@ -576,7 +639,7 @@ QuickHack.Mordeak_Deck_DataTheft:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 3.0
+          value: 5.0
 
 Interactions.Mordeak_Deck_SuicideRunICE:
   $base: Interactions.SystemCollapseHack
@@ -585,7 +648,7 @@ Interactions.Mordeak_Deck_SuicideRunICE:
   actionIcon: UIIcon.Mordeak_BlackDeck
 
 QuickHack.Mordeak_Deck_SuicideRunICE:
-  $base: QuickHack.SystemCollapseLvl4Hack
+  $base: QuickHack.OverheatLvl4Hack
   actionName: Mordeak_Deck_SuicideRunICE
   objectActionUI: Interactions.Mordeak_Deck_SuicideRunICE
   completionEffects: []
@@ -601,7 +664,7 @@ QuickHack.Mordeak_Deck_SuicideRunICE:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 6.0
+          value: 10.0
 
 Interactions.Mordeak_Deck_NetworkFracture:
   $base: Interactions.OverheatHack
@@ -626,7 +689,7 @@ QuickHack.Mordeak_Deck_NetworkFracture:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 7.0
+          value: 11.0
 
 Interactions.Mordeak_Deck_TheBlackwall:
   $base: Interactions.SystemCollapseHack
@@ -635,7 +698,7 @@ Interactions.Mordeak_Deck_TheBlackwall:
   actionIcon: UIIcon.Mordeak_BlackDeck
 
 QuickHack.Mordeak_Deck_TheBlackwall:
-  $base: QuickHack.SystemCollapseLvl4Hack
+  $base: QuickHack.OverheatLvl4Hack
   actionName: Mordeak_Deck_TheBlackwall
   objectActionUI: Interactions.Mordeak_Deck_TheBlackwall
   completionEffects: []
@@ -651,4 +714,4 @@ QuickHack.Mordeak_Deck_TheBlackwall:
         - $type: gamedataConstantStatModifier_Record
           statType: BaseStats.MemoryCost
           modifierType: Additive
-          value: 8.0
+          value: 14.0

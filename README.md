@@ -35,35 +35,35 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 | **Tier 5** | **Negotiable Fate** | Temporarily raises all 5 Attributes to `20` for 60s (unlocking every attribute dialogue check) and calms up to 12 nearby hostiles within 20m. |
 
 ### 2. Net Deck (`Items.Mordeak_NetDeck`)
-*Playstyle: Precision Netrunning, Stealth Breach & Network Control (consumes RAM).*
+*Playstyle: Precision Netrunning, Stealth Breach & Network Control (consumes RAM; ripperdoc upgrades carry **2.0x–4.25x** component costs).*
 
 | Deck Tier | Skill | RAM | Effect |
 | --- | --- | --- | --- |
-| **Tier 1** | **Scan Network** | 1 | Pings up to 24 NPCs and 24 devices within 25m through walls. |
-| **Tier 1** | **Quick Intrusion** | 1 | `+4 Intelligence` and `+2.0/s` in-combat RAM regeneration for 30s. |
-| **Tier 2** | **Full System Dump** | 2 | Extracts `350` Eddies + 2 Epic quickhack components and disables target (Memory Wipe / Device Off). |
-| **Tier 2** | **Cascading Quickhack** | 2 | `-2` RAM cost reduction and `+2.0/s` RAM regeneration for 60s. |
-| **Tier 3** | **Netrunner Mastery** | 3 | `+6` Max RAM, `+5 Intelligence`, and `+2.5/s` combat RAM regeneration for 60s. |
-| **Tier 3** | **Silent Breach** | 2 | Clears active trace on V, `0.25x` visibility for 30s, and silently disables target device or wipes NPC memory. |
-| **Tier 4** | **Phantom Trace** | 3 | Wipes trace on V, drops up to 20 enemies in 25m out of combat, and lowers visibility for 60s. |
-| **Tier 4** | **Multi-Quickhack** | 4 | Uploads `Overheat` + `Weapon Glitch` + `Cripple Movement` to target NPC and refunds `2` RAM. |
-| **Tier 5** | **Network Ghost** | 5 | Clears trace, powers off up to 30 devices in 25m, and grants `0.05x` visibility for 45s. |
-| **Tier 5** | **Total System Control** | 6 | Converts nearby turrets/cameras (`SensorDevice`) in 20m to friendly, powers off hazards, and grants `+10` Max RAM + `-3` RAM cost for 60s. |
+| **Tier 1** | **Scan Network** | 2 | Pings up to 24 NPCs and 24 devices within 20m through walls. |
+| **Tier 1** | **Quick Intrusion** | 2 | `+3 Intelligence` and `+1.0/s` in-combat RAM regeneration for 25s. |
+| **Tier 2** | **Full System Dump** | 4 | Extracts `350` Eddies + 2 Epic quickhack components and disables target (Memory Wipe / Device Off). |
+| **Tier 2** | **Cascading Quickhack** | 3 | `+15%` quickhack upload speed and `+1.0/s` RAM regeneration for 45s. |
+| **Tier 3** | **Netrunner Mastery** | 5 | `+4` Max RAM, `+3 Intelligence`, and `+1.5/s` combat RAM regeneration for 45s. |
+| **Tier 3** | **Silent Breach** | 4 | Clears active trace on V, `0.35x` visibility for 20s, and silently disables target device or wipes NPC memory. |
+| **Tier 4** | **Phantom Trace** | 6 | Wipes trace on V, drops up to 10 enemies in 18m out of combat, and lowers visibility for 35s. |
+| **Tier 4** | **Multi-Quickhack** | 7 | Uploads `Overheat` + `Weapon Glitch` + `Cripple Movement` to target NPC. |
+| **Tier 5** | **Network Ghost** | 8 | Clears trace, powers off up to 20 devices in 20m, and grants `0.15x` visibility for 30s. |
+| **Tier 5** | **Total System Control** | 10 | Converts nearby turrets/cameras (`SensorDevice`) in 16m to friendly, powers off hazards, and grants `+6` Max RAM + `+20%` upload speed for 45s. |
 
 ### 3. Black Deck (`Items.Mordeak_BlackDeck`)
-*Playstyle: Rogue AI, Black ICE & Network Warfare (high-danger abilities inflict non-lethal neural HP backlash). To prevent early-game power spikes, Black Deck upgrades carry **3x–6x crafting component costs** and strict **Level + Street Cred** gates at ripperdocs (bypassed in Creative mode).*
+*Playstyle: Rogue AI, Black ICE & Network Warfare (high-danger abilities inflict non-lethal neural HP backlash). To prevent early-game power spikes, Black Deck upgrades carry **3.5x–7.0x crafting component costs** and strict **Level + Street Cred** gates at ripperdocs (bypassed in Creative mode).*
 
 | Deck Tier | Upgrade Gate (Cost Mult) | Skill | Danger | Effect |
 | --- | --- | --- | --- | --- |
 | **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Black ICE** | 2 | Deploys `Overload` + `Overheat` on target NPC (or powers off device) and grants `+4 Intelligence` for 15s. |
 | **Tier 1** | Lv. 35 / Cred 20 (Quest Loot) | **Viral Attack** | 3 | Injects `Contagion` on target and spreads to up to 6 hostiles within 15m (`5%` HP backlash). |
-| **Tier 2** | Lv. 40 / Cred 30 (**3x** Components) | **Corruption Spread** | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
-| **Tier 2** | Lv. 40 / Cred 30 (**3x** Components) | **Killer Application** | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
-| **Tier 3** | Lv. 45 / Cred 38 (**4x** Components) | **Netrunner Hunt** | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
-| **Tier 3** | Lv. 45 / Cred 38 (**4x** Components) | **Data Theft** | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
-| **Tier 4** | Lv. 50 / Cred 45 (**5x** Components) | **Suicide Run ICE** | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
-| **Tier 4** | Lv. 50 / Cred 45 (**5x** Components) | **Network Fracture** | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
-| **Tier 5** | Lv. 55 / Cred 50 (**6x** Components) | **THE BLACKWALL** | 10 | Unleashes `BlackwallHack` + `Overload` across up to 15 hostiles in 35m, shuts down all devices, grants `+12` Max RAM / `+8 Int` / `+4/s` RAM regen for 60s, and permanently marks `mordeak_blackwall_liberated = 1` (`20%` HP backlash). |
+| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Corruption Spread** | 4 | Blinds & weapon-glitches up to 10 hostiles and powers off up to 24 devices within 20m. |
+| **Tier 2** | Lv. 40 / Cred 30 (**3.5x** Components) | **Killer Application** | 5 | Applies `Cyberware Malfunction` + `Overload` (+ `System Collapse` on non-bosses), or powers off target device. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Netrunner Hunt** | 4 | Pings 40m radius, strikes up to 6 hostiles with `Overload` + `Overheat`, and grants `+4/s` combat RAM regen + `+5 Int` for 60s. |
+| **Tier 3** | Lv. 45 / Cred 38 (**4.5x** Components) | **Data Theft** | 3 | Siphons `500–2500` Eddies (scaled by nearby hostiles & devices in 20m) + 1 Legendary quickhack component. |
+| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Suicide Run ICE** | 6 | Unleashes `Overload` + `Overheat` + `System Collapse` on target non-boss (`15%` HP backlash). |
+| **Tier 4** | Lv. 50 / Cred 45 (**5.5x** Components) | **Network Fracture** | 7 | Shuts down up to 32 devices and hits up to 12 hostiles in 30m with `Overload`, `Blind`, and `Cripple Movement` (`10%` HP backlash). |
+| **Tier 5** | Lv. 55 / Cred 50 (**7.0x** Components) | **THE BLACKWALL** | 10 | Unleashes `BlackwallHack` + `Overload` across up to 15 hostiles in 35m, shuts down all devices, grants `+12` Max RAM / `+8 Int` / `+4/s` RAM regen for 60s, and permanently marks `mordeak_blackwall_liberated = 1` (`20%` HP backlash). |
 
 ---
 
@@ -71,22 +71,22 @@ Each deck starts at **Tier 1 (Common)** and upgrades through **Tier 2 (Uncommon)
 
 > *Not ready to part with your favorite stock chrome, valued customer? Every Mordeak Technica quickhack is **fully plug-and-play with any default or vanilla cyberdeck** — slip our Joyware programs straight into the deck you already wear and let the velvet do the talking.*
 
-Every custom quickhack is available across **4 tiers** (**Tier 2 Uncommon**, **Tier 3 Rare**, **Tier 4 Epic**, and **Tier 5 Legendary**) with faster upload times, stronger scaled effects, and tiered pricing (`1,500–4,000` Eddies at Tier 2 up to `9,000–22,500` Eddies at Tier 5). Sold individually at **6 Netrunner/Tech vendors** (**Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** — unlocking T3 at Lv.20, T4 at Lv.30, T5 at Lv.40) and awarded through quest progression.
+Every custom quickhack is available across **4 tiers** (**Tier 2 Uncommon**, **Tier 3 Rare**, **Tier 4 Epic**, and **Tier 5 Legendary**) — with abilities unlocking progressively at each tier, faster upload times, and tiered pricing (`1,500–4,000` Eddies at Tier 2 up to `9,000–22,500` Eddies at Tier 5). Sold individually at **6 Netrunner/Tech vendors** (**Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** — unlocking T3 at Lv.20, T4 at Lv.30, T5 at Lv.40) and awarded through quest progression. RAM costs are hard-floored so quickhacks never go negative or grant RAM.
 
-| Quickhack | Category | Base Price (T2 → T5) | RAM | Effect & Synergy (Scales Across T2–T5) |
+| Quickhack | Category | Base Price (T2 → T5) | RAM (T2 → T5) | Tier-Unlocked Progression (T2 → T3 → T4 → T5) |
 | --- | --- | --- | --- | --- |
-| **Phantom Pulse** | Covert | 1,500 → 9,000 | 1 | Auditory panic distraction (`Blind` + combat drop). **NeverLock**: spreads to 3–9 enemies in 8–16m. |
-| **Skim Ledger** | Covert | 2,000 → 12,000 | 2 | Silently siphons `25%–55%` of target's scaled Eddies without alert. **Velvet Touch**: `+50%` payout. Sets up **Chrome Tax** combo. |
-| **Siphon Charge** | Combat | 2,000 → 12,000 | 2 | Glitches weapon, drains stamina, restores `2–5` RAM & `12%–25%` HP. **RawDog**: scaled Body melee boost. |
-| **Dead-Zone Ping** | Covert | 2,200 → 13,000 | 2 | Pings NPCs & devices within `24–48m` and masks V (`0.15x` visibility, `8–16s`). **NeverLock**: `1.5x` range. |
-| **Black-Market Spoof** | Utility | 2,200 → 13,000 | 3 | Tags non-boss target as stolen Arasaka tech (`Madness`, +`Overheat` at T5). **SmoothSkin**: `0.15x` visibility (`12–26s`). |
-| **Dollhouse Loop** | Control | 2,500 → 14,500 | 3 | `Memory Wipe` + `Blind` + `Cripple Movement` (+`Weapon Glitch` at T4+). **NeverLock**: stealth cloak & Cool boost (`10–25s`). |
-| **Chrome Tax** | Utility | 2,800 → 16,000 | 3 | `Cyberware Malfunction` + `Cripple Movement` + `1–4` tier-matched crafting components. **Skim Ledger Combo**: doubles components & awards scaled Eddies. |
-| **Friction Burn** | Combat | 3,000 → 17,000 | 4 | Thermal + Chemical DoT (`Overheat` + `Poisoned`) + `Weapon Glitch` (+`Overload` at T4+). **RawDog**: `+100%` Thermal & Chemical resistance (`6–12s`). |
-| **Bad Batch** | Combat | 3,200 → 18,000 | 4 | Spreads `Blind`, `Weapon Glitch`, and `Contagion` within `5–10m` (`4–10` targets). **SmoothSkin / RawDog**: `+25%` speed & stamina restore per target. |
-| **Velvet Locking** | Control | 3,400 → 19,000 | 4 | Non-lethal freeze (`Cripple Movement` + `Memory Wipe`, +`Cyberware Malfunction` at T4+). **Velvet Touch**: adds `Blind` & `0.20x` visibility (`8–16s`). |
-| **Alibi Spoof** | Covert | 3,800 → 21,000 | 5 | Halts active netrunner trace, resets enemies in `30–65m` to `Relaxed` + `Memory Wipe`. **NeverLock**: pings nearby enemies. |
-| **Blackout Tab** | Control | 4,000 → 22,500 | 6 | Non-lethal memory-wiped knockout (`Unconscious`, excludes bosses; clears trace at T5). **Velvet Touch**: `0.35x` visibility (`10–25s`). |
+| **Phantom Pulse** | Covert | 1,500 → 9,000 | 2 / 3 / 5 / 7 | **T2**: `Blind` → **T3**: +drops alert (`Relaxed`) → **T4**: **NeverLock** spreads to 2 (6m) → **T5**: spreads to 3 (9m). |
+| **Skim Ledger** | Covert | 2,000 → 12,000 | 2 / 4 / 6 / 8 | Once per NPC: **T2**: `10%` Eddies → **T3**: `15%` + Chrome Tax combo mark → **T4**: `20%` + calms target → **T5**: `25%` (+25% **Velvet Touch**). |
+| **Siphon Charge** | Combat | 2,000 → 12,000 | 3 / 5 / 7 / 9 | **T2**: Stamina drain & restore (no RAM gain) → **T3**: +`Weapon Glitch` → **T4**: +`8%` HP → **T5**: +`12%` HP & **RawDog** (+2 Body). |
+| **Dead-Zone Ping** | Covert | 2,200 → 13,000 | 2 / 4 / 6 / 8 | **T2**: `16m` ping → **T3**: `22m` + 5s stealth (`0.55x`) → **T4**: `28m` + 7s (`0.40x`) → **T5**: `34m` (`1.25x` **NeverLock**) + 9s (`0.30x`). |
+| **Black-Market Spoof** | Utility | 2,200 → 13,000 | 4 / 7 / 12 / 16 | Non-boss: **T2**: `Weapon Glitch` + `Blind` → **T3**: +`Cyberware Malfunction` → **T4**: +`Madness` → **T5**: +**SmoothSkin** 10s stealth. |
+| **Dollhouse Loop** | Control | 2,500 → 14,500 | 3 / 5 / 8 / 11 | **T2**: `Blind` → **T3**: +`Memory Wipe` → **T4**: +`Cripple Movement` → **T5**: +drops alert & **NeverLock** 10s cloak (+2 Cool). |
+| **Chrome Tax** | Utility | 2,800 → 16,000 | 3 / 5 / 7 / 9 | **T2**: `Cyberware Malfunction` → **T3**: +1 Rare comp (once/NPC) → **T4**: +`Cripple` & 1 Epic comp → **T5**: +1 Legendary comp & Skim Ledger combo (`+1` comp + `150` Eddies). |
+| **Friction Burn** | Combat | 3,000 → 17,000 | 4 / 6 / 9 / 12 | **T2**: `Overheat` → **T3**: +`Poisoned` → **T4**: +`Weapon Glitch` → **T5**: +**RawDog** 8s (+50% Thermal & Chemical resist). |
+| **Bad Batch** | Combat | 3,200 → 18,000 | 5 / 8 / 11 / 14 | **T2**: `Contagion` (primary) → **T3**: spreads to 2 (4m) → **T4**: +`Blind` (3 nearby, 5.5m) → **T5**: +`Weapon Glitch` (4 nearby, 7m) & **SmoothSkin/RawDog** speed. |
+| **Velvet Locking** | Control | 3,400 → 19,000 | 3 / 5 / 7 / 10 | **T2**: `Cripple Movement` → **T3**: +`Memory Wipe` → **T4**: +`Cyberware Malfunction` → **T5**: +**Velvet Touch** `Blind` & 8s stealth. |
+| **Alibi Spoof** | Covert | 3,800 → 21,000 | 4 / 7 / 11 / 15 | **T2**: 6s stealth (`0.40x`) → **T3**: +halts active trace → **T4**: +resets up to 5 enemies (14m) → **T5**: resets up to 8 (20m) + **NeverLock** ping. |
+| **Blackout Tab** | Control | 4,000 → 22,500 | 5 / 8 / 14 / 18 | Non-boss: **T2**: `Memory Wipe` + `Blind` → **T3**: +`Cripple Movement` → **T4**: +non-lethal `Unconscious` KO → **T5**: +clears trace & **Velvet Touch** 10s stealth. |
 
 - **Collection Milestones**: Acquiring your first Mordeak quickhack grants `+75` Street Cred XP; collecting all 12 (at any tier) grants `+500` Street Cred XP.
 

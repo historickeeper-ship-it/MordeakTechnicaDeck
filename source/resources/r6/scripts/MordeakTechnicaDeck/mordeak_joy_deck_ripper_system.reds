@@ -1088,16 +1088,71 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     return this.m_negotiableAffectionTracker;
   }
 
+  public func GetUpgradeCostMultiplierForCurrentQuality(quality: gamedataQuality) -> Float {
+    let nextTier = this.QualityToTier(quality) + 1;
+    let mult = 3.25;
+
+    switch nextTier {
+      case 2:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.JoyDeck.Tiers.Tier2.upgradeCostMultiplier", 1.75);
+        break;
+      case 3:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.JoyDeck.Tiers.Tier3.upgradeCostMultiplier", 2.25);
+        break;
+      case 4:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.JoyDeck.Tiers.Tier4.upgradeCostMultiplier", 2.75);
+        break;
+      default:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.JoyDeck.Tiers.Tier5.upgradeCostMultiplier", 3.25);
+        break;
+    }
+
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) {
+      if !settings.enforceRequirements {
+        return 1.0;
+      }
+      mult = mult * settings.costMultiplier;
+    }
+
+    return mult > 1.0 ? mult : 1.0;
+  }
+
   public func GetUpgradeTiers() -> array<ref<JoyDeckUpgradeTier>> {
     return this.m_upgradeTiers;
   }
 }
 
 // ==============================================================================
-// CRAFTING / RIPPERDOC UPGRADE GATE FOR JOY DECK
+// CRAFTING / RIPPERDOC UPGRADE GATE & COST MULTIPLIER FOR JOY DECK
 // Joy Deck MUST be upgraded at a ripperdoc, gated by Negotiable Affection
 // Bed Cred levels (T2: 2, T3: 4, T4: 7, T5: 10) unless bypassed in DVRCF settings.
 // ==============================================================================
+
+@wrapMethod(CraftingSystem)
+public final const func GetItemFinalUpgradeCost(itemData: wref<gameItemData>) -> array<IngredientData> {
+  let ingredients = wrappedMethod(itemData);
+  if !IsDefined(itemData) || !itemData.HasTag(n"JoyDeck") {
+    return ingredients;
+  }
+
+  let joyRipper = JoyDeckRipperSystem.Get(this.GetGameInstance());
+  if !IsDefined(joyRipper) {
+    return ingredients;
+  }
+
+  let mult = joyRipper.GetUpgradeCostMultiplierForCurrentQuality(RPGManager.GetItemDataQuality(itemData));
+  if mult <= 1.0 {
+    return ingredients;
+  }
+
+  let i = 0;
+  while i < ArraySize(ingredients) {
+    ingredients[i].quantity = CeilF(Cast<Float>(ingredients[i].quantity) * mult);
+    i += 1;
+  }
+  return ingredients;
+}
 
 @wrapMethod(CraftingSystem)
 public final const func CanItemBeUpgraded(itemData: wref<gameItemData>) -> Bool {

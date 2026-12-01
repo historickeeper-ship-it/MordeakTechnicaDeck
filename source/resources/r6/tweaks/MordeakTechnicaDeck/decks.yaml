@@ -14,43 +14,43 @@ Price.Mordeak_JoyDeck:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 8000.0
+  value: 12000.0
 
 Price.Mordeak_NetDeck:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 10000.0
+  value: 18000.0
 
 Price.Mordeak_BlackDeck:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 25000.0
+  value: 35000.0
 
 Price.Mordeak_BlackDeck_Tier2:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 45000.0
+  value: 60000.0
 
 Price.Mordeak_BlackDeck_Tier3:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 75000.0
+  value: 100000.0
 
 Price.Mordeak_BlackDeck_Tier4:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 120000.0
+  value: 160000.0
 
 Price.Mordeak_BlackDeck_Tier5:
   $type: gamedataConstantStatModifier_Record
   statType: BaseStats.Price
   modifierType: Additive
-  value: 200000.0
+  value: 260000.0
 
 # ==============================================================================
 # CYBERDECK UI ICON RECORDS (Linked to mordeaktechnicadeck_icons.inkatlas)
@@ -999,22 +999,33 @@ MordeakTechnica.BlackDeck.Upgrades.SuicideRunICE.requiredTier: 4
 MordeakTechnica.BlackDeck.Upgrades.NetworkFracture.requiredTier: 4
 MordeakTechnica.BlackDeck.Upgrades.TheBlackwall.requiredTier: 5
 
+# Joy Deck & Net Deck Ripperdoc Upgrade Component Cost Multipliers
+MordeakTechnica.JoyDeck.Tiers.Tier2.upgradeCostMultiplier: 1.75
+MordeakTechnica.JoyDeck.Tiers.Tier3.upgradeCostMultiplier: 2.25
+MordeakTechnica.JoyDeck.Tiers.Tier4.upgradeCostMultiplier: 2.75
+MordeakTechnica.JoyDeck.Tiers.Tier5.upgradeCostMultiplier: 3.25
+
+MordeakTechnica.NetDeck.Tiers.Tier2.upgradeCostMultiplier: 2.0
+MordeakTechnica.NetDeck.Tiers.Tier3.upgradeCostMultiplier: 2.75
+MordeakTechnica.NetDeck.Tiers.Tier4.upgradeCostMultiplier: 3.5
+MordeakTechnica.NetDeck.Tiers.Tier5.upgradeCostMultiplier: 4.25
+
 # High Endgame Black Deck Upgrade Gates & Component Cost Multipliers
 MordeakTechnica.BlackDeck.Tiers.Tier1.requiredPlayerLevel: 35
 MordeakTechnica.BlackDeck.Tiers.Tier1.requiredStreetCred: 20
 
 MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel: 40
 MordeakTechnica.BlackDeck.Tiers.Tier2.requiredStreetCred: 30
-MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier: 3.0
+MordeakTechnica.BlackDeck.Tiers.Tier2.upgradeCostMultiplier: 3.5
 
 MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel: 45
 MordeakTechnica.BlackDeck.Tiers.Tier3.requiredStreetCred: 38
-MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier: 4.0
+MordeakTechnica.BlackDeck.Tiers.Tier3.upgradeCostMultiplier: 4.5
 
 MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel: 50
 MordeakTechnica.BlackDeck.Tiers.Tier4.requiredStreetCred: 45
-MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier: 5.0
+MordeakTechnica.BlackDeck.Tiers.Tier4.upgradeCostMultiplier: 5.5
 
 MordeakTechnica.BlackDeck.Tiers.Tier5.requiredPlayerLevel: 55
 MordeakTechnica.BlackDeck.Tiers.Tier5.requiredStreetCred: 50
-MordeakTechnica.BlackDeck.Tiers.Tier5.upgradeCostMultiplier: 6.0
+MordeakTechnica.BlackDeck.Tiers.Tier5.upgradeCostMultiplier: 7.0

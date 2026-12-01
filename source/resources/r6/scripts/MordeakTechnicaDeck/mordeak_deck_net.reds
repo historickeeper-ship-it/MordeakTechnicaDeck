@@ -90,14 +90,14 @@ public class NetDeck extends ScriptableSystem {
     this.RegisterAbility(
       "ScanNetwork",
       "Scan Network",
-      "Pings and reveals all NPCs and devices within 25m through walls.",
-      1, 1.0, 5.0, false
+      "Pings and reveals NPCs and devices within 20m through walls.",
+      1, 2.0, 8.0, false
     );
     this.RegisterAbility(
       "QuickIntrusion",
       "Quick Intrusion",
-      "Boosts Intelligence (+4) and in-combat RAM regeneration (+2.0/s) for 30s.",
-      1, 1.0, 15.0, false
+      "Boosts Intelligence (+3) and in-combat RAM regeneration (+1.0/s) for 25s.",
+      1, 2.0, 20.0, false
     );
 
     // Tier 2 (Uncommon): System Breach
@@ -105,55 +105,55 @@ public class NetDeck extends ScriptableSystem {
       "FullSystemDump",
       "Full System Dump",
       "Extracts eddies & quickhack components from target and takes it offline (Memory Wipe / Device Off).",
-      2, 2.0, 30.0, true
+      2, 4.0, 35.0, true
     );
     this.RegisterAbility(
       "CascadingQuickhack",
       "Cascading Quickhack",
-      "Reduces quickhack RAM cost (-2) and boosts RAM regeneration for 60s.",
-      2, 2.0, 45.0, false
+      "Boosts quickhack upload speed (+15%) and RAM regeneration (+1.0/s) for 45s.",
+      2, 3.0, 45.0, false
     );
 
     // Tier 3 (Rare): Professional Netrunning
     this.RegisterAbility(
       "NetrunnerMastery",
       "Netrunner Mastery",
-      "Grants +6 Max RAM, +5 Intelligence, and +2.5/s combat RAM regen for 60s.",
-      3, 3.0, 60.0, false
+      "Grants +4 Max RAM, +3 Intelligence, and +1.5/s combat RAM regen for 45s.",
+      3, 5.0, 60.0, false
     );
     this.RegisterAbility(
       "SilentBreach",
       "Silent Breach",
-      "Clears active trace on V, reduces visibility (0.25x for 30s), and silently disables target device or wipes NPC memory.",
-      3, 2.0, 40.0, false
+      "Clears active trace on V, reduces visibility (0.35x for 20s), and silently disables target device or wipes NPC memory.",
+      3, 4.0, 45.0, false
     );
 
     // Tier 4 (Epic): Elite Hacking
     this.RegisterAbility(
       "PhantomTrace",
       "Phantom Trace",
-      "Wipes active trace on V, drops all enemies within 25m out of combat, and lowers visibility for 60s.",
-      4, 3.0, 90.0, false
+      "Wipes active trace on V, resets up to 10 nearby enemies in 18m out of combat, and lowers visibility for 35s.",
+      4, 6.0, 90.0, false
     );
     this.RegisterAbility(
       "MultiQuickhack",
       "Multi-Quickhack",
-      "Uploads a triple payload (Overheat + Weapon Glitch + Cripple Movement) to target NPC and refunds 2 RAM.",
-      4, 4.0, 120.0, true
+      "Uploads a triple payload (Overheat + Weapon Glitch + Cripple Movement) to target NPC.",
+      4, 7.0, 120.0, true
     );
 
     // Tier 5 (Legendary): Netrunner Mastery
     this.RegisterAbility(
       "NetworkGhost",
       "Network Ghost",
-      "Shuts down all devices/cameras within 25m, clears traces, and grants near-total stealth (0.05x visibility) for 45s.",
-      5, 5.0, 150.0, false
+      "Shuts down up to 20 devices/cameras within 20m, clears traces, and grants stealth (0.15x visibility) for 30s.",
+      5, 8.0, 150.0, false
     );
     this.RegisterAbility(
       "TotalSystemControl",
       "Total System Control",
-      "Takes over devices & turrets within 20m (turns sensors friendly / powers off hazards) and grants +10 Max RAM for 60s.",
-      5, 6.0, 180.0, false
+      "Overrides sensors & hazards within 16m and grants +6 Max RAM and +20% upload speed for 45s.",
+      5, 10.0, 180.0, false
     );
   }
 
@@ -347,22 +347,22 @@ public class NetDeck extends ScriptableSystem {
     return true;
   }
 
-  // 4. CASCADING QUICKHACK: -2 RAM cost reduction + faster RAM regen for 60s
+  // 4. CASCADING QUICKHACK: Faster upload speed + RAM regen for 45s (never reduces cost below 1 / never gives RAM)
   private func ExecuteCascadingQuickhack(player: wref<PlayerPuppet>) -> Bool {
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 2.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 2.0));
-    this.ApplyTimedStatModifiers(player, mods, 60.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.QuickHackUploadTimeDecrease, gameStatModifierType.Additive, 15.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 1.0));
+    this.ApplyTimedStatModifiers(player, mods, 45.0);
     return true;
   }
 
-  // 5. NETRUNNER MASTERY: +6 Max RAM, +5 Intelligence, +2.5/s combat RAM regen for 60s
+  // 5. NETRUNNER MASTERY: +4 Max RAM, +3 Intelligence, +1.5/s combat RAM regen for 45s
   private func ExecuteNetrunnerMastery(player: wref<PlayerPuppet>) -> Bool {
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 6.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 5.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 2.5));
-    this.ApplyTimedStatModifiers(player, mods, 60.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 4.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Intelligence, gameStatModifierType.Additive, 3.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryRegenRate, gameStatModifierType.Additive, 1.5));
+    this.ApplyTimedStatModifiers(player, mods, 45.0);
     return true;
   }
 
@@ -371,8 +371,8 @@ public class NetDeck extends ScriptableSystem {
     StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
 
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.25));
-    this.ApplyTimedStatModifiers(player, mods, 30.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.35));
+    this.ApplyTimedStatModifiers(player, mods, 20.0);
 
     let npc = target as NPCPuppet;
     if IsDefined(npc) && ScriptedPuppet.IsAlive(npc) {
@@ -388,11 +388,11 @@ public class NetDeck extends ScriptableSystem {
     return true;
   }
 
-  // 7. PHANTOM TRACE: Clears active trace, resets nearby enemy alerts, stealth buff for 60s
+  // 7. PHANTOM TRACE: Clears active trace, resets nearby enemy alerts, stealth buff for 35s
   private func ExecutePhantomTrace(player: wref<PlayerPuppet>) -> Bool {
     StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
 
-    let npcs = this.GetNearbyNPCs(player, 25.0, 20);
+    let npcs = this.GetNearbyNPCs(player, 18.0, 10);
     let i = 0;
     while i < ArraySize(npcs) {
       if !npcs[i].IsBoss() {
@@ -403,13 +403,12 @@ public class NetDeck extends ScriptableSystem {
     }
 
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.20));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 2.0));
-    this.ApplyTimedStatModifiers(player, mods, 60.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.30));
+    this.ApplyTimedStatModifiers(player, mods, 35.0);
     return true;
   }
 
-  // 8. MULTI-QUICKHACK: Uploads 3 quickhacks onto target NPC + refunds 2 RAM
+  // 8. MULTI-QUICKHACK: Uploads 3 quickhacks onto target NPC (no RAM refund)
   private func ExecuteMultiQuickhack(target: wref<GameObject>, player: wref<PlayerPuppet>) -> Bool {
     let npc = target as NPCPuppet;
     if !IsDefined(npc) || !ScriptedPuppet.IsAlive(npc) {
@@ -420,17 +419,14 @@ public class NetDeck extends ScriptableSystem {
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Overheat");
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.WeaponMalfunction");
     StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.LocomotionMalfunction");
-
-    // Partial RAM refund (20%+ efficiency)
-    this.ModifyPlayerRam(player, 2.0);
     return true;
   }
 
-  // 9. NETWORK GHOST: Disables all devices in 25m, clears traces, near-invisible for 45s
+  // 9. NETWORK GHOST: Disables devices in 20m, clears traces, stealth for 30s
   private func ExecuteNetworkGhost(player: wref<PlayerPuppet>) -> Bool {
     StatusEffectHelper.RemoveStatusEffect(player, t"BaseStatusEffect.Revealed");
 
-    let devices = this.GetNearbyDevices(player, 25.0, 30);
+    let devices = this.GetNearbyDevices(player, 20.0, 20);
     let i = 0;
     while i < ArraySize(devices) {
       this.DisableDevice(devices[i]);
@@ -438,12 +434,12 @@ public class NetDeck extends ScriptableSystem {
     }
 
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.05));
-    this.ApplyTimedStatModifiers(player, mods, 45.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Visibility, gameStatModifierType.Multiplier, 0.15));
+    this.ApplyTimedStatModifiers(player, mods, 30.0);
     return true;
   }
 
-  // 10. TOTAL SYSTEM CONTROL: Overrides nearby sensors/devices + grants +10 Max RAM for 60s
+  // 10. TOTAL SYSTEM CONTROL: Overrides nearby sensors/devices + grants +6 Max RAM & +20% upload speed for 45s
   private func ExecuteTotalSystemControl(target: wref<GameObject>, player: wref<PlayerPuppet>) -> Bool {
     let playerAttitude = player.GetAttitudeAgent();
 
@@ -453,8 +449,8 @@ public class NetDeck extends ScriptableSystem {
       this.OverrideDevice(targetDevice, playerAttitude);
     }
 
-    // Override all devices within 20m
-    let devices = this.GetNearbyDevices(player, 20.0, 24);
+    // Override devices within 16m
+    let devices = this.GetNearbyDevices(player, 16.0, 16);
     let i = 0;
     while i < ArraySize(devices) {
       this.OverrideDevice(devices[i], playerAttitude);
@@ -462,9 +458,9 @@ public class NetDeck extends ScriptableSystem {
     }
 
     let mods: array<ref<gameStatModifierData>>;
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 10.0));
-    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.MemoryCostReduction, gameStatModifierType.Additive, 3.0));
-    this.ApplyTimedStatModifiers(player, mods, 60.0);
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.Memory, gameStatModifierType.Additive, 6.0));
+    ArrayPush(mods, RPGManager.CreateStatModifier(gamedataStatType.QuickHackUploadTimeDecrease, gameStatModifierType.Additive, 20.0));
+    this.ApplyTimedStatModifiers(player, mods, 45.0);
     return true;
   }
 
@@ -728,6 +724,36 @@ public class NetDeck extends ScriptableSystem {
     ArrayPush(this.m_cooldowns, entry);
   }
 
+  public func GetUpgradeCostMultiplierForCurrentQuality(quality: gamedataQuality) -> Float {
+    let nextTier = this.QualityToTier(quality) + 1;
+    let mult = 4.25;
+
+    switch nextTier {
+      case 2:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.NetDeck.Tiers.Tier2.upgradeCostMultiplier", 2.0);
+        break;
+      case 3:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.NetDeck.Tiers.Tier3.upgradeCostMultiplier", 2.75);
+        break;
+      case 4:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.NetDeck.Tiers.Tier4.upgradeCostMultiplier", 3.5);
+        break;
+      default:
+        mult = TweakDBInterface.GetFloat(t"MordeakTechnica.NetDeck.Tiers.Tier5.upgradeCostMultiplier", 4.25);
+        break;
+    }
+
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) {
+      if !settings.enforceRequirements {
+        return 1.0;
+      }
+      mult = mult * settings.costMultiplier;
+    }
+
+    return mult > 1.0 ? mult : 1.0;
+  }
+
   public func GetDeckName() -> String {
     return this.m_deckName;
   }
@@ -800,4 +826,33 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
   }
   let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as GameObject;
   netDeck.HandleNativeScannerAction(player, target, record.ActionName());
+}
+
+// ==============================================================================
+// RIPPERDOC / CRAFTING UPGRADE COST MULTIPLIER FOR NET DECK (2.0x -> 4.25x)
+// ==============================================================================
+
+@wrapMethod(CraftingSystem)
+public final const func GetItemFinalUpgradeCost(itemData: wref<gameItemData>) -> array<IngredientData> {
+  let ingredients = wrappedMethod(itemData);
+  if !IsDefined(itemData) || !itemData.HasTag(n"NetDeck") {
+    return ingredients;
+  }
+
+  let netDeck = NetDeck.Get(this.GetGameInstance());
+  if !IsDefined(netDeck) {
+    return ingredients;
+  }
+
+  let mult = netDeck.GetUpgradeCostMultiplierForCurrentQuality(RPGManager.GetItemDataQuality(itemData));
+  if mult <= 1.0 {
+    return ingredients;
+  }
+
+  let i = 0;
+  while i < ArraySize(ingredients) {
+    ingredients[i].quantity = CeilF(Cast<Float>(ingredients[i].quantity) * mult);
+    i += 1;
+  }
+  return ingredients;
 }
