@@ -65,6 +65,8 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private let m_tickDelayID: DelayID;
   private let m_packageMappinID: NewMappinID;
   private let m_hasMappin: Bool;
+  private let m_parcelSpawned: Bool;
+  private let m_parcelSpawnFailed: Bool;
   private let m_isAttached: Bool;
 
   public static func Get(game: GameInstance) -> ref<MordeakJoyDeckQuest> {
@@ -74,6 +76,8 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private func OnAttach() -> Void {
     this.m_isAttached = true;
     this.m_hasMappin = false;
+    this.m_parcelSpawned = false;
+    this.m_parcelSpawnFailed = false;
 
     this.m_questData = new JoyDeckQuestData();
     this.m_questData.questID = "mordeak_joy_deck_quest_01";
@@ -98,6 +102,8 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
     this.CancelTick();
     this.UnregisterPackageMappin();
+    this.m_parcelSpawned = false;
+    this.m_parcelSpawnFailed = false;
   }
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
@@ -107,9 +113,17 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     this.CancelTick();
     this.UnregisterPackageMappin();
+    this.m_parcelSpawned = false;
+    this.m_parcelSpawnFailed = false;
     this.LoadStateFromFacts();
 
-    // Restore H10 mappin if save loaded while package is waiting for pickup
+    // Immediately upgrade legacy DeliveryInTransit saves so the parcel is already waiting at H10
+    if Equals(this.m_questData.phase, MordeakJoyQuestPhase.DeliveryInTransit) {
+      this.m_questData.phase = MordeakJoyQuestPhase.PackageAvailable;
+      this.SaveStateToFacts();
+    }
+
+    // Restore H10 Loot mappin if save loaded while parcel is waiting for pickup
     if Equals(this.m_questData.phase, MordeakJoyQuestPhase.PackageAvailable) {
       this.RegisterPackageMappin();
     }
@@ -161,9 +175,10 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       return;
     }
 
+    let interval = Equals(this.m_questData.phase, MordeakJoyQuestPhase.PackageAvailable) ? 1.0 : 5.0;
     let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
     if IsDefined(delaySys) {
-      this.m_tickDelayID = delaySys.DelayCallback(MordeakQuestTickCallback.Create(this), 5.0, false);
+      this.m_tickDelayID = delaySys.DelayCallback(MordeakQuestTickCallback.Create(this), interval, false);
     }
   }
 
@@ -244,9 +259,17 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   private func TriggerDeliveryDispatch() -> Void {
-    this.m_questData.phase = MordeakJoyQuestPhase.DeliveryInTransit;
+    // Parcel is waiting at H10 immediately as soon as the Valued Customer text arrives
+    this.m_questData.phase = MordeakJoyQuestPhase.PackageAvailable;
     this.m_questData.dispatchTotalHour = this.GetCurrentTotalHours();
     this.SaveStateToFacts();
+    this.RegisterPackageMappin();
+
+    let player = GetPlayer(this.GetGameInstance());
+    let h10Pos = this.GetH10Position();
+    if IsDefined(player) && Vector4.Distance(player.GetWorldPosition(), h10Pos) <= 25.0 {
+      this.SpawnParcelAtH10(player, h10Pos);
+    }
 
     let initialText = this.GetLocalizedOrFallback(
       n"mordeak_sms_valued_customer",
@@ -254,42 +277,45 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     );
     this.ShowMordeakMessage(initialText);
 
-    LogChannel(n"JoyDeck", "Valued Customer: Mordeak Courier dispatched to H10 apartment.");
+    LogChannel(n"JoyDeck", "Valued Customer: Parcel placed at Megabuilding H10 apartment.");
   }
 
   private func CheckDeliveryArrival() -> Void {
-    let deliveryHours = TweakDBInterface.GetInt(t"MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours", 2);
-    let elapsedHours = this.GetCurrentTotalHours() - this.m_questData.dispatchTotalHour;
-
-    if elapsedHours >= deliveryHours {
-      this.MakePackageAvailableAtH10();
-    }
-  }
-
-  private func MakePackageAvailableAtH10() -> Void {
+    // Legacy DeliveryInTransit saves promote immediately to PackageAvailable
     this.m_questData.phase = MordeakJoyQuestPhase.PackageAvailable;
     this.SaveStateToFacts();
     this.RegisterPackageMappin();
-
-    let arrivedText = this.GetLocalizedOrFallback(
-      n"mordeak_sms_package_arrived",
-      "Your package has arrived. Check your H10 apartment."
-    );
-    this.ShowMordeakMessage(arrivedText);
-
-    LogChannel(n"JoyDeck", "Valued Customer: Package available at H10 apartment.");
   }
 
   private func CheckPlayerPickupAtH10(player: wref<PlayerPuppet>) -> Void {
-    let h10Pos = this.GetH10Position();
-    let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.ValuedCustomer.pickupRadius", 2.5);
-    if pickupRadius < 2.0 {
-      pickupRadius = 2.5;
+    let game = this.GetGameInstance();
+    let ts = GameInstance.GetTransactionSystem(game);
+    let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
+
+    // Once V loots the Joy Deck out of the physical parcel, complete the quest
+    if IsDefined(ts) && ts.GetItemQuantity(player, deckID) > 0 {
+      this.CompleteQuest(player);
+      return;
     }
 
+    let h10Pos = this.GetH10Position();
     let dist = Vector4.Distance(player.GetWorldPosition(), h10Pos);
-    if dist <= pickupRadius {
-      this.CompleteQuest(player);
+
+    // Spawn the real physical Cyberpunk loot parcel once V enters H10 so floor collision is streamed in
+    if !this.m_parcelSpawned && !this.m_parcelSpawnFailed && dist <= 25.0 {
+      this.SpawnParcelAtH10(player, h10Pos);
+      return;
+    }
+
+    // Fallback only if native SpawnItemDrop failed, so the quest can never soft-lock
+    if this.m_parcelSpawnFailed {
+      let pickupRadius = TweakDBInterface.GetFloat(t"MordeakTechnica.Quest.ValuedCustomer.pickupRadius", 2.2);
+      if pickupRadius < 2.0 {
+        pickupRadius = 2.2;
+      }
+      if dist <= pickupRadius {
+        this.CompleteQuest(player);
+      }
     }
   }
 
@@ -324,6 +350,8 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
 
     this.UnregisterPackageMappin();
+    this.m_parcelSpawned = false;
+    this.m_parcelSpawnFailed = false;
 
     this.m_questData.phase = MordeakJoyQuestPhase.Complete;
     this.m_questData.questComplete = true;
@@ -357,9 +385,44 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private func GetH10Position() -> Vector4 {
     let v3 = FromVariant<Vector3>(TweakDBInterface.GetFlat(t"MordeakTechnica.Quest.ValuedCustomer.h10PrimaryPosition"));
     if v3.X == 0.0 && v3.Y == 0.0 && v3.Z == 0.0 {
-      return new Vector4(-878.5, 249.3, 28.5, 1.0);
+      return new Vector4(-1378.94, 1272.60, 123.06, 1.0);
     }
     return new Vector4(v3.X, v3.Y, v3.Z, 1.0);
+  }
+
+  private func SpawnParcelAtH10(player: wref<PlayerPuppet>, position: Vector4) -> Void {
+    if this.m_parcelSpawned || !IsDefined(player) {
+      return;
+    }
+
+    let game = this.GetGameInstance();
+    let ts = GameInstance.GetTransactionSystem(game);
+    let lootMgr = GameInstance.GetLootManager(game);
+    if !IsDefined(ts) || !IsDefined(lootMgr) {
+      this.m_parcelSpawnFailed = true;
+      return;
+    }
+
+    let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
+    if ts.GetItemQuantity(player, deckID) > 0 {
+      this.CompleteQuest(player);
+      return;
+    }
+
+    // Add deck briefly and immediately drop via native LootManager so Cyberpunk spawns a real physical lootable parcel
+    ts.GiveItem(player, deckID, 1);
+    let dropPos = new Vector4(position.X, position.Y, position.Z + 0.15, 1.0);
+    let dropRot = EulerAngles.ToQuat(new EulerAngles(0.0, 0.0, 25.0));
+
+    if lootMgr.SpawnItemDrop(player, deckID, dropPos, dropRot) {
+      this.m_parcelSpawned = true;
+      this.m_parcelSpawnFailed = false;
+      LogChannel(n"JoyDeck", "Valued Customer: Spawned physical Joy Deck loot parcel at H10 apartment.");
+    } else {
+      ts.RemoveItem(player, deckID, 1);
+      this.m_parcelSpawnFailed = true;
+      LogChannel(n"JoyDeck", "Valued Customer: LootManager.SpawnItemDrop returned false at H10; using proximity fallback.");
+    }
   }
 
   private func RegisterPackageMappin() -> Void {
@@ -374,7 +437,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
     let data: MappinData;
     data.mappinType = t"Mappins.DefaultStaticMappin";
-    data.variant = gamedataMappinVariant.CustomPositionVariant;
+    data.variant = gamedataMappinVariant.LootVariant;
     data.visibleThroughWalls = true;
 
     this.m_packageMappinID = mappinSys.RegisterMappin(data, this.GetH10Position());

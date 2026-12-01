@@ -130,13 +130,6 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
           "Mordeak Technica",
           false
         );
-      } else if joyPhase == 3 {
-        messenger.AddMessage(
-          "Your package has arrived. Check your H10 apartment.",
-          MessageViewType.Received,
-          "Mordeak Technica",
-          false
-        );
       } else {
         messenger.AddMessage(
           "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT",
@@ -158,9 +151,7 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
 
     if hasDeck {
       messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
-    } else if joyPhase == 3 && !this.m_phoneSys.HasRepliedToJoyPhase(3) {
-      messenger.AddReply(3, "Got it. I'll swing by my H10 apartment and see what you left me.", true, true, true);
-    } else if joyPhase <= 2 && !this.m_phoneSys.HasRepliedToJoyPhase(2) {
+    } else if joyPhase <= 3 && !this.m_phoneSys.HasRepliedToJoyPhase(2) {
       messenger.AddReply(2, "Wait — how do you know where I live? What kind of gift are we talking about?", true, true, true);
     }
     return true;
@@ -202,7 +193,7 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
 
     let replyText = "";
     if replyId == 2 {
-      replyText = "Discretion is our specialty, V. Our courier is already en route to Megabuilding H10 — you'll get a ping the moment the drop is inside your apartment. - MT";
+      replyText = "Discretion is our specialty, V. The parcel is already waiting inside your Megabuilding H10 apartment — follow the marker on your map and unpack it whenever you're ready. - MT";
     } else if replyId == 3 {
       replyText = "Enjoy the hardware, valued customer. Let us know once you've unpacked it. - MT";
     } else {
@@ -893,9 +884,6 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if this.HasJoyDeck() {
       return "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica";
     }
-    if this.GetJoyQuestPhase() == 3 {
-      return "Your package has arrived. Check your H10 apartment.";
-    }
     if this.IsContactUnlocked(84210701) {
       return "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT";
     }
@@ -944,10 +932,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return true;
     }
     let joyPhase = this.GetJoyQuestPhase();
-    if joyPhase == 3 && !this.HasRepliedToJoyPhase(3) {
-      return true;
-    }
-    if joyPhase <= 2 && !this.HasRepliedToJoyPhase(2) {
+    if joyPhase <= 3 && !this.HasRepliedToJoyPhase(2) {
       return true;
     }
     return false;
@@ -1422,10 +1407,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return 1;
     }
     let joyPhase = this.GetJoyQuestPhase();
-    if joyPhase == 3 && !this.HasRepliedToJoyPhase(3) {
-      return 3;
-    }
-    if joyPhase <= 2 && !this.HasRepliedToJoyPhase(2) {
+    if joyPhase <= 3 && !this.HasRepliedToJoyPhase(2) {
       return 2;
     }
     return 0;
@@ -1446,7 +1428,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   private func BuildMordeakAnswerText(replyId: Int32) -> String {
     if replyId == 2 {
-      return "Discretion is our specialty, V. Our courier is already en route to Megabuilding H10 — you'll get a ping the moment the drop is inside your apartment. - MT";
+      return "Discretion is our specialty, V. The parcel is already waiting inside your Megabuilding H10 apartment — follow the marker on your map and unpack it whenever you're ready. - MT";
     }
     if replyId == 3 {
       return "Enjoy the hardware, valued customer. Let us know once you've unpacked it. - MT";

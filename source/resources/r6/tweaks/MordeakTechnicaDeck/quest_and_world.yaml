@@ -24,8 +24,8 @@ MordeakTechnica.Quest.ValuedCustomer.displayNameKey: "mordeak_quest_valued_custo
 MordeakTechnica.Quest.ValuedCustomer.descriptionKey: "mordeak_quest_valued_customer_desc"
 MordeakTechnica.Quest.ValuedCustomer.prerequisiteItem: "DollChip.DollChip"
 MordeakTechnica.Quest.ValuedCustomer.triggerDelayHours: 36
-MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 2
-MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.0
+MordeakTechnica.Quest.ValuedCustomer.deliveryDelayHours: 0
+MordeakTechnica.Quest.ValuedCustomer.pickupRadius: 2.2
 MordeakTechnica.Quest.ValuedCustomer.rewardItem: Items.Mordeak_JoyDeck
 MordeakTechnica.Quest.ValuedCustomer.packageItem: Items.Mordeak_JoyDeck_QuestPackage
 MordeakTechnica.Quest.ValuedCustomer.rewardEddies: 500
@@ -37,21 +37,21 @@ MordeakTechnica.Quest.ValuedCustomer.smsDispatchedKey: "mordeak_sms_package_disp
 MordeakTechnica.Quest.ValuedCustomer.smsArrivedKey: "mordeak_sms_package_arrived"
 MordeakTechnica.Quest.ValuedCustomer.smsCompleteKey: "mordeak_sms_quest_complete"
 
-# H10 Apartment Delivery Spawn Points
+# H10 Apartment Delivery Spawn Points (Inside Megabuilding H10, Apt 0716 - Little China, Watson)
 MordeakTechnica.Quest.ValuedCustomer.h10PrimaryPosition:
-  x: -878.5
-  y: 249.3
-  z: 28.5
+  x: -1378.94
+  y: 1272.60
+  z: 123.06
 
 MordeakTechnica.Quest.ValuedCustomer.h10AltPosition1:
-  x: -875.2
-  y: 250.1
-  z: 28.5
+  x: -1379.50
+  y: 1272.20
+  z: 123.06
 
 MordeakTechnica.Quest.ValuedCustomer.h10AltPosition2:
-  x: -881.8
-  y: 248.5
-  z: 28.5
+  x: -1378.40
+  y: 1273.00
+  z: 123.06
 
 # ==============================================================================
 # BLACK DECK UNLOCK QUEST: "Signal Beyond the Wall" (Triggered by Dog Eat Dog)
