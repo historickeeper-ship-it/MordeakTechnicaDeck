@@ -1,8 +1,8 @@
-// Mordeak Technica Deck - Phone SMS & NightlyNow Core (#28966) Integration
+// Mordeak Technica Deck - Phone SMS, NightlyNow Core (#28966) & Better Phone UI Integration
 // Sends real Cyberpunk 2077 phone text messages with custom "Mordeak Technica",
-// "ECHO-09", and "Nix" contacts, SMS push notifications, persistent chat history,
-// and interactive in-phone replies when NightlyNow Core (module NightlyNow.Holo)
-// is installed. Automatically falls back to native HUD notifications if not installed.
+// "ECHO-09", and "Nix" contacts, SMS push notifications, chat history, and
+// interactive in-phone replies for both NightlyNow Core (NightlyNow.Holo) and
+// Better Phone UI (BetterPhoneUI.API). Falls back to native HUD notifications if neither is installed.
 
 module MordeakTechnica.Phone
 
@@ -11,13 +11,37 @@ import MordeakTechnica.Settings.*
 @if(ModuleExists("NightlyNow.Holo"))
 import NightlyNow.Holo.*
 
+@if(ModuleExists("BetterPhoneUI.API"))
+import BetterPhoneUI.API.*
+
 // ==============================================================================
-// REPLY DELEGATE (Decouples live status replies without circular imports)
+// REPLY DELEGATE & TYPING CALLBACK
 // ==============================================================================
 
 public class MordeakPhoneReplyDelegate extends IScriptable {
   public func BuildReply(player: wref<PlayerPuppet>) -> String {
     return "";
+  }
+}
+
+@if(ModuleExists("BetterPhoneUI.API"))
+public class MordeakBPUTypingCallback extends DelayCallback {
+  private let m_phoneSys: wref<MordeakPhoneSystem>;
+  private let m_contactHash: Int32;
+  private let m_replyId: Int32;
+
+  public static func Create(phoneSys: wref<MordeakPhoneSystem>, contactHash: Int32, replyId: Int32) -> ref<MordeakBPUTypingCallback> {
+    let callback = new MordeakBPUTypingCallback();
+    callback.m_phoneSys = phoneSys;
+    callback.m_contactHash = contactHash;
+    callback.m_replyId = replyId;
+    return callback;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_phoneSys) {
+      this.m_phoneSys.OnBPUTypingFinished(this.m_contactHash, this.m_replyId);
+    }
   }
 }
 
@@ -45,9 +69,14 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
   }
 
   public func CreateContactData(forMessages: Bool) -> ref<ContactData> {
-    let count = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetMordeakMessageCount() : 0;
-    let preview = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetMordeakLastPreview() : "Mordeak Technica Joyware Support";
-    let pending = count > 0 && this.HasPendingMessages();
+    let hasSys = IsDefined(this.m_phoneSys);
+    let count = hasSys ? this.m_phoneSys.GetMordeakMessageCount() : 0;
+    let unlocked = hasSys && this.m_phoneSys.IsContactUnlocked(this.GetHash());
+    let hasDeck = hasSys && this.m_phoneSys.HasJoyDeck();
+    let canReply = hasSys && this.m_phoneSys.HasAvailableMordeakReply();
+    let preview = hasSys ? this.m_phoneSys.GetMordeakLastPreview() : "Mordeak Technica Joyware Support";
+    let hasAnyMessages = count > 0 || unlocked;
+    let pending = hasAnyMessages && this.HasPendingMessages();
 
     let data = new ContactData();
     data.hash = this.GetHash();
@@ -55,17 +84,19 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
     data.contactId = "MordeakTechnicaContact";
     data.id = "MTJOYWARE";
     data.avatarID = t"UIIcon.Mordeak_JoyDeck";
-    data.questRelated = count > 0;
+    data.questRelated = (hasAnyMessages && !hasDeck) || pending;
     data.isCallable = false;
+    data.lastMesssagePreview = preview;
     if forMessages {
       data.type = MessengerContactType.SingleThread;
-      data.lastMesssagePreview = preview;
     } else {
       data.type = MessengerContactType.Contact;
     }
-    data.messagesCount = count;
-    data.hasMessages = count > 0;
-    data.playerIsLastSender = false;
+    data.messagesCount = count > 0 ? count : (unlocked ? 1 : 0);
+    data.hasMessages = hasAnyMessages;
+    data.playerIsLastSender = hasSys && this.m_phoneSys.IsMordeakLastSenderPlayer();
+    data.playerCanReply = canReply;
+    data.hasQuestImportantReply = canReply && !hasDeck;
     if pending {
       data.unreadMessegeCount = 1;
       ArrayPush(data.unreadMessages, this.GetHash());
@@ -128,9 +159,9 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
     if hasDeck {
       messenger.AddReply(1, "Check my Joy Deck upgrade clearance.", false, true, true);
     } else if joyPhase == 3 && !this.m_phoneSys.HasRepliedToJoyPhase(3) {
-      messenger.AddReply(3, "Got it. I'll swing by my H10 apartment and see what you left me.", false, true, true);
+      messenger.AddReply(3, "Got it. I'll swing by my H10 apartment and see what you left me.", true, true, true);
     } else if joyPhase <= 2 && !this.m_phoneSys.HasRepliedToJoyPhase(2) {
-      messenger.AddReply(2, "Wait — how do you know where I live? What kind of gift are we talking about?", false, true, true);
+      messenger.AddReply(2, "Wait — how do you know where I live? What kind of gift are we talking about?", true, true, true);
     }
     return true;
   }
@@ -208,9 +239,14 @@ public class Echo09ContactHandler extends ContactHandler {
   }
 
   public func CreateContactData(forMessages: Bool) -> ref<ContactData> {
-    let count = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetEchoMessageCount() : 0;
-    let preview = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetEchoLastPreview() : "Encrypted Channel // Blackwall";
-    let pending = count > 0 && this.HasPendingMessages();
+    let hasSys = IsDefined(this.m_phoneSys);
+    let count = hasSys ? this.m_phoneSys.GetEchoMessageCount() : 0;
+    let unlocked = hasSys && this.m_phoneSys.IsContactUnlocked(this.GetHash());
+    let hasDeck = hasSys && this.m_phoneSys.HasBlackDeck();
+    let canReply = hasSys && this.m_phoneSys.HasAvailableEchoReply();
+    let preview = hasSys ? this.m_phoneSys.GetEchoLastPreview() : "Encrypted Channel // Blackwall";
+    let hasAnyMessages = count > 0 || unlocked;
+    let pending = hasAnyMessages && this.HasPendingMessages();
 
     let data = new ContactData();
     data.hash = this.GetHash();
@@ -218,17 +254,19 @@ public class Echo09ContactHandler extends ContactHandler {
     data.contactId = "MordeakEcho09Contact";
     data.id = "ECHO09AI";
     data.avatarID = t"UIIcon.Mordeak_BlackDeck";
-    data.questRelated = count > 0;
+    data.questRelated = (hasAnyMessages && !hasDeck) || pending;
     data.isCallable = false;
+    data.lastMesssagePreview = preview;
     if forMessages {
       data.type = MessengerContactType.SingleThread;
-      data.lastMesssagePreview = preview;
     } else {
       data.type = MessengerContactType.Contact;
     }
-    data.messagesCount = count;
-    data.hasMessages = count > 0;
-    data.playerIsLastSender = false;
+    data.messagesCount = count > 0 ? count : (unlocked ? 1 : 0);
+    data.hasMessages = hasAnyMessages;
+    data.playerIsLastSender = hasSys && this.m_phoneSys.IsEchoLastSenderPlayer();
+    data.playerCanReply = canReply;
+    data.hasQuestImportantReply = canReply && !hasDeck;
     if pending {
       data.unreadMessegeCount = 1;
       ArrayPush(data.unreadMessages, this.GetHash());
@@ -279,19 +317,19 @@ public class Echo09ContactHandler extends ContactHandler {
         messenger.AddReply(1, "Check my Black Deck upgrade clearance.", false, true, true);
       }
     } else if blackPhase == 8 && !this.m_phoneSys.HasRepliedToBlackPhase(8) {
-      messenger.AddReply(8, "Got your signal. Ping me once those files finish decoding.", false, true, true);
+      messenger.AddReply(8, "Got your signal. Ping me once those files finish decoding.", true, true, true);
     } else if blackPhase == 1 && !this.m_phoneSys.HasRepliedToBlackPhase(1) {
-      messenger.AddReply(11, "Who the hell are you — and why should I chase Vance's trace?", false, true, true);
+      messenger.AddReply(11, "Who the hell are you — and why should I chase Vance's trace?", true, true, true);
     } else if blackPhase == 2 && !this.m_phoneSys.HasRepliedToBlackPhase(2) {
-      messenger.AddReply(12, "Pulled the trace. Heading for Jig-Jig Street next.", false, true, true);
+      messenger.AddReply(12, "Pulled the trace. Heading for Jig-Jig Street next.", true, true, true);
     } else if blackPhase == 3 && !this.m_phoneSys.HasRepliedToBlackPhase(3) {
-      messenger.AddReply(13, "Got the packet dump. Santo Domingo substation, right?", false, true, true);
+      messenger.AddReply(13, "Got the packet dump. Santo Domingo substation, right?", true, true, true);
     } else if blackPhase == 4 && !this.m_phoneSys.HasRepliedToBlackPhase(4) {
-      messenger.AddReply(14, "One hop left. Moving on Pacifica Coastview.", false, true, true);
+      messenger.AddReply(14, "One hop left. Moving on Pacifica Coastview.", true, true, true);
     } else if blackPhase == 5 && !this.m_phoneSys.HasRepliedToBlackPhase(5) {
-      messenger.AddReply(15, "Got the lock on Vance. Heading to Coastview Pier.", false, true, true);
+      messenger.AddReply(15, "Got the lock on Vance. Heading to Coastview Pier.", true, true, true);
     } else if blackPhase == 6 && !this.m_phoneSys.HasRepliedToBlackPhase(6) {
-      messenger.AddReply(16, "Vance is flatlined. Grabbing the deck now.", false, true, true);
+      messenger.AddReply(16, "Vance is flatlined. Grabbing the deck now.", true, true, true);
     }
     return true;
   }
@@ -419,9 +457,14 @@ public class NixContactHandler extends ContactHandler {
   }
 
   public func CreateContactData(forMessages: Bool) -> ref<ContactData> {
-    let count = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetNixMessageCount() : 0;
-    let preview = IsDefined(this.m_phoneSys) ? this.m_phoneSys.GetNixLastPreview() : "Afterlife Netrunner // Dark Relay";
-    let pending = count > 0 && this.HasPendingMessages();
+    let hasSys = IsDefined(this.m_phoneSys);
+    let count = hasSys ? this.m_phoneSys.GetNixMessageCount() : 0;
+    let unlocked = hasSys && this.m_phoneSys.IsContactUnlocked(this.GetHash());
+    let hasDeck = hasSys && this.m_phoneSys.HasNetDeck();
+    let canReply = hasSys && this.m_phoneSys.HasAvailableNixReply();
+    let preview = hasSys ? this.m_phoneSys.GetNixLastPreview() : "Afterlife Netrunner // Dark Relay";
+    let hasAnyMessages = count > 0 || unlocked;
+    let pending = hasAnyMessages && this.HasPendingMessages();
 
     let data = new ContactData();
     data.hash = this.GetHash();
@@ -429,17 +472,19 @@ public class NixContactHandler extends ContactHandler {
     data.contactId = "MordeakNixContact";
     data.id = "NIXRELAY";
     data.avatarID = t"UIIcon.Mordeak_NetDeck";
-    data.questRelated = count > 0;
+    data.questRelated = (hasAnyMessages && !hasDeck) || pending;
     data.isCallable = false;
+    data.lastMesssagePreview = preview;
     if forMessages {
       data.type = MessengerContactType.SingleThread;
-      data.lastMesssagePreview = preview;
     } else {
       data.type = MessengerContactType.Contact;
     }
-    data.messagesCount = count;
-    data.hasMessages = count > 0;
-    data.playerIsLastSender = false;
+    data.messagesCount = count > 0 ? count : (unlocked ? 1 : 0);
+    data.hasMessages = hasAnyMessages;
+    data.playerIsLastSender = hasSys && this.m_phoneSys.IsNixLastSenderPlayer();
+    data.playerCanReply = canReply;
+    data.hasQuestImportantReply = canReply && !hasDeck;
     if pending {
       data.unreadMessegeCount = 1;
       ArrayPush(data.unreadMessages, this.GetHash());
@@ -488,11 +533,11 @@ public class NixContactHandler extends ContactHandler {
         messenger.AddReply(4, "Got the Net Deck slotted. Clean pull, Nix.", false, true, true);
       }
     } else if netPhase == 1 && !this.m_phoneSys.HasRepliedToNetPhase(1) {
-      messenger.AddReply(11, "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?", false, true, true);
+      messenger.AddReply(11, "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?", true, true, true);
     } else if netPhase == 2 && !this.m_phoneSys.HasRepliedToNetPhase(2) {
-      messenger.AddReply(12, "NetWatch detail's dealt with. How do I get past their ICE?", false, true, true);
+      messenger.AddReply(12, "NetWatch detail's dealt with. How do I get past their ICE?", true, true, true);
     } else if netPhase == 3 && !this.m_phoneSys.HasRepliedToNetPhase(3) {
-      messenger.AddReply(13, "Locks popped. Grabbing the deck and daemons now.", false, true, true);
+      messenger.AddReply(13, "Locks popped. Grabbing the deck and daemons now.", true, true, true);
     }
     return true;
   }
@@ -589,6 +634,13 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   @if(ModuleExists("NightlyNow.Holo"))
   private let m_nixContact: ref<NixContactHandler>;
 
+  private let m_bpuMordeakCreated: Bool;
+  private let m_bpuEchoCreated: Bool;
+  private let m_bpuNixCreated: Bool;
+  private let m_bpuMordeakReplyId: Int32;
+  private let m_bpuEchoReplyId: Int32;
+  private let m_bpuNixReplyId: Int32;
+
   public static func Get(game: GameInstance) -> ref<MordeakPhoneSystem> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"MordeakTechnica.Phone.MordeakPhoneSystem") as MordeakPhoneSystem;
   }
@@ -599,10 +651,12 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   private func OnAttach() -> Void {
     this.m_contactsRegistered = false;
+    this.ResetBPUState();
     let callbacks = GameInstance.GetCallbackSystem();
     if IsDefined(callbacks) {
       callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
     }
+    this.RegisterBetterPhoneCallbacks();
   }
 
   private func OnDetach() -> Void {
@@ -610,8 +664,10 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if IsDefined(callbacks) {
       callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
     }
+    this.UnregisterBetterPhoneCallbacks();
     this.UnregisterHoloContacts();
     this.m_contactsRegistered = false;
+    this.ResetBPUState();
   }
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
@@ -623,6 +679,16 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if IsDefined(player) {
       this.EnsureContactsRegistered(player);
     }
+    this.SyncAllUnlockedBPUContacts();
+  }
+
+  private func ResetBPUState() -> Void {
+    this.m_bpuMordeakCreated = false;
+    this.m_bpuEchoCreated = false;
+    this.m_bpuNixCreated = false;
+    this.m_bpuMordeakReplyId = 0;
+    this.m_bpuEchoReplyId = 0;
+    this.m_bpuNixReplyId = 0;
   }
 
   public func SetMordeakReplyDelegate(del: ref<MordeakPhoneReplyDelegate>) -> Void {
@@ -656,7 +722,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
         return text;
       }
     }
-    return "[ECHO-09]: Signal nominal. Check your map markers or press F8 -> Black Deck to review active coordinates.";
+    return "[ECHO-09]: Signal nominal. Follow the active relay coordinates marked on your map.";
   }
 
   public func BuildNixLiveStatusReply() -> String {
@@ -667,7 +733,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
         return text;
       }
     }
-    return "[Nix]: Check your map markers or press F8 -> Net Deck to review your Dark Relay coordinates.";
+    return "[Nix]: Coordinates are live on your map — head to the Northside relay when you're ready.";
   }
 
   // ============================================================================
@@ -683,6 +749,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if IsDefined(player) {
       this.EnsureContactRegistered(player, 84210701, false);
     }
+    this.PushBPUMessage(84210701, body);
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -706,6 +773,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if IsDefined(player) {
       this.EnsureContactRegistered(player, 84210702, false);
     }
+    this.PushBPUMessage(84210702, body);
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -729,6 +797,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if IsDefined(player) {
       this.EnsureContactRegistered(player, 84210703, false);
     }
+    this.PushBPUMessage(84210703, body);
 
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && (!settings.showUnlockNotifications || Equals(settings.notificationStyle, MordeakNotificationStyle.Silent)) {
@@ -818,33 +887,92 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   public func GetMordeakLastPreview() -> String {
     let count = ArraySize(this.m_mordeakTexts);
-    if count <= 0 {
-      return "Mordeak Technica Joyware Support";
+    if count > 0 {
+      return this.m_mordeakTexts[count - 1];
     }
-    return this.TruncatePreview(this.m_mordeakTexts[count - 1]);
+    if this.HasJoyDeck() {
+      return "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica";
+    }
+    if this.GetJoyQuestPhase() == 3 {
+      return "Your package has arrived. Check your H10 apartment.";
+    }
+    if this.IsContactUnlocked(84210701) {
+      return "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT";
+    }
+    return "Mordeak Technica Joyware Support";
   }
 
   public func GetEchoLastPreview() -> String {
     let count = ArraySize(this.m_echoTexts);
-    if count <= 0 {
-      return "Encrypted Channel // Blackwall";
+    if count > 0 {
+      return this.m_echoTexts[count - 1];
     }
-    return this.TruncatePreview(this.m_echoTexts[count - 1]);
+    if this.IsContactUnlocked(84210702) {
+      return this.BuildEchoLiveStatusReply();
+    }
+    return "Encrypted Channel // Blackwall";
   }
 
   public func GetNixLastPreview() -> String {
     let count = ArraySize(this.m_nixTexts);
-    if count <= 0 {
-      return "Afterlife Netrunner // Dark Relay";
+    if count > 0 {
+      return this.m_nixTexts[count - 1];
     }
-    return this.TruncatePreview(this.m_nixTexts[count - 1]);
+    if this.IsContactUnlocked(84210703) {
+      return this.BuildNixLiveStatusReply();
+    }
+    return "Afterlife Netrunner // Dark Relay";
   }
 
-  private func TruncatePreview(text: String) -> String {
-    if StrLen(text) > 90 {
-      return StrLeft(text, 87) + "...";
+  public func IsMordeakLastSenderPlayer() -> Bool {
+    let count = ArraySize(this.m_mordeakSenders);
+    return count > 0 && this.m_mordeakSenders[count - 1] == 1;
+  }
+
+  public func IsEchoLastSenderPlayer() -> Bool {
+    let count = ArraySize(this.m_echoSenders);
+    return count > 0 && this.m_echoSenders[count - 1] == 1;
+  }
+
+  public func IsNixLastSenderPlayer() -> Bool {
+    let count = ArraySize(this.m_nixSenders);
+    return count > 0 && this.m_nixSenders[count - 1] == 1;
+  }
+
+  public func HasAvailableMordeakReply() -> Bool {
+    if this.HasJoyDeck() {
+      return true;
     }
-    return text;
+    let joyPhase = this.GetJoyQuestPhase();
+    if joyPhase == 3 && !this.HasRepliedToJoyPhase(3) {
+      return true;
+    }
+    if joyPhase <= 2 && !this.HasRepliedToJoyPhase(2) {
+      return true;
+    }
+    return false;
+  }
+
+  public func HasAvailableEchoReply() -> Bool {
+    if this.HasBlackDeck() {
+      return true;
+    }
+    let blackPhase = this.GetBlackQuestPhase();
+    if blackPhase >= 1 && blackPhase <= 8 && blackPhase != 7 && !this.HasRepliedToBlackPhase(blackPhase) {
+      return true;
+    }
+    return false;
+  }
+
+  public func HasAvailableNixReply() -> Bool {
+    if this.HasNetDeck() {
+      return !this.HasRepliedToNetPhase(4);
+    }
+    let netPhase = this.GetNetQuestPhase();
+    if netPhase >= 1 && netPhase <= 3 && !this.HasRepliedToNetPhase(netPhase) {
+      return true;
+    }
+    return false;
   }
 
   // ============================================================================
@@ -1100,7 +1228,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     return "[ECHO-09]: Tier " + IntToString(tier) + " Black Deck requires Level " + IntToString(reqLvl) + " (Current: " + IntToString(curLvl) + ") and Street Cred " + IntToString(reqCred) + " (Current: " + IntToString(curCred) + ") for Tier " + IntToString(nextTier) + " ripperdoc upgrade (" + costLabel + " component cost).";
   }
 
-  private func IsContactUnlocked(contactHash: Int32) -> Bool {
+  public func IsContactUnlocked(contactHash: Int32) -> Bool {
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
     if !IsDefined(quests) {
       return false;
@@ -1259,7 +1387,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
       return false;
     }
 
-    holoSystem.SendPushNotification(contactHash, senderTitle, this.TruncatePreview(fullBody));
+    holoSystem.SendPushNotification(contactHash, senderTitle, fullBody);
     holoSystem.RefreshPhoneContacts();
     return true;
   }
@@ -1267,6 +1395,502 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   @if(!ModuleExists("NightlyNow.Holo"))
   private func PushHoloSMS(contactHash: Int32, senderTitle: String, fullBody: String) -> Bool {
     return false;
+  }
+
+  @if(ModuleExists("NightlyNow.Holo"))
+  private func MarkHoloContactRead(contactHash: Int32) -> Void {
+    let player = GetPlayer(this.GetGameInstance());
+    if !IsDefined(player) {
+      return;
+    }
+    let holoSystem = HoloSystem.Get(player);
+    if IsDefined(holoSystem) && holoSystem.IsContact(contactHash) {
+      holoSystem.MarkContactRead(contactHash);
+    }
+  }
+
+  @if(!ModuleExists("NightlyNow.Holo"))
+  private func MarkHoloContactRead(contactHash: Int32) -> Void {
+  }
+
+  // ============================================================================
+  // SHARED REPLY & ANSWER RESOLVERS (Used by Better Phone UI Integration)
+  // ============================================================================
+
+  private func GetMordeakActiveReplyId() -> Int32 {
+    if this.HasJoyDeck() {
+      return 1;
+    }
+    let joyPhase = this.GetJoyQuestPhase();
+    if joyPhase == 3 && !this.HasRepliedToJoyPhase(3) {
+      return 3;
+    }
+    if joyPhase <= 2 && !this.HasRepliedToJoyPhase(2) {
+      return 2;
+    }
+    return 0;
+  }
+
+  private func GetMordeakReplyText(replyId: Int32) -> String {
+    if replyId == 2 {
+      return "Wait — how do you know where I live? What kind of gift are we talking about?";
+    }
+    if replyId == 3 {
+      return "Got it. I'll swing by my H10 apartment and see what you left me.";
+    }
+    if replyId == 1 {
+      return "Check my Joy Deck upgrade clearance.";
+    }
+    return "";
+  }
+
+  private func BuildMordeakAnswerText(replyId: Int32) -> String {
+    if replyId == 2 {
+      return "Discretion is our specialty, V. Our courier is already en route to Megabuilding H10 — you'll get a ping the moment the drop is inside your apartment. - MT";
+    }
+    if replyId == 3 {
+      return "Enjoy the hardware, valued customer. Let us know once you've unpacked it. - MT";
+    }
+    return this.BuildMordeakLiveStatusReply();
+  }
+
+  private func GetEchoActiveReplyId() -> Int32 {
+    if this.HasBlackDeck() {
+      if !this.HasRepliedToBlackPhase(7) {
+        return 7;
+      }
+      return 1;
+    }
+    let blackPhase = this.GetBlackQuestPhase();
+    if blackPhase == 8 && !this.HasRepliedToBlackPhase(8) {
+      return 8;
+    }
+    if blackPhase >= 1 && blackPhase <= 6 && !this.HasRepliedToBlackPhase(blackPhase) {
+      return 10 + blackPhase;
+    }
+    return 0;
+  }
+
+  private func GetEchoReplyText(replyId: Int32) -> String {
+    switch replyId {
+      case 8: return "Got your signal. Ping me once those files finish decoding.";
+      case 11: return "Who the hell are you — and why should I chase Vance's trace?";
+      case 12: return "Pulled the trace. Heading for Jig-Jig Street next.";
+      case 13: return "Got the packet dump. Santo Domingo substation, right?";
+      case 14: return "One hop left. Moving on Pacifica Coastview.";
+      case 15: return "Got the lock on Vance. Heading to Coastview Pier.";
+      case 16: return "Vance is flatlined. Grabbing the deck now.";
+      case 7: return "Got the Black Deck. What exactly did I just jack into?";
+      case 1: return "Check my Black Deck upgrade clearance.";
+      default: return "";
+    }
+  }
+
+  private func BuildEchoAnswerText(replyId: Int32) -> String {
+    switch replyId {
+      case 8: return "[ECHO-09]: Acknowledged. Decryption routines remain active — I will transmit the first relay coordinates as soon as your neural headroom stabilizes.";
+      case 11: return "[ECHO-09]: Names mean nothing beyond the Wall. Breach an access point at Kabuki Market and you'll see what Vance stole — and why you want it.";
+      case 12: return "[ECHO-09]: Tyger Claws node won't hold you long. Breach an access point on Jig-Jig Street and feed me the dump.";
+      case 13: return "[ECHO-09]: Confirmed. Vance's scav crew routed through Rancho Coronado Substation. Breach the relay there to narrow the lock.";
+      case 14: return "[ECHO-09]: Final node sits along the Coastview strip outside Dogtown's wall. Crack it and I'll hand you Vance's exact position.";
+      case 15: return "[ECHO-09]: Vance is running military-grade ICE. Put him down and pull the prototype off his body.";
+      case 16: return "[ECHO-09]: Move fast, V — NetWatch sweepers will be on that pier any minute.";
+      case 7: return "[ECHO-09]: Something NetWatch buried for a reason. Upgrade it through Tier 5 at any ripperdoc when your neural port can handle the strain — and watch the backlash.";
+      default: return this.BuildBlackDeckOwnedStatusReply();
+    }
+  }
+
+  private func GetNixActiveReplyId() -> Int32 {
+    if this.HasNetDeck() {
+      if !this.HasRepliedToNetPhase(4) {
+        return 4;
+      }
+      return 0;
+    }
+    let netPhase = this.GetNetQuestPhase();
+    if netPhase >= 1 && netPhase <= 3 && !this.HasRepliedToNetPhase(netPhase) {
+      return 10 + netPhase;
+    }
+    return 0;
+  }
+
+  private func GetNixReplyText(replyId: Int32) -> String {
+    switch replyId {
+      case 11: return "Confiscated Mordeak hardware? On my way to Northside — what am I walking into?";
+      case 12: return "NetWatch detail's dealt with. How do I get past their ICE?";
+      case 13: return "Locks popped. Grabbing the deck and daemons now.";
+      case 4: return "Got the Net Deck slotted. Clean pull, Nix.";
+      default: return "";
+    }
+  }
+
+  private func BuildNixAnswerText(replyId: Int32) -> String {
+    switch replyId {
+      case 11: return "[Nix]: Three-agent NetWatch field detail holding the relay warehouse. Drop 'em quiet or loud — your call — then crack their terminal to pop the main server rack.";
+      case 12: return "[Nix]: Jack into any Access Point inside the Northside relay perimeter, or step right up to their marked relay terminal and let your personal link chew through the locks.";
+      case 13: return "[Nix]: Grab everything out of that server rack and ghost before NetWatch traces the ping. Catch you on the net.";
+      default: return "[Nix]: Told you it was worth the heat. Upgrade that chassis through Tier 5 at any ripperdoc when you're ready to run the whole grid.";
+    }
+  }
+
+  // ============================================================================
+  // BETTER PHONE UI NATIVE BRIDGE (BetterPhoneUI.API — Zero-duplicate native threads)
+  // ============================================================================
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func RegisterBetterPhoneCallbacks() -> Void {
+    let callbacks = GameInstance.GetCallbackSystem();
+    if !IsDefined(callbacks) {
+      return;
+    }
+    callbacks.RegisterCallback(n"BetterPhoneUI.API.SessionReadyEvent", this, n"OnBPUSessionReady");
+    callbacks.RegisterCallback(n"BetterPhoneUI.API.ActiveChangedEvent", this, n"OnBPUActiveChanged");
+    callbacks.RegisterCallback(n"BetterPhoneUI.API.ReplyChosenEvent", this, n"OnBPUReplyChosen");
+    callbacks.RegisterCallback(n"BetterPhoneUI.API.ThreadReadEvent", this, n"OnBPUThreadRead");
+  }
+
+  @if(!ModuleExists("BetterPhoneUI.API"))
+  private func RegisterBetterPhoneCallbacks() -> Void {
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func UnregisterBetterPhoneCallbacks() -> Void {
+    let callbacks = GameInstance.GetCallbackSystem();
+    if !IsDefined(callbacks) {
+      return;
+    }
+    callbacks.UnregisterCallback(n"BetterPhoneUI.API.SessionReadyEvent", this, n"OnBPUSessionReady");
+    callbacks.UnregisterCallback(n"BetterPhoneUI.API.ActiveChangedEvent", this, n"OnBPUActiveChanged");
+    callbacks.UnregisterCallback(n"BetterPhoneUI.API.ReplyChosenEvent", this, n"OnBPUReplyChosen");
+    callbacks.UnregisterCallback(n"BetterPhoneUI.API.ThreadReadEvent", this, n"OnBPUThreadRead");
+  }
+
+  @if(!ModuleExists("BetterPhoneUI.API"))
+  private func UnregisterBetterPhoneCallbacks() -> Void {
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  protected cb func OnBPUSessionReady(event: ref<SessionReadyEvent>) -> Void {
+    this.ResetBPUState();
+    this.SyncAllUnlockedBPUContacts();
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  protected cb func OnBPUActiveChanged(event: ref<ActiveChangedEvent>) -> Void {
+    this.ResetBPUState();
+    if event.IsActive() {
+      this.SyncAllUnlockedBPUContacts();
+    }
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  protected cb func OnBPUThreadRead(event: ref<ThreadReadEvent>) -> Void {
+    let threadId = event.GetThreadId();
+    if Equals(threadId, "mordeak_mt_thread") {
+      this.MarkHoloContactRead(84210701);
+    } else if Equals(threadId, "mordeak_echo09_thread") {
+      this.MarkHoloContactRead(84210702);
+    } else if Equals(threadId, "mordeak_nix_thread") {
+      this.MarkHoloContactRead(84210703);
+    }
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  protected cb func OnBPUReplyChosen(event: ref<ReplyChosenEvent>) -> Void {
+    let api = PhoneApi.Get();
+    if !IsDefined(api) || !api.IsActive() {
+      return;
+    }
+
+    let threadId = event.GetThreadId();
+    let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+
+    if Equals(threadId, "mordeak_mt_thread") {
+      let replyId = this.m_bpuMordeakReplyId;
+      if replyId == 0 {
+        replyId = this.GetMordeakActiveReplyId();
+      }
+      if replyId == 0 {
+        return;
+      }
+      let playerText = event.GetText();
+      if Equals(playerText, "") {
+        playerText = this.GetMordeakReplyText(replyId);
+      }
+      if replyId == 2 {
+        this.MarkRepliedToJoyPhase(2);
+      } else if replyId == 3 {
+        this.MarkRepliedToJoyPhase(3);
+      }
+      this.AppendMordeakEntry(playerText, 1);
+      this.m_bpuMordeakReplyId = 0;
+      api.SetTyping(threadId, true);
+      if IsDefined(delaySys) {
+        delaySys.DelayCallback(MordeakBPUTypingCallback.Create(this, 84210701, replyId), 1.2, false);
+      } else {
+        this.OnBPUTypingFinished(84210701, replyId);
+      }
+    } else if Equals(threadId, "mordeak_echo09_thread") {
+      let replyId = this.m_bpuEchoReplyId;
+      if replyId == 0 {
+        replyId = this.GetEchoActiveReplyId();
+      }
+      if replyId == 0 {
+        return;
+      }
+      let playerText = event.GetText();
+      if Equals(playerText, "") {
+        playerText = this.GetEchoReplyText(replyId);
+      }
+      if replyId == 8 {
+        this.MarkRepliedToBlackPhase(8);
+      } else if replyId == 7 {
+        this.MarkRepliedToBlackPhase(7);
+      } else if replyId >= 11 && replyId <= 16 {
+        this.MarkRepliedToBlackPhase(replyId - 10);
+      }
+      this.AppendEchoEntry(playerText, 1);
+      this.m_bpuEchoReplyId = 0;
+      api.SetTyping(threadId, true);
+      if IsDefined(delaySys) {
+        delaySys.DelayCallback(MordeakBPUTypingCallback.Create(this, 84210702, replyId), 1.0, false);
+      } else {
+        this.OnBPUTypingFinished(84210702, replyId);
+      }
+    } else if Equals(threadId, "mordeak_nix_thread") {
+      let replyId = this.m_bpuNixReplyId;
+      if replyId == 0 {
+        replyId = this.GetNixActiveReplyId();
+      }
+      if replyId == 0 {
+        return;
+      }
+      let playerText = event.GetText();
+      if Equals(playerText, "") {
+        playerText = this.GetNixReplyText(replyId);
+      }
+      if replyId == 4 {
+        this.MarkRepliedToNetPhase(4);
+      } else if replyId >= 11 && replyId <= 13 {
+        this.MarkRepliedToNetPhase(replyId - 10);
+      }
+      this.AppendNixEntry(playerText, 1);
+      this.m_bpuNixReplyId = 0;
+      api.SetTyping(threadId, true);
+      if IsDefined(delaySys) {
+        delaySys.DelayCallback(MordeakBPUTypingCallback.Create(this, 84210703, replyId), 1.0, false);
+      } else {
+        this.OnBPUTypingFinished(84210703, replyId);
+      }
+    }
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  public func OnBPUTypingFinished(contactHash: Int32, replyId: Int32) -> Void {
+    let api = PhoneApi.Get();
+    let answerText = "";
+    let threadId = "";
+
+    if contactHash == 84210701 {
+      threadId = "mordeak_mt_thread";
+      answerText = this.BuildMordeakAnswerText(replyId);
+      this.AppendMordeakEntry(answerText, 0);
+    } else if contactHash == 84210702 {
+      threadId = "mordeak_echo09_thread";
+      answerText = this.BuildEchoAnswerText(replyId);
+      this.AppendEchoEntry(answerText, 0);
+    } else if contactHash == 84210703 {
+      threadId = "mordeak_nix_thread";
+      answerText = this.BuildNixAnswerText(replyId);
+      this.AppendNixEntry(answerText, 0);
+    } else {
+      return;
+    }
+
+    if IsDefined(api) && api.IsActive() {
+      api.SetTyping(threadId, false);
+      api.PushMessage(threadId, answerText, false);
+      this.RefreshBPUReplies(contactHash);
+    }
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func SyncAllUnlockedBPUContacts() -> Void {
+    let api = PhoneApi.Get();
+    if !IsDefined(api) || !api.IsActive() {
+      return;
+    }
+    if this.IsContactUnlocked(84210701) && !this.m_bpuMordeakCreated {
+      this.SyncBPUContact(84210701, false);
+    }
+    if this.IsContactUnlocked(84210702) && !this.m_bpuEchoCreated {
+      this.SyncBPUContact(84210702, false);
+    }
+    if this.IsContactUnlocked(84210703) && !this.m_bpuNixCreated {
+      this.SyncBPUContact(84210703, false);
+    }
+  }
+
+  @if(!ModuleExists("BetterPhoneUI.API"))
+  private func SyncAllUnlockedBPUContacts() -> Void {
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func PushBPUMessage(contactHash: Int32, body: String) -> Void {
+    let api = PhoneApi.Get();
+    if !IsDefined(api) || !api.IsActive() {
+      return;
+    }
+
+    let created = false;
+    let threadId = "";
+    if contactHash == 84210701 {
+      created = this.m_bpuMordeakCreated;
+      threadId = "mordeak_mt_thread";
+    } else if contactHash == 84210702 {
+      created = this.m_bpuEchoCreated;
+      threadId = "mordeak_echo09_thread";
+    } else if contactHash == 84210703 {
+      created = this.m_bpuNixCreated;
+      threadId = "mordeak_nix_thread";
+    } else {
+      return;
+    }
+
+    if !created {
+      this.SyncBPUContact(contactHash, true);
+      return;
+    }
+
+    api.PushMessage(threadId, body, false);
+    api.SetUnread(threadId, 1);
+    this.RefreshBPUReplies(contactHash);
+  }
+
+  @if(!ModuleExists("BetterPhoneUI.API"))
+  private func PushBPUMessage(contactHash: Int32, body: String) -> Void {
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func SyncBPUContact(contactHash: Int32, markUnread: Bool) -> Void {
+    let api = PhoneApi.Get();
+    if !IsDefined(api) || !api.IsActive() {
+      return;
+    }
+
+    let contactId = "";
+    let contactName = "";
+    let avatarRec = "";
+    let threadId = "";
+    let texts: array<String>;
+    let senders: array<Int32>;
+    let fallbackText = "";
+
+    if contactHash == 84210701 {
+      contactId = "mordeak_mt";
+      contactName = "Mordeak Technica";
+      avatarRec = "UIIcon.Mordeak_JoyDeck";
+      threadId = "mordeak_mt_thread";
+      texts = this.m_mordeakTexts;
+      senders = this.m_mordeakSenders;
+      fallbackText = this.GetMordeakLastPreview();
+      this.m_bpuMordeakCreated = true;
+    } else if contactHash == 84210702 {
+      contactId = "mordeak_echo09";
+      contactName = "ECHO-09";
+      avatarRec = "UIIcon.Mordeak_BlackDeck";
+      threadId = "mordeak_echo09_thread";
+      texts = this.m_echoTexts;
+      senders = this.m_echoSenders;
+      fallbackText = this.GetEchoLastPreview();
+      this.m_bpuEchoCreated = true;
+    } else if contactHash == 84210703 {
+      contactId = "mordeak_nix";
+      contactName = "Nix";
+      avatarRec = "UIIcon.Mordeak_NetDeck";
+      threadId = "mordeak_nix_thread";
+      texts = this.m_nixTexts;
+      senders = this.m_nixSenders;
+      fallbackText = this.GetNixLastPreview();
+      this.m_bpuNixCreated = true;
+    } else {
+      return;
+    }
+
+    api.AddContact(contactId, contactName);
+    api.SetAvatar(contactId, avatarRec);
+    api.SetCallable(contactId, false);
+    api.LinkVanillaContact(contactId, contactHash);
+    api.AddThread(threadId, contactId, "");
+    api.ClearMessages(threadId);
+
+    let count = ArraySize(texts);
+    if count == 0 {
+      if NotEquals(fallbackText, "") {
+        api.PushMessage(threadId, fallbackText, false);
+      }
+    } else {
+      let i = 0;
+      while i < count {
+        let isPlayer = i < ArraySize(senders) && senders[i] == 1;
+        api.PushMessage(threadId, texts[i], isPlayer);
+        i += 1;
+      }
+    }
+
+    if markUnread {
+      api.SetUnread(threadId, 1);
+    }
+    this.RefreshBPUReplies(contactHash);
+  }
+
+  @if(ModuleExists("BetterPhoneUI.API"))
+  private func RefreshBPUReplies(contactHash: Int32) -> Void {
+    let api = PhoneApi.Get();
+    if !IsDefined(api) || !api.IsActive() {
+      return;
+    }
+
+    if contactHash == 84210701 {
+      let threadId = "mordeak_mt_thread";
+      api.ClearReplies(threadId);
+      let replyId = this.GetMordeakActiveReplyId();
+      this.m_bpuMordeakReplyId = replyId;
+      let isQuestThread = !this.HasJoyDeck();
+      api.SetQuest(threadId, isQuestThread);
+      if replyId > 0 {
+        let text = this.GetMordeakReplyText(replyId);
+        if NotEquals(text, "") {
+          api.AddReply(threadId, text, replyId == 2 || replyId == 3);
+        }
+      }
+    } else if contactHash == 84210702 {
+      let threadId = "mordeak_echo09_thread";
+      api.ClearReplies(threadId);
+      let replyId = this.GetEchoActiveReplyId();
+      this.m_bpuEchoReplyId = replyId;
+      let isQuestThread = !this.HasBlackDeck();
+      api.SetQuest(threadId, isQuestThread);
+      if replyId > 0 {
+        let text = this.GetEchoReplyText(replyId);
+        if NotEquals(text, "") {
+          api.AddReply(threadId, text, replyId >= 8);
+        }
+      }
+    } else if contactHash == 84210703 {
+      let threadId = "mordeak_nix_thread";
+      api.ClearReplies(threadId);
+      let replyId = this.GetNixActiveReplyId();
+      this.m_bpuNixReplyId = replyId;
+      let isQuestThread = !this.HasNetDeck();
+      api.SetQuest(threadId, isQuestThread);
+      if replyId > 0 {
+        let text = this.GetNixReplyText(replyId);
+        if NotEquals(text, "") {
+          api.AddReply(threadId, text, replyId >= 11);
+        }
+      }
+    }
   }
 
   private func ShowHudFallback(message: String) -> Void {

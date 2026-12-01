@@ -739,6 +739,58 @@ public class JoyDeck extends ScriptableSystem {
   public func GetAllAbilities() -> array<ref<JoyDeckAbility>> {
     return this.m_abilities;
   }
+
+  // Triggered natively when a Joy Deck skill is uploaded via Cyberpunk's Tab scanner
+  public func HandleNativeScannerAction(player: wref<PlayerPuppet>, target: wref<GameObject>, actionName: CName) -> Bool {
+    switch actionName {
+      case n"Mordeak_Deck_SweetTalk":
+        return this.ActivateAbility(player, "SweetTalk", target as NPCPuppet);
+      case n"Mordeak_Deck_VelvetVoice":
+        return this.ActivateAbility(player, "VelvetVoice", target as NPCPuppet);
+      case n"Mordeak_Deck_NegotiableTerms":
+        return this.ActivateAbility(player, "NegotiableTerms", target as NPCPuppet);
+      case n"Mordeak_Deck_CharmOffensive":
+        return this.ActivateAbility(player, "CharmOffensive", target as NPCPuppet);
+      case n"Mordeak_Deck_VelvetRopes":
+        return this.ActivateAbility(player, "VelvetRopes", target as NPCPuppet);
+      case n"Mordeak_Deck_HeartStopper":
+        return this.ActivateAbility(player, "HeartStopper", target as NPCPuppet);
+      case n"Mordeak_Deck_DesireMachine":
+        return this.ActivateAbility(player, "DesireMachine", target as NPCPuppet);
+      case n"Mordeak_Deck_PureJoy":
+        return this.ActivateAbility(player, "PureJoy", target as NPCPuppet);
+      case n"Mordeak_Deck_NegotiableFate":
+        return this.ActivateAbility(player, "NegotiableFate", target as NPCPuppet);
+      default:
+        return false;
+    }
+  }
+}
+
+// ==============================================================================
+// NATIVE TAB SCANNER COMPLETION HOOK (Joy Deck Built-In Skills)
+// ==============================================================================
+
+@wrapMethod(BaseScriptableAction)
+public func CompleteAction(gameInstance: GameInstance) -> Void {
+  wrappedMethod(gameInstance);
+
+  let record = this.GetObjectActionRecord();
+  if !IsDefined(record) {
+    return;
+  }
+
+  let joyDeck = JoyDeck.Get(gameInstance);
+  if !IsDefined(joyDeck) {
+    return;
+  }
+
+  let player = this.GetExecutor() as PlayerPuppet;
+  if !IsDefined(player) {
+    player = GetPlayer(gameInstance);
+  }
+  let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as GameObject;
+  joyDeck.HandleNativeScannerAction(player, target, record.ActionName());
 }
 
 // ==============================================================================

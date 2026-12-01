@@ -429,6 +429,398 @@
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "mordeak_net_sms_complete"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Sweet Talk",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_sweet_talk_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 1): Boosts Cool (+3) for dialogue checks and lowers detection speed (0.80x visibility) for 30s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_sweet_talk_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Velvet Voice",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_velvet_voice_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 1): Calms target NPC out of combat, applies brief optic daze, and grants +5 Cool for 30s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_velvet_voice_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Negotiable Terms",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_negotiable_terms_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 2): Grants 20% cheaper vendor purchases and +4 Cool for 120s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_negotiable_terms_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Charm Offensive",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_charm_offensive_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 2): Turns up to 10 nearby non-boss NPCs within 15m Friendly and Relaxed for 15s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_charm_offensive_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Velvet Ropes",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_velvet_ropes_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 3): Unlocks Jig-Jig VIP flags, lowers visibility by 85%, and grants +5 Cool for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_velvet_ropes_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Heart Stopper",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_heart_stopper_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 3): Converts targeted non-boss NPC into a devoted ally fighting alongside V for 30s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_heart_stopper_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Desire Machine",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_desire_machine_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 4): Grants 35% vendor discount for 120s, 500 Eddies dividend, and +150 Street Cred XP.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_desire_machine_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Pure Joy",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_pure_joy_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 4): Drops targeted non-boss NPC out of combat and pacifies them non-lethally.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_pure_joy_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Negotiable Fate",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_negotiable_fate_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joy Deck (Tier 5): Raises all 5 Attributes to 20 for 60s and calms up to 12 nearby hostiles within 20m.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_negotiable_fate_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Scan Network",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_scan_network_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 1): Pings up to 24 NPCs and 24 devices within 25m through walls.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_scan_network_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Quick Intrusion",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_quick_intrusion_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 1): Grants +4 Intelligence and +2.0/s RAM regeneration for 30s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_quick_intrusion_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Full System Dump",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_full_system_dump_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 2): Extracts 350 Eddies & 2 Epic quickhack components and takes target offline.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_full_system_dump_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Cascading Quickhack",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_cascading_quickhack_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 2): Reduces quickhack RAM cost (-2) and boosts RAM regeneration (+2.0/s) for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_cascading_quickhack_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Netrunner Mastery",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_netrunner_mastery_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 3): Grants +6 Max RAM, +5 Intelligence, and +2.5/s RAM regeneration for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_netrunner_mastery_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Silent Breach",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_silent_breach_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 3): Clears trace on V, lowers visibility (0.25x for 30s), and wipes target memory or disables device.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_silent_breach_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Phantom Trace",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_phantom_trace_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 4): Wipes active trace on V, drops up to 20 enemies in 25m out of combat, and lowers visibility for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_phantom_trace_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Multi-Quickhack",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_multi_quickhack_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 4): Uploads Overheat + Weapon Glitch + Cripple Movement on target NPC and refunds 2 RAM.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_multi_quickhack_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Network Ghost",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_network_ghost_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 5): Clears trace, disables up to 30 devices in 25m, and grants 0.05x visibility for 45s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_network_ghost_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Total System Control",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_total_system_control_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Net Deck (Tier 5): Turns nearby turrets & cameras friendly within 20m, disables hazards, and grants +10 Max RAM for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_total_system_control_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black ICE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_black_ice_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 1): Deploys Overload + Overheat on target NPC (or disables device) and grants +4 Intelligence for 15s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_black_ice_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Viral Attack",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_viral_attack_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 1): Injects Contagion on target and spreads to up to 6 hostiles within 15m (5% HP backlash).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_viral_attack_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Corruption Spread",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_corruption_spread_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 2): Blinds & weapon-glitches up to 10 hostiles and disables up to 24 devices within 20m.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_corruption_spread_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Killer Application",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_killer_application_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 2): Applies Cyberware Malfunction + Overload (+ System Collapse on non-bosses), or disables target device.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_killer_application_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Netrunner Hunt",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_netrunner_hunt_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 3): Pings 40m radius, strikes up to 6 hostiles with Overload + Overheat, and boosts RAM regen & Int for 60s.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_netrunner_hunt_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Data Theft",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_data_theft_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 3): Siphons 500-2500 Eddies & a Legendary quickhack component from nearby network nodes.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_data_theft_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Suicide Run ICE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_suicide_run_ice_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 4): Massive Overload + Overheat + System Collapse strike on target non-boss (15% HP backlash).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_suicide_run_ice_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Network Fracture",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_network_fracture_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 4): Disables up to 32 devices and strikes up to 12 hostiles in 30m (10% HP backlash).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_network_fracture_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "THE BLACKWALL",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_the_blackwall_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Black Deck (Tier 5): Unleashes Blackwall Gateway across 35m, shuts down all devices, overcharges RAM/Int, and marks world state (20% HP backlash).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_skill_the_blackwall_desc"
             }
           ]
         }

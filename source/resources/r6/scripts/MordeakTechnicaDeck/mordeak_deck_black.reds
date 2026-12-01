@@ -876,6 +876,58 @@ public class BlackDeck extends ScriptableSystem {
     }
     return devData.GetProficiencyLevel(gamedataProficiencyType.StreetCred);
   }
+
+  // Triggered natively when a Black Deck skill is uploaded via Cyberpunk's Tab scanner
+  public func HandleNativeScannerAction(player: wref<PlayerPuppet>, target: wref<GameObject>, actionName: CName) -> Bool {
+    switch actionName {
+      case n"Mordeak_Deck_BlackICE":
+        return this.ActivateAbility(player, "BlackICE", target);
+      case n"Mordeak_Deck_ViralAttack":
+        return this.ActivateAbility(player, "ViralAttack", target);
+      case n"Mordeak_Deck_CorruptionSpread":
+        return this.ActivateAbility(player, "CorruptionSpread", target);
+      case n"Mordeak_Deck_KillerApplication":
+        return this.ActivateAbility(player, "KillerApplication", target);
+      case n"Mordeak_Deck_NetrunnerHunt":
+        return this.ActivateAbility(player, "NetrunnerHunt", target);
+      case n"Mordeak_Deck_DataTheft":
+        return this.ActivateAbility(player, "DataTheft", target);
+      case n"Mordeak_Deck_SuicideRunICE":
+        return this.ActivateAbility(player, "SuicideRunICE", target);
+      case n"Mordeak_Deck_NetworkFracture":
+        return this.ActivateAbility(player, "NetworkFracture", target);
+      case n"Mordeak_Deck_TheBlackwall":
+        return this.ActivateAbility(player, "TheBlackwall", target);
+      default:
+        return false;
+    }
+  }
+}
+
+// ==============================================================================
+// NATIVE TAB SCANNER COMPLETION HOOK (Black Deck Built-In Skills)
+// ==============================================================================
+
+@wrapMethod(BaseScriptableAction)
+public func CompleteAction(gameInstance: GameInstance) -> Void {
+  wrappedMethod(gameInstance);
+
+  let record = this.GetObjectActionRecord();
+  if !IsDefined(record) {
+    return;
+  }
+
+  let blackDeck = BlackDeck.Get(gameInstance);
+  if !IsDefined(blackDeck) {
+    return;
+  }
+
+  let player = this.GetExecutor() as PlayerPuppet;
+  if !IsDefined(player) {
+    player = GetPlayer(gameInstance);
+  }
+  let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as GameObject;
+  blackDeck.HandleNativeScannerAction(player, target, record.ActionName());
 }
 
 // ==============================================================================

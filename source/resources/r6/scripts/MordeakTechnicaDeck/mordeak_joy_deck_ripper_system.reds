@@ -874,7 +874,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
 
     let nextTier = ownedTier + 1;
     let reqCred = this.GetRequiredBedCredForDeckTier(nextTier);
-    return "Account check complete — your Tier " + IntToString(ownedTier) + " Joy Deck needs Negotiable Affection Bed Cred Level " + IntToString(reqCred) + " for Tier " + IntToString(nextTier) + " chop-doc authorization (Current: " + IntToString(bedCred) + "). Put in a few more shifts on Jig-Jig Street, or toggle off 'Require Bed Cred' in F8 to skip the line. - MT";
+    return "Account check complete — your Tier " + IntToString(ownedTier) + " Joy Deck needs Negotiable Affection Bed Cred Level " + IntToString(reqCred) + " for Tier " + IntToString(nextTier) + " ripperdoc authorization (Current: " + IntToString(bedCred) + "). Put in a few more shifts around Night City and check back with us. - MT";
   }
 
   public func SendJoyDeckUpgradeStatusText(player: wref<PlayerPuppet>) -> Void {

@@ -91,25 +91,59 @@ Items.Mordeak_JoyDeck:
   $base: Items.Mordeak_JoyDeck_Base
   quality: Quality.Common
   nextUpgradeItem: Items.Mordeak_JoyDeck_Uncommon
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_SweetTalk
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
 
 Items.Mordeak_JoyDeck_Uncommon:
   $base: Items.Mordeak_JoyDeck_Base
   quality: Quality.Uncommon
   nextUpgradeItem: Items.Mordeak_JoyDeck_Rare
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_SweetTalk
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_NegotiableTerms
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
 
 Items.Mordeak_JoyDeck_Rare:
   $base: Items.Mordeak_JoyDeck_Base
   quality: Quality.Rare
   nextUpgradeItem: Items.Mordeak_JoyDeck_Epic
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_SweetTalk
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_NegotiableTerms
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
+    - !append QuickHack.Mordeak_Deck_VelvetRopes
+    - !append QuickHack.Mordeak_Deck_HeartStopper
 
 Items.Mordeak_JoyDeck_Epic:
   $base: Items.Mordeak_JoyDeck_Base
   quality: Quality.Epic
   nextUpgradeItem: Items.Mordeak_JoyDeck_Legendary
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_SweetTalk
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_NegotiableTerms
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
+    - !append QuickHack.Mordeak_Deck_VelvetRopes
+    - !append QuickHack.Mordeak_Deck_HeartStopper
+    - !append QuickHack.Mordeak_Deck_DesireMachine
+    - !append QuickHack.Mordeak_Deck_PureJoy
 
 Items.Mordeak_JoyDeck_Legendary:
   $base: Items.Mordeak_JoyDeck_Base
   quality: Quality.Legendary
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_SweetTalk
+    - !append QuickHack.Mordeak_Deck_VelvetVoice
+    - !append QuickHack.Mordeak_Deck_NegotiableTerms
+    - !append QuickHack.Mordeak_Deck_CharmOffensive
+    - !append QuickHack.Mordeak_Deck_VelvetRopes
+    - !append QuickHack.Mordeak_Deck_HeartStopper
+    - !append QuickHack.Mordeak_Deck_DesireMachine
+    - !append QuickHack.Mordeak_Deck_PureJoy
+    - !append QuickHack.Mordeak_Deck_NegotiableFate
 
 # ==============================================================================
 # 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain)
@@ -133,25 +167,60 @@ Items.Mordeak_NetDeck:
   $base: Items.Mordeak_NetDeck_Base
   quality: Quality.Common
   nextUpgradeItem: Items.Mordeak_NetDeck_Uncommon
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_QuickIntrusion
 
 Items.Mordeak_NetDeck_Uncommon:
   $base: Items.Mordeak_NetDeck_Base
   quality: Quality.Uncommon
   nextUpgradeItem: Items.Mordeak_NetDeck_Rare
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_QuickIntrusion
+    - !append QuickHack.Mordeak_Deck_FullSystemDump
+    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
 
 Items.Mordeak_NetDeck_Rare:
   $base: Items.Mordeak_NetDeck_Base
   quality: Quality.Rare
   nextUpgradeItem: Items.Mordeak_NetDeck_Epic
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_QuickIntrusion
+    - !append QuickHack.Mordeak_Deck_FullSystemDump
+    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
+    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
+    - !append QuickHack.Mordeak_Deck_SilentBreach
 
 Items.Mordeak_NetDeck_Epic:
   $base: Items.Mordeak_NetDeck_Base
   quality: Quality.Epic
   nextUpgradeItem: Items.Mordeak_NetDeck_Legendary
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_QuickIntrusion
+    - !append QuickHack.Mordeak_Deck_FullSystemDump
+    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
+    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
+    - !append QuickHack.Mordeak_Deck_SilentBreach
+    - !append QuickHack.Mordeak_Deck_PhantomTrace
+    - !append QuickHack.Mordeak_Deck_MultiQuickhack
 
 Items.Mordeak_NetDeck_Legendary:
   $base: Items.Mordeak_NetDeck_Base
   quality: Quality.Legendary
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_ScanNetwork
+    - !append QuickHack.Mordeak_Deck_QuickIntrusion
+    - !append QuickHack.Mordeak_Deck_FullSystemDump
+    - !append QuickHack.Mordeak_Deck_CascadingQuickhack
+    - !append QuickHack.Mordeak_Deck_NetrunnerMastery
+    - !append QuickHack.Mordeak_Deck_SilentBreach
+    - !append QuickHack.Mordeak_Deck_PhantomTrace
+    - !append QuickHack.Mordeak_Deck_MultiQuickhack
+    - !append QuickHack.Mordeak_Deck_NetworkGhost
+    - !append QuickHack.Mordeak_Deck_TotalSystemControl
 
 # ==============================================================================
 # 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain)
@@ -176,6 +245,9 @@ Items.Mordeak_BlackDeck:
   $base: Items.Mordeak_BlackDeck_Base
   quality: Quality.Common
   nextUpgradeItem: Items.Mordeak_BlackDeck_Uncommon
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_ViralAttack
 
 Items.Mordeak_BlackDeck_Uncommon:
   $base: Items.Mordeak_BlackDeck_Base
@@ -183,6 +255,11 @@ Items.Mordeak_BlackDeck_Uncommon:
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier2
   nextUpgradeItem: Items.Mordeak_BlackDeck_Rare
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_ViralAttack
+    - !append QuickHack.Mordeak_Deck_CorruptionSpread
+    - !append QuickHack.Mordeak_Deck_KillerApplication
 
 Items.Mordeak_BlackDeck_Rare:
   $base: Items.Mordeak_BlackDeck_Base
@@ -190,6 +267,13 @@ Items.Mordeak_BlackDeck_Rare:
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier3
   nextUpgradeItem: Items.Mordeak_BlackDeck_Epic
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_ViralAttack
+    - !append QuickHack.Mordeak_Deck_CorruptionSpread
+    - !append QuickHack.Mordeak_Deck_KillerApplication
+    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
+    - !append QuickHack.Mordeak_Deck_DataTheft
 
 Items.Mordeak_BlackDeck_Epic:
   $base: Items.Mordeak_BlackDeck_Base
@@ -197,12 +281,31 @@ Items.Mordeak_BlackDeck_Epic:
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier4
   nextUpgradeItem: Items.Mordeak_BlackDeck_Legendary
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_ViralAttack
+    - !append QuickHack.Mordeak_Deck_CorruptionSpread
+    - !append QuickHack.Mordeak_Deck_KillerApplication
+    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
+    - !append QuickHack.Mordeak_Deck_DataTheft
+    - !append QuickHack.Mordeak_Deck_SuicideRunICE
+    - !append QuickHack.Mordeak_Deck_NetworkFracture
 
 Items.Mordeak_BlackDeck_Legendary:
   $base: Items.Mordeak_BlackDeck_Base
   quality: Quality.Legendary
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier5
+  objectActions:
+    - !append QuickHack.Mordeak_Deck_BlackICE
+    - !append QuickHack.Mordeak_Deck_ViralAttack
+    - !append QuickHack.Mordeak_Deck_CorruptionSpread
+    - !append QuickHack.Mordeak_Deck_KillerApplication
+    - !append QuickHack.Mordeak_Deck_NetrunnerHunt
+    - !append QuickHack.Mordeak_Deck_DataTheft
+    - !append QuickHack.Mordeak_Deck_SuicideRunICE
+    - !append QuickHack.Mordeak_Deck_NetworkFracture
+    - !append QuickHack.Mordeak_Deck_TheBlackwall
 
 # ==============================================================================
 # JOY DECK MASTER CERTIFICATE REWARD ITEM

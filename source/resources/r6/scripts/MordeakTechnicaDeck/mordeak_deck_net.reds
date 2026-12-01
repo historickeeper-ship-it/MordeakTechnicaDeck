@@ -193,6 +193,10 @@ public class NetDeck extends ScriptableSystem {
   }
 
   public func ActivateAbility(player: wref<PlayerPuppet>, abilityName: String, target: wref<GameObject>) -> Bool {
+    return this.ExecuteAbilityInternal(player, abilityName, target, true);
+  }
+
+  private func ExecuteAbilityInternal(player: wref<PlayerPuppet>, abilityName: String, target: wref<GameObject>, consumeRam: Bool) -> Bool {
     if !IsDefined(player) {
       return false;
     }
@@ -235,8 +239,8 @@ public class NetDeck extends ScriptableSystem {
       return false;
     }
 
-    // Check & consume RAM
-    if enforceReqs && !this.HasEnoughRam(player, ability.ramCost) {
+    // Check RAM only for direct API calls (Tab scanner deducts RAM natively on upload)
+    if consumeRam && enforceReqs && !this.HasEnoughRam(player, ability.ramCost) {
       this.ShowFeedback(player, "Insufficient RAM for " + ability.displayName + " (" + IntToString(Cast<Int32>(ability.ramCost)) + " RAM required).");
       return false;
     }
@@ -276,7 +280,7 @@ public class NetDeck extends ScriptableSystem {
     }
 
     if success {
-      if enforceReqs && ability.ramCost > 0.0 {
+      if consumeRam && enforceReqs && ability.ramCost > 0.0 {
         this.ModifyPlayerRam(player, -ability.ramCost);
       }
       this.StartCooldown(abilityName, ability.cooldown);
@@ -742,4 +746,58 @@ public class NetDeck extends ScriptableSystem {
   public func GetAllAbilities() -> array<ref<NetDeckAbility>> {
     return this.m_abilities;
   }
+
+  // Triggered natively when a Net Deck skill is uploaded via Cyberpunk's Tab scanner
+  public func HandleNativeScannerAction(player: wref<PlayerPuppet>, target: wref<GameObject>, actionName: CName) -> Bool {
+    switch actionName {
+      case n"Mordeak_Deck_ScanNetwork":
+        return this.ExecuteAbilityInternal(player, "ScanNetwork", target, false);
+      case n"Mordeak_Deck_QuickIntrusion":
+        return this.ExecuteAbilityInternal(player, "QuickIntrusion", target, false);
+      case n"Mordeak_Deck_FullSystemDump":
+        return this.ExecuteAbilityInternal(player, "FullSystemDump", target, false);
+      case n"Mordeak_Deck_CascadingQuickhack":
+        return this.ExecuteAbilityInternal(player, "CascadingQuickhack", target, false);
+      case n"Mordeak_Deck_NetrunnerMastery":
+        return this.ExecuteAbilityInternal(player, "NetrunnerMastery", target, false);
+      case n"Mordeak_Deck_SilentBreach":
+        return this.ExecuteAbilityInternal(player, "SilentBreach", target, false);
+      case n"Mordeak_Deck_PhantomTrace":
+        return this.ExecuteAbilityInternal(player, "PhantomTrace", target, false);
+      case n"Mordeak_Deck_MultiQuickhack":
+        return this.ExecuteAbilityInternal(player, "MultiQuickhack", target, false);
+      case n"Mordeak_Deck_NetworkGhost":
+        return this.ExecuteAbilityInternal(player, "NetworkGhost", target, false);
+      case n"Mordeak_Deck_TotalSystemControl":
+        return this.ExecuteAbilityInternal(player, "TotalSystemControl", target, false);
+      default:
+        return false;
+    }
+  }
+}
+
+// ==============================================================================
+// NATIVE TAB SCANNER COMPLETION HOOK (Net Deck Built-In Skills)
+// ==============================================================================
+
+@wrapMethod(BaseScriptableAction)
+public func CompleteAction(gameInstance: GameInstance) -> Void {
+  wrappedMethod(gameInstance);
+
+  let record = this.GetObjectActionRecord();
+  if !IsDefined(record) {
+    return;
+  }
+
+  let netDeck = NetDeck.Get(gameInstance);
+  if !IsDefined(netDeck) {
+    return;
+  }
+
+  let player = this.GetExecutor() as PlayerPuppet;
+  if !IsDefined(player) {
+    player = GetPlayer(gameInstance);
+  }
+  let target = GameInstance.FindEntityByID(gameInstance, this.GetRequesterID()) as GameObject;
+  netDeck.HandleNativeScannerAction(player, target, record.ActionName());
 }

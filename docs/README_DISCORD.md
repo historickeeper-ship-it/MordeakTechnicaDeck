@@ -3,7 +3,7 @@
 Black-market cyberware mod adding **3 Tier 1–5 cyberdecks**, **28 tier-unlocked skills**, **12 tiered custom quickhacks**, and **3 unlock quests** — configured in-game via **DVRCF (`F8`)**.
 
 ## 3 Cyberdecks (Tier 1 → Tier 5)
-Upgrade at ripperdocs (`Common` → `Legendary`) to unlock higher-tier skills:
+Upgrade at ripperdocs (`Common` → `Legendary`) to unlock built-in skills directly in the native **`Tab` scanner menu** (no quickhack slots used):
 - **Joy Deck (9 skills)** — Social, stealth & economy: Cool boosts, 20% vendor favor, 15m mass charm, VIP stealth, 30s ally, +50% sell & Street Cred, non-lethal pacify, *Negotiable Fate* (all Attributes 20).
 - **Net Deck (10 skills, RAM)** — Netrunning: 25m scan, RAM regen & discounts, system dumps, trace wipes, triple *Multi-Quickhack*, *Network Ghost*, *Total System Control* (turret/camera takeover).
 - **Black Deck (9 skills, endgame)** — Rogue AI warfare with **3x–6x** upgrade costs & **Lv.35–55 / Cred 20–50** gates: Black ICE, Contagion spread, cyberware fry, network fracture, and **THE BLACKWALL**.

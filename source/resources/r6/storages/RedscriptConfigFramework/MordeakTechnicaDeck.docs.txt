@@ -10,7 +10,7 @@
 
 [list]
 [*][b]3 Upgradeable Cyberdecks (Tier 1 -> Tier 5):[/b] [color=#ff4db8]Joy Deck[/color], [color=#00e5ff]Net Deck[/color], and [color=#ff3333]Black Deck[/color] — unlocked through dedicated narrative quests and upgradeable natively at ripperdocs from Common to Legendary to unlock new active skills at every tier.
-[*][b]28 Active Deck Skills:[/b] Trigger any unlocked skill from the [b]Joy Deck[/b], [b]Net Deck[/b], or [b]Black Deck[/b] tabs in this menu ([b]F8[/b]). Single-target abilities automatically lock onto the NPC or device under your crosshair.
+[*][b]28 Built-In Deck Skills (Native Tab Scanner):[/b] Unlocked automatically as each cyberdeck upgrades from Tier 1 to Tier 5 and deployed directly from Cyberpunk's native [b]Tab[/b] scanner menu with custom deck icons, tooltips, and RAM costs — without consuming quickhack shard slots.
 [*][b]12 Tiered Custom Quickhacks (Tier 2 -> Tier 5):[/b] Fully plug-and-play on [b]any default/vanilla cyberdeck[/b] or Mordeak cyberdeck across Uncommon (T2), Rare (T3), Epic (T4), and Legendary (T5), with tier-scaled effects, prices, and bonus synergies for Mordeak cyberware ([i]Velvet Touch[/i], [i]NeverLock[/i], [i]RawDog[/i], [i]SmoothSkin[/i]).
 [*][b]3 Deck Unlock Quests (Quest Rewards Only):[/b] None of the three cyberdecks can be bought at vendors or ripperdocs — they unlock strictly through their dedicated quests in sequential order ([color=#ff4db8]Joy Deck[/color] -> [color=#00e5ff]Net Deck[/color] -> [color=#ff3333]Black Deck[/color]). Watch for incoming messages and map markers [i](details omitted to avoid spoilers)[/i].
 [*][b]6 Netrunner & Tech Vendors:[/b] Tiered quickhacks stocked individually across Kabuki, Japantown, Vista del Rey, Coastview, Downtown, and Dogtown Stadium with level-gated tiers and dynamic pricing.
@@ -91,7 +91,7 @@ Every quickhack comes in [b]4 tiers[/b] ([b]Tier 2 Uncommon[/b], [b]Tier 3 Rare[
 [list]
 [*]None of the three cyberdecks can be purchased at vendors or ripperdocs — they are [b]quest rewards only[/b] and unlock sequentially in order: [b]Joy Deck -> Net Deck -> Black Deck[/b].
 [*]Watch for incoming phone messages and follow your map markers to discover and complete each quest, then upgrade your unlocked decks natively through Tier 5 at ripperdocs.
-[*]Lost track of an active objective? Use the [b]Replay Active Quest Objective[/b] button inside the deck's tab in this menu ([b]F8[/b]) at any time, or toggle individual unlock quests in [b]Rippers & Features[/b].
+[*]Lost track of an active objective? Use the [b]Quests & Status[/b] tab in this menu ([b]F8[/b]) at any time, or toggle individual unlock quests in [b]Rippers & Features[/b].
 [/list]
 
 [size=4][b]Ripperdocs & Vendors[/b][/size]
@@ -111,7 +111,6 @@ All settings save automatically to [b]r6\storages\RedscriptConfigFramework\Morde
 [*][b]Enable Mod[/b] (Default: ON): Master toggle for Mordeak Technica Deck runtime systems.
 [*][b]Debug Mode[/b] (Default: OFF): Enables diagnostic log output for troubleshooting.
 [*][b]Verbose Logging[/b] (Default: OFF): Logs detailed progression, synergy, and ripperdoc events.
-[*][b]Performance Mode[/b] (Low / [b]Balanced[/b] / High): Adjusts background polling frequency for quests, mappins, and progression updates.
 [*][b]Reset All Settings to Defaults[/b] (Button): Immediately restores every setting in the mod to its factory default.
 [/list]
 

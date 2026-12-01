@@ -7,7 +7,7 @@ A Cyberpunk 2077 (v2.0+) gameplay mod introducing the **Mordeak Technica** black
 ## Core Features
 
 - **3 Custom Cyberdecks (Tier 1 → Tier 5)**: Upgradeable natively at ripperdocs from **Tier 1 (Common)** to **Tier 5 (Legendary)**, automatically unlocking new abilities at every tier.
-- **28 Active Deck Skills**: Triggerable directly in-game through the DVRCF menu (`F8`), with crosshair auto-targeting, cooldowns, RAM costs, neural backlash, and vendor economy hooks.
+- **28 Built-In Cyberdeck Skills (Native `Tab` Scanner)**: Unlocked automatically as each deck upgrades through Tier 5 and deployed directly from Cyberpunk's native `Tab` scanner menu with custom deck icons, descriptions, and RAM costs — without using quickhack shard slots.
 - **12 Tiered Custom Quickhacks (Tier 2 → Tier 5)**: Slottable quickhack programs across **Uncommon (T2)**, **Rare (T3)**, **Epic (T4)**, and **Legendary (T5)** with tier-scaled payloads, upload speeds, prices, and cyberware synergies (*Velvet Touch*, *NeverLock*, *RawDog*, *SmoothSkin*).
 - **3 Deck Unlock Quests (Quest Rewards Only)**: None of the three cyberdecks can be purchased at vendors or ripperdocs — each deck unlocks strictly as a quest reward in sequential order (**Joy Deck → Net Deck → Black Deck**). Watch for incoming messages and follow your map markers *(details kept spoiler-free)*.
 - **6 Night City & Dogtown Vendors**: Tiered quickhacks injected via TweakXL into **Kabuki**, **Japantown**, **Vista del Rey**, **Coastview**, **Downtown**, and **Dogtown Stadium** netrunner/tech shops with level-gated tier stock (T2 Lv.1+, T3 Lv.20+, T4 Lv.30+, T5 Lv.40+) and dynamic pricing.
@@ -104,11 +104,11 @@ Every custom quickhack is available across **4 tiers** (**Tier 2 Uncommon**, **T
 
 Press **`F8`** in-game to open the **Redscript Configuration Framework** hub and select **Mordeak Technica Deck**:
 
-- **General**: Toggle mod, debug/verbose logging, performance mode, and Reset Defaults button.
+- **General**: Toggle mod, debug/verbose logging, and Reset Defaults button.
 - **Progression**: Choose difficulty presets (**Default**, **Hardcore**, **Casual**, **Creative**), tune Eddie Cost & Bed Cred multipliers, and toggle requirement enforcement.
 - **Rippers & Features**: Configure ripperdoc location rules, deck unlock quests, *Negotiable Affection* sync, and *DollChip* integration.
 - **UI & Notifications**: Toggle notifications, style (*Text Message*, *Notification*, *Silent*), HUD position, opacity, and theme.
-- **Joy Deck / Net Deck / Black Deck Tabs**: Activate any unlocked deck skill directly from the menu (single-target skills automatically target the NPC or device under your crosshair).
+- **Quests & Status**: Check Joy Deck Bed Cred upgrade clearance or replay an active Net/Black Deck quest objective. *(All 28 built-in cyberdeck skills deploy directly from the native `Tab` scanner menu.)*
 
 ---
 
