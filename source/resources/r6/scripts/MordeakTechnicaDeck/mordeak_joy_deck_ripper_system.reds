@@ -751,16 +751,85 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     }
   }
 
+  public func GetTierForJoyDeckTDBID(tdbid: TweakDBID) -> Int32 {
+    if tdbid == t"Items.Mordeak_JoyDeck_Legendary" {
+      return 5;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Epic" {
+      return 4;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Rare" {
+      return 3;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck_Uncommon" {
+      return 2;
+    }
+    if tdbid == t"Items.Mordeak_JoyDeck" {
+      return 1;
+    }
+    return 0;
+  }
+
+  private func ResolveJoyDeckItemTier(itemData: wref<gameItemData>) -> Int32 {
+    if !IsDefined(itemData) {
+      return 0;
+    }
+    let idTier = this.GetTierForJoyDeckTDBID(ItemID.GetTDBID(itemData.GetID()));
+    if !itemData.HasTag(n"JoyDeck") && idTier <= 0 {
+      return 0;
+    }
+    let qualityTier = this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
+    return qualityTier > idTier ? qualityTier : idTier;
+  }
+
   public func GetOwnedJoyDeckTier(player: wref<PlayerPuppet>) -> Int32 {
     if !IsDefined(player) {
       return 0;
     }
 
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    let game = this.GetGameInstance();
+    let ts = GameInstance.GetTransactionSystem(game);
     if !IsDefined(ts) {
       return 0;
     }
 
+    let bestTier = 0;
+
+    // 1. Check all equipped SystemReplacementCW slots directly (seed-agnostic; catches ripperdoc-upgraded decks)
+    let eqData = EquipmentSystem.GetData(player);
+    if IsDefined(eqData) {
+      let slotCount = eqData.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+      let slotIdx = 0;
+      while slotIdx < slotCount {
+        let equippedID = eqData.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slotIdx);
+        if ItemID.IsValid(equippedID) {
+          let equippedData = ts.GetItemData(player, equippedID);
+          let eqTier = this.ResolveJoyDeckItemTier(equippedData);
+          if eqTier > bestTier {
+            bestTier = eqTier;
+          }
+        }
+        slotIdx += 1;
+      }
+    }
+
+    // 2. Check all inventory/equipped items tagged "JoyDeck" (seed-agnostic for upgraded/plus tiers)
+    let ownedDecks: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, n"JoyDeck", ownedDecks);
+    let i = 0;
+    while i < ArraySize(ownedDecks) {
+      let itemTier = this.ResolveJoyDeckItemTier(ownedDecks[i]);
+      if itemTier > bestTier {
+        bestTier = itemTier;
+      }
+      i += 1;
+    }
+
+    if bestTier > 0 {
+      return bestTier;
+    }
+
+    // 3. Fallback unseeded TDBID check
     let t = 5;
     while t >= 1 {
       let deckID = ItemID.FromTDBID(this.GetJoyDeckTDBIDForTier(t));

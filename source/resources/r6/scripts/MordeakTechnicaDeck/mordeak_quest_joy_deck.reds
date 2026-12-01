@@ -301,12 +301,26 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.ActivateH10Parcel();
   }
 
+  private func PlayerOwnsAnyJoyDeck(player: wref<PlayerPuppet>) -> Bool {
+    if !IsDefined(player) {
+      return false;
+    }
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if !IsDefined(ts) {
+      return false;
+    }
+    let ownedDecks: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, n"JoyDeck", ownedDecks);
+    if ArraySize(ownedDecks) > 0 {
+      return true;
+    }
+    return ts.GetItemQuantity(player, ItemID.FromTDBID(t"Items.Mordeak_JoyDeck")) > 0;
+  }
+
   private func CheckPlayerPickupAtH10(player: wref<PlayerPuppet>) -> Void {
     let game = this.GetGameInstance();
-    let ts = GameInstance.GetTransactionSystem(game);
-    let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
 
-    if IsDefined(ts) && ts.GetItemQuantity(player, deckID) > 0 {
+    if this.PlayerOwnsAnyJoyDeck(player) {
       this.CompleteQuest(player);
       return;
     }
@@ -346,9 +360,9 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     let game = this.GetGameInstance();
     let ts = GameInstance.GetTransactionSystem(game);
     if IsDefined(ts) {
-      // Grant Joy Deck cyberware item
+      // Grant Joy Deck cyberware item (only if V does not already own/equip any Joy Deck tier)
       let deckID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck");
-      if ts.GetItemQuantity(player, deckID) <= 0 {
+      if !this.PlayerOwnsAnyJoyDeck(player) {
         ts.GiveItem(player, deckID, 1);
       }
 

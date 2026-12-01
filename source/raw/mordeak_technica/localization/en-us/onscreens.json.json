@@ -821,6 +821,132 @@
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "mordeak_skill_the_blackwall_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Joyware Suite: -{float_0}% enemy trace speed and +{float_1}% quickhack upload speed. Upgrades unlock via Bed Cred at supported ripperdocs.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_passive_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills (0 RAM): Sweet Talk (+3 Cool, stealth), Velvet Voice (calm & daze target).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_t1_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills (0 RAM): Sweet Talk, Velvet Voice, Negotiable Terms (20% better vendor prices), Charm Offensive (calms nearby NPCs).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_t2_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills (0 RAM): Sweet Talk, Velvet Voice, Negotiable Terms, Charm Offensive, Velvet Ropes (Jig-Jig VIP & cloak), Heart Stopper (converts NPC into ally).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_t3_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills (0 RAM): Includes Desire Machine (+50% sell/payout value & Street Cred) and Pure Joy (non-lethal emotional pacification) plus all Tier 1–3 Joy Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_t4_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills (0 RAM): Includes Negotiable Fate (raises all Attributes to 20 for 60s & calms nearby hostiles) plus all Tier 1–4 Joy Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_joy_t5_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Precision Netrunning Suite: +{float_0}% quickhack upload speed and +{float_1}% RAM recovery rate.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_passive_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Scan Network (25m wall-hack ping), Quick Intrusion (+4 Int & combat RAM regen).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_t1_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Scan Network, Quick Intrusion, Full System Dump (extract eddies/components & disable target), Cascading Quickhack (-2 RAM cost & regen).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_t2_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes Netrunner Mastery (+6 Max RAM, +5 Int) and Silent Breach (clear trace & wipe memory) plus Tier 1–2 Net Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_t3_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes Phantom Trace (wipe trace & drop combat) and Multi-Quickhack (triple combat upload + 2 RAM refund) plus Tier 1–3 Net Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_t4_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes Network Ghost (mass device shutdown & cloak) and Total System Control (friendly turrets/cameras & +10 RAM) plus Tier 1–4 Net Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_net_t5_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Rogue AI Architecture: +{float_0}% quickhack upload speed and +{float_1}% RAM recovery rate. High-tier Black ICE skills inflict non-lethal neural HP backlash.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_passive_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Black ICE (Overload + Overheat, +4 Int), Viral Attack (spreading Contagion, 5% HP backlash).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_t1_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Black ICE, Viral Attack, Corruption Spread (AoE blind/glitch & device shutdown), Killer Application (Malfunction + Overload + System Collapse).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_t2_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes Netrunner Hunt (40m ping & multi-target Overload) and Data Theft (siphons Eddies & Legendary component) plus Tier 1–2 Black Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_t3_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes Suicide Run ICE (15% HP backlash) and Network Fracture (30m mass device & hostile strike, 10% HP backlash) plus Tier 1–3 Black Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_t4_ui"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Built-in Scanner Skills: Includes THE BLACKWALL (35m Blackwall Gateway strike, total shutdown, +12 RAM / +8 Int, 20% HP backlash) plus all Tier 1–4 Black Deck skills.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "mordeak_deck_black_t5_ui"
             }
           ]
         }

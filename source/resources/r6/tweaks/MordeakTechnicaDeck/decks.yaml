@@ -1,7 +1,10 @@
 # Mordeak Technica Deck - Cyberdecks & Tier 1-5 Progression Data (TweakXL)
 # Each deck starts at Tier 1 (Common) and upgrades natively at ripperdocs via
 # nextUpgradeItem through Tier 2 (Uncommon), Tier 3 (Rare), Tier 4 (Epic), and
-# Tier 5 (Legendary). Deck skills unlock automatically at each deck tier.
+# Tier 5 (Legendary). Each tier inherits a matching Cyberpunk 2.0+ Advanced
+# cyberdeck chassis for proper RAM, Quickhack Slots, Buffer Size, Cyberware
+# Capacity, and Device/Vehicle quickhack tiers, while overriding OnEquip so the
+# card displays the deck's actual passives and built-in Tab scanner abilities.
 
 # ==============================================================================
 # CYBERDECK PRICE MODIFIERS
@@ -69,16 +72,19 @@ UIIcon.Mordeak_BlackDeck:
   atlasPartName: mordeak_deck_black
 
 # ==============================================================================
-# 1. JOY DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# 1. JOY DECK (Tier 1 -> Tier 5 Upgrade Chain — Social, Charm, Stealth & Economy)
 # ==============================================================================
 
-Items.Mordeak_JoyDeck_Base:
-  $base: Items.MilitechParaline
+Items.Mordeak_JoyDeck:
+  $base: Items.AdvancedMilitechParalineMKICommon
   displayName: LocKey#mordeak_deck_joy_name
   localizedDescription: LocKey#mordeak_deck_joy_desc
   icon: UIIcon.Mordeak_JoyDeck
   iconPath: Mordeak_JoyDeck
   equipArea: EquipmentArea.SystemReplacementCW
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_JoyDeck_Uncommon
+  variants: [Variants.Humanity8Cost]
   buyPrice:
     - Price.Mordeak_JoyDeck
   tags:
@@ -86,19 +92,87 @@ Items.Mordeak_JoyDeck_Base:
     - !append MordeakDeck
     - !append JoyDeck
     - !append NegotiableAffection
-
-Items.Mordeak_JoyDeck:
-  $base: Items.Mordeak_JoyDeck_Base
-  quality: Quality.Common
-  nextUpgradeItem: Items.Mordeak_JoyDeck_Uncommon
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 1
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.HackRevealPositionModifier
+          value: -0.10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 5
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [10, 5]
+        localizedDescription: LocKey#mordeak_deck_joy_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_joy_t1_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_SweetTalk
     - !append QuickHack.Mordeak_Deck_VelvetVoice
 
 Items.Mordeak_JoyDeck_Uncommon:
-  $base: Items.Mordeak_JoyDeck_Base
+  $base: Items.AdvancedMilitechParalineMKIIUncommon
+  displayName: LocKey#mordeak_deck_joy_name
+  localizedDescription: LocKey#mordeak_deck_joy_desc
+  icon: UIIcon.Mordeak_JoyDeck
+  iconPath: Mordeak_JoyDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Uncommon
   nextUpgradeItem: Items.Mordeak_JoyDeck_Rare
+  variants: [Variants.Humanity12Cost]
+  buyPrice:
+    - Price.Mordeak_JoyDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append JoyDeck
+    - !append NegotiableAffection
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.HackRevealPositionModifier
+          value: -0.15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 10
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [15, 10]
+        localizedDescription: LocKey#mordeak_deck_joy_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_joy_t2_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_SweetTalk
     - !append QuickHack.Mordeak_Deck_VelvetVoice
@@ -106,9 +180,52 @@ Items.Mordeak_JoyDeck_Uncommon:
     - !append QuickHack.Mordeak_Deck_CharmOffensive
 
 Items.Mordeak_JoyDeck_Rare:
-  $base: Items.Mordeak_JoyDeck_Base
+  $base: Items.AdvancedMilitechParalineMKIIIRare
+  displayName: LocKey#mordeak_deck_joy_name
+  localizedDescription: LocKey#mordeak_deck_joy_desc
+  icon: UIIcon.Mordeak_JoyDeck
+  iconPath: Mordeak_JoyDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Rare
   nextUpgradeItem: Items.Mordeak_JoyDeck_Epic
+  variants: [Variants.Humanity14Cost]
+  buyPrice:
+    - Price.Mordeak_JoyDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append JoyDeck
+    - !append NegotiableAffection
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.HackRevealPositionModifier
+          value: -0.20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 15
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [20, 15]
+        localizedDescription: LocKey#mordeak_deck_joy_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_joy_t3_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_SweetTalk
     - !append QuickHack.Mordeak_Deck_VelvetVoice
@@ -118,9 +235,52 @@ Items.Mordeak_JoyDeck_Rare:
     - !append QuickHack.Mordeak_Deck_HeartStopper
 
 Items.Mordeak_JoyDeck_Epic:
-  $base: Items.Mordeak_JoyDeck_Base
+  $base: Items.AdvancedMilitechParalineMKIVEpic
+  displayName: LocKey#mordeak_deck_joy_name
+  localizedDescription: LocKey#mordeak_deck_joy_desc
+  icon: UIIcon.Mordeak_JoyDeck
+  iconPath: Mordeak_JoyDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Epic
   nextUpgradeItem: Items.Mordeak_JoyDeck_Legendary
+  variants: [Variants.Humanity16Cost]
+  buyPrice:
+    - Price.Mordeak_JoyDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append JoyDeck
+    - !append NegotiableAffection
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 8
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.HackRevealPositionModifier
+          value: -0.25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 20
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [25, 20]
+        localizedDescription: LocKey#mordeak_deck_joy_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_joy_t4_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_SweetTalk
     - !append QuickHack.Mordeak_Deck_VelvetVoice
@@ -132,8 +292,51 @@ Items.Mordeak_JoyDeck_Epic:
     - !append QuickHack.Mordeak_Deck_PureJoy
 
 Items.Mordeak_JoyDeck_Legendary:
-  $base: Items.Mordeak_JoyDeck_Base
+  $base: Items.AdvancedMilitechParalineMKVLegendary
+  displayName: LocKey#mordeak_deck_joy_name
+  localizedDescription: LocKey#mordeak_deck_joy_desc
+  icon: UIIcon.Mordeak_JoyDeck
+  iconPath: Mordeak_JoyDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Legendary
+  variants: [Variants.Humanity18Cost]
+  buyPrice:
+    - Price.Mordeak_JoyDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append JoyDeck
+    - !append NegotiableAffection
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: AdditiveMultiplier
+          statType: BaseStats.HackRevealPositionModifier
+          value: -0.30
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 25
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [30, 25]
+        localizedDescription: LocKey#mordeak_deck_joy_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_joy_t5_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_SweetTalk
     - !append QuickHack.Mordeak_Deck_VelvetVoice
@@ -146,35 +349,105 @@ Items.Mordeak_JoyDeck_Legendary:
     - !append QuickHack.Mordeak_Deck_NegotiableFate
 
 # ==============================================================================
-# 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# 2. NET DECK (Tier 1 -> Tier 5 Upgrade Chain — Precision Netrunning & Control)
 # ==============================================================================
 
-Items.Mordeak_NetDeck_Base:
-  $base: Items.TetratronicRippler
+Items.Mordeak_NetDeck:
+  $base: Items.AdvancedTetratronicRipplerMKICommon
   displayName: LocKey#mordeak_deck_net_name
   localizedDescription: LocKey#mordeak_deck_net_desc
   icon: UIIcon.Mordeak_NetDeck
   iconPath: Mordeak_NetDeck
   equipArea: EquipmentArea.SystemReplacementCW
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_NetDeck_Uncommon
+  variants: [Variants.Humanity12Cost]
   buyPrice:
     - Price.Mordeak_NetDeck
   tags:
     - !append MordeakTechnica
     - !append MordeakDeck
     - !append NetDeck
-
-Items.Mordeak_NetDeck:
-  $base: Items.Mordeak_NetDeck_Base
-  quality: Quality.Common
-  nextUpgradeItem: Items.Mordeak_NetDeck_Uncommon
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.10
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [10, 10]
+        localizedDescription: LocKey#mordeak_deck_net_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_net_t1_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_ScanNetwork
     - !append QuickHack.Mordeak_Deck_QuickIntrusion
 
 Items.Mordeak_NetDeck_Uncommon:
-  $base: Items.Mordeak_NetDeck_Base
+  $base: Items.AdvancedTetratronicRipplerMKIIUncommon
+  displayName: LocKey#mordeak_deck_net_name
+  localizedDescription: LocKey#mordeak_deck_net_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Uncommon
   nextUpgradeItem: Items.Mordeak_NetDeck_Rare
+  variants: [Variants.Humanity14Cost]
+  buyPrice:
+    - Price.Mordeak_NetDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append NetDeck
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.15
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [15, 15]
+        localizedDescription: LocKey#mordeak_deck_net_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_net_t2_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_ScanNetwork
     - !append QuickHack.Mordeak_Deck_QuickIntrusion
@@ -182,9 +455,51 @@ Items.Mordeak_NetDeck_Uncommon:
     - !append QuickHack.Mordeak_Deck_CascadingQuickhack
 
 Items.Mordeak_NetDeck_Rare:
-  $base: Items.Mordeak_NetDeck_Base
+  $base: Items.AdvancedTetratronicRipplerMKIIIRare
+  displayName: LocKey#mordeak_deck_net_name
+  localizedDescription: LocKey#mordeak_deck_net_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Rare
   nextUpgradeItem: Items.Mordeak_NetDeck_Epic
+  variants: [Variants.Humanity16Cost]
+  buyPrice:
+    - Price.Mordeak_NetDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append NetDeck
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 8
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.20
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [20, 20]
+        localizedDescription: LocKey#mordeak_deck_net_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_net_t3_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_ScanNetwork
     - !append QuickHack.Mordeak_Deck_QuickIntrusion
@@ -194,9 +509,51 @@ Items.Mordeak_NetDeck_Rare:
     - !append QuickHack.Mordeak_Deck_SilentBreach
 
 Items.Mordeak_NetDeck_Epic:
-  $base: Items.Mordeak_NetDeck_Base
+  $base: Items.AdvancedTetratronicRipplerMKIVEpic
+  displayName: LocKey#mordeak_deck_net_name
+  localizedDescription: LocKey#mordeak_deck_net_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Epic
   nextUpgradeItem: Items.Mordeak_NetDeck_Legendary
+  variants: [Variants.Humanity20Cost]
+  buyPrice:
+    - Price.Mordeak_NetDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append NetDeck
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.25
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [25, 25]
+        localizedDescription: LocKey#mordeak_deck_net_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_net_t4_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_ScanNetwork
     - !append QuickHack.Mordeak_Deck_QuickIntrusion
@@ -208,8 +565,50 @@ Items.Mordeak_NetDeck_Epic:
     - !append QuickHack.Mordeak_Deck_MultiQuickhack
 
 Items.Mordeak_NetDeck_Legendary:
-  $base: Items.Mordeak_NetDeck_Base
+  $base: Items.AdvancedTetratronicRipplerMKVLegendary
+  displayName: LocKey#mordeak_deck_net_name
+  localizedDescription: LocKey#mordeak_deck_net_desc
+  icon: UIIcon.Mordeak_NetDeck
+  iconPath: Mordeak_NetDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Legendary
+  variants: [Variants.Humanity25Cost]
+  buyPrice:
+    - Price.Mordeak_NetDeck
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append NetDeck
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 12
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 30
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.35
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [30, 35]
+        localizedDescription: LocKey#mordeak_deck_net_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_net_t5_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_ScanNetwork
     - !append QuickHack.Mordeak_Deck_QuickIntrusion
@@ -223,16 +622,19 @@ Items.Mordeak_NetDeck_Legendary:
     - !append QuickHack.Mordeak_Deck_TotalSystemControl
 
 # ==============================================================================
-# 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain)
+# 3. BLACK DECK (Tier 1 -> Tier 5 Upgrade Chain — Rogue AI & Black ICE Warfare)
 # ==============================================================================
 
-Items.Mordeak_BlackDeck_Base:
-  $base: Items.HauntedCyberdeck_Legendary
+Items.Mordeak_BlackDeck:
+  $base: Items.AdvancedArasakaShadowMKICommon
   displayName: LocKey#mordeak_deck_black_name
   localizedDescription: LocKey#mordeak_deck_black_desc
   icon: UIIcon.Mordeak_BlackDeck
   iconPath: Mordeak_BlackDeck
   equipArea: EquipmentArea.SystemReplacementCW
+  quality: Quality.Common
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Uncommon
+  variants: [Variants.Humanity16Cost]
   buyPrice:
     - Price.Mordeak_BlackDeck
   tags:
@@ -240,21 +642,87 @@ Items.Mordeak_BlackDeck_Base:
     - !append MordeakDeck
     - !append BlackDeck
     - !append RogueAI
-
-Items.Mordeak_BlackDeck:
-  $base: Items.Mordeak_BlackDeck_Base
-  quality: Quality.Common
-  nextUpgradeItem: Items.Mordeak_BlackDeck_Uncommon
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 1
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 10
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.15
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [10, 15]
+        localizedDescription: LocKey#mordeak_deck_black_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_black_t1_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_BlackICE
     - !append QuickHack.Mordeak_Deck_ViralAttack
 
 Items.Mordeak_BlackDeck_Uncommon:
-  $base: Items.Mordeak_BlackDeck_Base
+  $base: Items.AdvancedArasakaShadowMKIIUncommon
+  displayName: LocKey#mordeak_deck_black_name
+  localizedDescription: LocKey#mordeak_deck_black_desc
+  icon: UIIcon.Mordeak_BlackDeck
+  iconPath: Mordeak_BlackDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Uncommon
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Rare
+  variants: [Variants.Humanity20Cost]
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier2
-  nextUpgradeItem: Items.Mordeak_BlackDeck_Rare
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append BlackDeck
+    - !append RogueAI
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 6
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 2
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 15
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.20
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [15, 20]
+        localizedDescription: LocKey#mordeak_deck_black_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_black_t2_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_BlackICE
     - !append QuickHack.Mordeak_Deck_ViralAttack
@@ -262,11 +730,52 @@ Items.Mordeak_BlackDeck_Uncommon:
     - !append QuickHack.Mordeak_Deck_KillerApplication
 
 Items.Mordeak_BlackDeck_Rare:
-  $base: Items.Mordeak_BlackDeck_Base
+  $base: Items.AdvancedArasakaShadowMKIIIRare
+  displayName: LocKey#mordeak_deck_black_name
+  localizedDescription: LocKey#mordeak_deck_black_desc
+  icon: UIIcon.Mordeak_BlackDeck
+  iconPath: Mordeak_BlackDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Rare
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Epic
+  variants: [Variants.Humanity25Cost]
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier3
-  nextUpgradeItem: Items.Mordeak_BlackDeck_Epic
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append BlackDeck
+    - !append RogueAI
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 8
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 3
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 20
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.25
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [20, 25]
+        localizedDescription: LocKey#mordeak_deck_black_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_black_t3_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_BlackICE
     - !append QuickHack.Mordeak_Deck_ViralAttack
@@ -276,11 +785,52 @@ Items.Mordeak_BlackDeck_Rare:
     - !append QuickHack.Mordeak_Deck_DataTheft
 
 Items.Mordeak_BlackDeck_Epic:
-  $base: Items.Mordeak_BlackDeck_Base
+  $base: Items.AdvancedArasakaShadowMKIVEpic
+  displayName: LocKey#mordeak_deck_black_name
+  localizedDescription: LocKey#mordeak_deck_black_desc
+  icon: UIIcon.Mordeak_BlackDeck
+  iconPath: Mordeak_BlackDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Epic
+  nextUpgradeItem: Items.Mordeak_BlackDeck_Legendary
+  variants: [Variants.Humanity30Cost]
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier4
-  nextUpgradeItem: Items.Mordeak_BlackDeck_Legendary
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append BlackDeck
+    - !append RogueAI
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 11
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 4
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 25
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.30
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [25, 30]
+        localizedDescription: LocKey#mordeak_deck_black_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_black_t4_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_BlackICE
     - !append QuickHack.Mordeak_Deck_ViralAttack
@@ -292,10 +842,51 @@ Items.Mordeak_BlackDeck_Epic:
     - !append QuickHack.Mordeak_Deck_NetworkFracture
 
 Items.Mordeak_BlackDeck_Legendary:
-  $base: Items.Mordeak_BlackDeck_Base
+  $base: Items.AdvancedArasakaShadowMKVLegendary
+  displayName: LocKey#mordeak_deck_black_name
+  localizedDescription: LocKey#mordeak_deck_black_desc
+  icon: UIIcon.Mordeak_BlackDeck
+  iconPath: Mordeak_BlackDeck
+  equipArea: EquipmentArea.SystemReplacementCW
   quality: Quality.Legendary
+  variants: [Variants.Humanity35Cost]
   buyPrice:
     - Price.Mordeak_BlackDeck_Tier5
+  tags:
+    - !append MordeakTechnica
+    - !append MordeakDeck
+    - !append BlackDeck
+    - !append RogueAI
+  OnEquip:
+    - Items.BaseDeck_inline0
+    - Items.BaseDeck_inline3
+    - $type: gamedataGameplayLogicPackage_Record
+      stats:
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.Memory
+          value: 14
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.BufferSize
+          value: 5
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.QuickHackUploadTimeDecrease
+          value: 35
+        - $type: gamedataConstantStatModifier_Record
+          modifierType: Additive
+          statType: BaseStats.MemoryRegenRateMult
+          value: 0.40
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        floatValues: [35, 40]
+        localizedDescription: LocKey#mordeak_deck_black_passive_ui
+    - $type: gamedataGameplayLogicPackage_Record
+      UIData:
+        $type: gamedataGameplayLogicPackageUIData_Record
+        localizedDescription: LocKey#mordeak_deck_black_t5_ui
   objectActions:
     - !append QuickHack.Mordeak_Deck_BlackICE
     - !append QuickHack.Mordeak_Deck_ViralAttack
