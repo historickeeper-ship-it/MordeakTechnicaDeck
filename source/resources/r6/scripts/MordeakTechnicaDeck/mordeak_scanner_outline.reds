@@ -24,6 +24,8 @@ public class MordeakScannerOutlineEntry {
   public let show: Bool;
   public let headerText: String;
   public let bodyText: String;
+  // 0 = Cyber Cyan (Net / Vanilla / Default), 1 = Joy Magenta, 2 = Blackwall Crimson, 3 = Active Cyberware Synergy Gold
+  public let accentKind: Int32;
 }
 
 // ==============================================================================
@@ -117,6 +119,7 @@ public abstract class MordeakScannerOutlineBuilder {
       result.show = true;
       result.headerText = header;
       result.bodyText = ability.description;
+      result.accentKind = 1;
       return result;
     }
 
@@ -147,6 +150,7 @@ public abstract class MordeakScannerOutlineBuilder {
       result.show = true;
       result.headerText = header;
       result.bodyText = ability.description;
+      result.accentKind = 0;
       return result;
     }
 
@@ -182,6 +186,7 @@ public abstract class MordeakScannerOutlineBuilder {
       result.show = true;
       result.headerText = header;
       result.bodyText = ability.description;
+      result.accentKind = 2;
       return result;
     }
 
@@ -259,6 +264,7 @@ public abstract class MordeakScannerOutlineBuilder {
 
     let displayName = qh.name;
     let body = "";
+    let synergyActive = false;
 
     switch qh.name {
       case "SkimLedger":
@@ -273,6 +279,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "SIPHONS 25% EDDIES (1X/NPC) | CHROME TAX MARK | CALMS NON-BOSS";
           if hasVelvet {
             body += " | VELVET TOUCH: +25% PAYOUT";
+            synergyActive = true;
           }
         }
         break;
@@ -289,6 +296,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "BLIND | MEMORY WIPE | CRIPPLE | CALMS NON-BOSS";
           if hasNeverLock {
             body += " | NEVERLOCK: 10S CLOAK & +2 COOL";
+            synergyActive = true;
           }
         }
         break;
@@ -305,6 +313,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "OVERHEAT | POISONED | WEAPON GLITCH";
           if hasRawDog {
             body += " | RAWDOG: +50% THERMAL/CHEM RESIST (8S)";
+            synergyActive = true;
           }
         }
         break;
@@ -320,6 +329,7 @@ public abstract class MordeakScannerOutlineBuilder {
         } else {
           if hasNeverLock {
             body = "42.5M PING (19 TARGETS, NEVERLOCK) | 9S STEALTH (0.30X VIS)";
+            synergyActive = true;
           } else {
             body = "34M PING (19 TARGETS) | 9S STEALTH (0.30X VIS)";
           }
@@ -338,6 +348,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "CONTAGION + BLIND + WEAPON GLITCH | SPREADS TO 4 NEARBY (7M)";
           if hasSmoothSkin || hasRawDog {
             body += " | +15% SPEED (6S)";
+            synergyActive = true;
           }
         }
         break;
@@ -354,6 +365,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "10.5S STEALTH (0.30X VIS) | HALTS TRACE | RESETS 8 ENEMIES (20M)";
           if hasNeverLock {
             body += " | NEVERLOCK: PINGS RESET TARGETS";
+            synergyActive = true;
           }
         }
         break;
@@ -370,6 +382,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "NON-LETHAL KO (NON-BOSS) | CLEARS ACTIVE TRACE";
           if hasVelvet {
             body += " | VELVET TOUCH: 10S STEALTH (0.40X VIS)";
+            synergyActive = true;
           }
         }
         break;
@@ -397,11 +410,13 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "BLIND | DROPS NON-BOSS OUT OF ALERT";
           if hasNeverLock {
             body += " | NEVERLOCK: SPREADS TO 2 NEARBY (6M)";
+            synergyActive = true;
           }
         } else {
           body = "BLIND | DROPS NON-BOSS OUT OF ALERT";
           if hasNeverLock {
             body += " | NEVERLOCK: SPREADS TO 3 NEARBY (9M)";
+            synergyActive = true;
           }
         }
         break;
@@ -418,6 +433,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "DRAINS 35% STAMINA | +30% STAMINA | WEAPON GLITCH | +12% HP";
           if hasRawDog {
             body += " | RAWDOG: +2 BODY (6S)";
+            synergyActive = true;
           }
         }
         break;
@@ -434,6 +450,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "MADNESS FRENZY + MALFUNCTION + GLITCH + BLIND (NON-BOSS)";
           if hasSmoothSkin {
             body += " | SMOOTHSKIN: 10S STEALTH (0.35X VIS)";
+            synergyActive = true;
           }
         }
         break;
@@ -450,6 +467,7 @@ public abstract class MordeakScannerOutlineBuilder {
           body = "CRIPPLE | MEMORY WIPE | CYBERWARE MALFUNCTION";
           if hasVelvet {
             body += " | VELVET TOUCH: BLIND & 8S STEALTH (0.35X VIS)";
+            synergyActive = true;
           }
         }
         break;
@@ -459,8 +477,9 @@ public abstract class MordeakScannerOutlineBuilder {
     }
 
     result.show = true;
-    result.headerText = displayName + " // TIER " + IntToString(tier);
+    result.headerText = displayName + " // TIER " + IntToString(tier) + (synergyActive ? " | [SYNERGY ACTIVE]" : "");
     result.bodyText = body;
+    result.accentKind = synergyActive ? 3 : 0;
     return result;
   }
 
@@ -737,17 +756,19 @@ private func MordeakFindRamVerticalPanel(root: wref<inkCompoundWidget>) -> wref<
 }
 
 @addMethod(QuickhacksListGameController)
-private func MordeakSyncOutlineStyle() -> Void {
+private func MordeakSyncOutlineStyle(accentKind: Int32) -> Void {
   if !IsDefined(this.m_mordeakOutlineHeader) || !IsDefined(this.m_mordeakOutlineBody) || !IsDefined(this.m_mordeakOutlineDivider) {
     return;
   }
 
-  // Native Cyberpunk 2077 RAM / Patrol Officer cyan + quickhack row dark glass backdrop
-  let cyanTint = new HDRColor(0.3686, 0.9647, 1.0, 1.0);
+  // Native Cyberpunk 2077 RAM / Patrol Officer cyan + quickhack row dark glass backdrop (default)
+  let accentTint = new HDRColor(0.3686, 0.9647, 1.0, 1.0);
+  let bodyTint = new HDRColor(0.3686, 0.9647, 1.0, 1.0);
   let bgTint = new HDRColor(0.015, 0.032, 0.045, 1.0);
   let shadowTint = new HDRColor(0.0, 0.0, 0.0, 1.0);
 
   let settings = MordeakDeckSettings.Get(GetGameInstance());
+  let useDeckAccents = !IsDefined(settings) || settings.scannerDeckAccentColors;
   let userOpacity = 1.0;
   if IsDefined(settings) {
     userOpacity = settings.hudOpacity;
@@ -758,42 +779,65 @@ private func MordeakSyncOutlineStyle() -> Void {
     }
   }
 
+  if useDeckAccents {
+    if accentKind == 1 {
+      // Joy Deck: Neon Magenta
+      accentTint = new HDRColor(1.0, 0.30, 0.72, 1.0);
+      bodyTint = new HDRColor(1.0, 0.74, 0.90, 1.0);
+      bgTint = new HDRColor(0.045, 0.014, 0.035, 1.0);
+    } else if accentKind == 2 {
+      // Black Deck: Blackwall Crimson
+      accentTint = new HDRColor(1.0, 0.22, 0.26, 1.0);
+      bodyTint = new HDRColor(1.0, 0.70, 0.72, 1.0);
+      bgTint = new HDRColor(0.050, 0.012, 0.015, 1.0);
+    } else if accentKind == 3 {
+      // Active Cyberware Synergy: Bright Gold accent + crisp high-contrast body
+      accentTint = new HDRColor(1.0, 0.84, 0.24, 1.0);
+      bodyTint = new HDRColor(0.95, 0.96, 1.0, 1.0);
+      bgTint = new HDRColor(0.045, 0.036, 0.012, 1.0);
+    }
+  } else if IsDefined(settings) && Equals(settings.uiTheme, MordeakUiTheme.NeonMagenta) {
+    accentTint = new HDRColor(1.0, 0.30, 0.72, 1.0);
+    bodyTint = new HDRColor(1.0, 0.74, 0.90, 1.0);
+    bgTint = new HDRColor(0.045, 0.014, 0.035, 1.0);
+  }
+
   if IsDefined(this.m_mordeakOutlineBg) {
     this.m_mordeakOutlineBg.SetTintColor(bgTint);
     this.m_mordeakOutlineBg.SetOpacity(0.82 * userOpacity);
   }
   if IsDefined(this.m_mordeakOutlineBorderTop) {
-    this.m_mordeakOutlineBorderTop.SetTintColor(cyanTint);
-    this.m_mordeakOutlineBorderTop.SetOpacity(0.70 * userOpacity);
+    this.m_mordeakOutlineBorderTop.SetTintColor(accentTint);
+    this.m_mordeakOutlineBorderTop.SetOpacity(0.75 * userOpacity);
   }
   if IsDefined(this.m_mordeakOutlineBorderBottom) {
-    this.m_mordeakOutlineBorderBottom.SetTintColor(cyanTint);
-    this.m_mordeakOutlineBorderBottom.SetOpacity(0.55 * userOpacity);
+    this.m_mordeakOutlineBorderBottom.SetTintColor(accentTint);
+    this.m_mordeakOutlineBorderBottom.SetOpacity(0.60 * userOpacity);
   }
   if IsDefined(this.m_mordeakOutlineBorderLeft) {
-    this.m_mordeakOutlineBorderLeft.SetTintColor(cyanTint);
-    this.m_mordeakOutlineBorderLeft.SetOpacity(0.70 * userOpacity);
+    this.m_mordeakOutlineBorderLeft.SetTintColor(accentTint);
+    this.m_mordeakOutlineBorderLeft.SetOpacity(0.75 * userOpacity);
   }
   if IsDefined(this.m_mordeakOutlineBorderRight) {
-    this.m_mordeakOutlineBorderRight.SetTintColor(cyanTint);
-    this.m_mordeakOutlineBorderRight.SetOpacity(0.55 * userOpacity);
+    this.m_mordeakOutlineBorderRight.SetTintColor(accentTint);
+    this.m_mordeakOutlineBorderRight.SetOpacity(0.60 * userOpacity);
   }
 
-  this.m_mordeakOutlineDivider.SetTintColor(cyanTint);
-  this.m_mordeakOutlineDivider.SetOpacity(0.45 * userOpacity);
+  this.m_mordeakOutlineDivider.SetTintColor(accentTint);
+  this.m_mordeakOutlineDivider.SetOpacity(0.50 * userOpacity);
   if IsDefined(this.m_mordeakOutlineDividerShadow) {
     this.m_mordeakOutlineDividerShadow.SetTintColor(shadowTint);
     this.m_mordeakOutlineDividerShadow.SetOpacity(0.50 * userOpacity);
   }
 
-  this.m_mordeakOutlineHeader.SetTintColor(cyanTint);
+  this.m_mordeakOutlineHeader.SetTintColor(accentTint);
   this.m_mordeakOutlineHeader.SetOpacity(1.0 * userOpacity);
   if IsDefined(this.m_mordeakOutlineHeaderShadow) {
     this.m_mordeakOutlineHeaderShadow.SetTintColor(shadowTint);
     this.m_mordeakOutlineHeaderShadow.SetOpacity(0.85 * userOpacity);
   }
 
-  this.m_mordeakOutlineBody.SetTintColor(cyanTint);
+  this.m_mordeakOutlineBody.SetTintColor(bodyTint);
   this.m_mordeakOutlineBody.SetOpacity(0.96 * userOpacity);
   if IsDefined(this.m_mordeakOutlineBodyShadow) {
     this.m_mordeakOutlineBodyShadow.SetTintColor(shadowTint);
@@ -1002,7 +1046,7 @@ private func MordeakEnsureOutlineWidget() -> Void {
   this.m_mordeakOutlineBodyShadow = bodyShadow;
   this.m_mordeakOutlineAttached = true;
 
-  this.MordeakSyncOutlineStyle();
+  this.MordeakSyncOutlineStyle(0);
 }
 
 @addMethod(QuickhacksListGameController)
@@ -1030,7 +1074,7 @@ private func MordeakUpdateOutlineForData(data: ref<QuickhackData>) -> Void {
     return;
   }
 
-  this.MordeakSyncOutlineStyle();
+  this.MordeakSyncOutlineStyle(entry.accentKind);
   this.m_mordeakOutlineHeader.SetText(entry.headerText);
   if IsDefined(this.m_mordeakOutlineHeaderShadow) {
     this.m_mordeakOutlineHeaderShadow.SetText(entry.headerText);

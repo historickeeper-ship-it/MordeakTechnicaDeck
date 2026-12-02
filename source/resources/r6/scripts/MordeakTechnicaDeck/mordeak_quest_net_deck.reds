@@ -238,6 +238,8 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
     if !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
       this.OnTick();
+    } else {
+      this.ScheduleNextTick();
     }
   }
 
@@ -352,7 +354,19 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   // ============================================================================
 
   private func ScheduleNextTick() -> Void {
-    if !this.m_isAttached || Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
+    if !this.m_isAttached {
+      return;
+    }
+
+    if Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
+      let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+      if IsDefined(quests) && quests.GetFact(n"mordeak_net_tier_ping_notified") >= 5 {
+        return;
+      }
+      let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+      if IsDefined(delaySys) {
+        this.m_tickDelayID = delaySys.DelayCallback(MordeakNetQuestTickCallback.Create(this), 15.0, false);
+      }
       return;
     }
 
@@ -370,18 +384,27 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   public func OnTick() -> Void {
-    if !this.m_isAttached || !this.m_sessionLoaded || Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
+    if !this.m_isAttached || !this.m_sessionLoaded {
       return;
     }
 
     let game = this.GetGameInstance();
     let settings = MordeakDeckSettings.Get(game);
+    let player = GetPlayer(game);
+
+    if Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
+      if IsDefined(player) {
+        this.CheckNetDeckUpgradeMilestone(player);
+      }
+      this.ScheduleNextTick();
+      return;
+    }
+
     if IsDefined(settings) && (!settings.enabled || !settings.enableNetDeckQuest) {
       this.ScheduleNextTick();
       return;
     }
 
-    let player = GetPlayer(game);
     if !IsDefined(player) {
       this.ScheduleNextTick();
       return;
@@ -419,9 +442,110 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         break;
     }
 
-    if !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
-      this.ScheduleNextTick();
+    this.ScheduleNextTick();
+  }
+
+  // ============================================================================
+  // POST-QUEST UPGRADE MILESTONE PING TEXTS (Nix: Tier 2-5 Ripperdoc Reminders)
+  // ============================================================================
+
+  private func GetHighestOwnedNetDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if !IsDefined(ts) || !IsDefined(player) {
+      return 0;
     }
+    let owned: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, n"NetDeck", owned);
+    let best = 0;
+    let i = 0;
+    while i < ArraySize(owned) {
+      let tier = this.QualityToTier(RPGManager.GetItemDataQuality(owned[i]));
+      if tier > best {
+        best = tier;
+      }
+      i += 1;
+    }
+    return best;
+  }
+
+  private func QualityToTier(quality: gamedataQuality) -> Int32 {
+    switch quality {
+      case gamedataQuality.Common:
+      case gamedataQuality.CommonPlus:
+        return 1;
+      case gamedataQuality.Uncommon:
+      case gamedataQuality.UncommonPlus:
+        return 2;
+      case gamedataQuality.Rare:
+      case gamedataQuality.RarePlus:
+        return 3;
+      case gamedataQuality.Epic:
+      case gamedataQuality.EpicPlus:
+        return 4;
+      case gamedataQuality.Legendary:
+      case gamedataQuality.LegendaryPlus:
+      case gamedataQuality.LegendaryPlusPlus:
+        return 5;
+      default:
+        return 1;
+    }
+  }
+
+  private func CheckNetDeckUpgradeMilestone(player: wref<PlayerPuppet>) -> Void {
+    let game = this.GetGameInstance();
+    let settings = MordeakDeckSettings.Get(game);
+    if IsDefined(settings) && (!settings.enabled || !settings.autoUnlockLevels || !settings.showUnlockNotifications) {
+      return;
+    }
+
+    let ownedTier = this.GetHighestOwnedNetDeckTier(player);
+    if ownedTier <= 0 || ownedTier >= 5 {
+      return;
+    }
+
+    let stats = GameInstance.GetStatsSystem(game);
+    let quests = GameInstance.GetQuestsSystem(game);
+    if !IsDefined(stats) || !IsDefined(quests) {
+      return;
+    }
+
+    let statsID = Cast<StatsObjectID>(player.GetEntityID());
+    let curLvl = Cast<Int32>(stats.GetStatValue(statsID, gamedataStatType.Level));
+
+    let eligibleTier = 1;
+    if curLvl >= 40 {
+      eligibleTier = 5;
+    } else if curLvl >= 35 {
+      eligibleTier = 4;
+    } else if curLvl >= 30 {
+      eligibleTier = 3;
+    } else if curLvl >= 25 {
+      eligibleTier = 2;
+    }
+
+    let lastNotified = quests.GetFact(n"mordeak_net_tier_ping_notified");
+    if eligibleTier <= ownedTier || eligibleTier <= lastNotified {
+      return;
+    }
+
+    quests.SetFact(n"mordeak_net_tier_ping_notified", eligibleTier);
+
+    let pingMsg = "";
+    switch eligibleTier {
+      case 2:
+        pingMsg = "[Nix]: Rep's climbing, V. Swing by any ripperdoc to upgrade your Net Deck to Tier 2 (Uncommon) — unlocks Full System Dump & Backdoor Access.";
+        break;
+      case 3:
+        pingMsg = "[Nix]: Ready for deeper grid work, V. Take your Net Deck to a ripperdoc for Tier 3 (Rare) — unlocks Netrunner Mastery & ICE Breaker.";
+        break;
+      case 4:
+        pingMsg = "[Nix]: High-grade components are circulating now — upgrade your Net Deck to Tier 4 (Epic) at any ripperdoc to unlock Phantom Trace & System Override.";
+        break;
+      default:
+        pingMsg = "[Nix]: Top of the food chain, V. Hit a ripperdoc and push your Net Deck to Tier 5 (Legendary) to unlock Network Ghost & Total System Control.";
+        break;
+    }
+    this.SendNixText(pingMsg);
   }
 
   // ============================================================================

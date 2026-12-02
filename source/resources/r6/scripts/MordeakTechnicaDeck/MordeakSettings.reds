@@ -37,6 +37,28 @@ public enum MordeakUiTheme {
   CyanTerminal = 2
 }
 
+public enum MordeakBossDifficulty {
+  Standard = 0,
+  Hardcore = 1,
+  Nightmare = 2
+}
+
+public class MordeakSettingsLoadWarnCallback extends DelayCallback {
+  private let m_settings: wref<MordeakDeckSettings>;
+
+  public static func Create(settings: ref<MordeakDeckSettings>) -> ref<MordeakSettingsLoadWarnCallback> {
+    let cb = new MordeakSettingsLoadWarnCallback();
+    cb.m_settings = settings;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_settings) {
+      this.m_settings.ShowCreativeModeWarningIfNeeded();
+    }
+  }
+}
+
 // ==============================================================================
 // RUNTIME SETTINGS SYSTEM
 // ==============================================================================
@@ -49,6 +71,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
 
   // Progression & Currency
   public let difficultyProfile: MordeakDifficultyProfile = MordeakDifficultyProfile.Default;
+  public let bossDifficulty: MordeakBossDifficulty = MordeakBossDifficulty.Hardcore;
   public let autoUnlockLevels: Bool = true;
   public let requireBedCredForUnlock: Bool = true;
   public let allowLevelPurchase: Bool = true;
@@ -75,15 +98,25 @@ public class MordeakDeckSettings extends ScriptableSystem {
   public let showLevelProgressBar: Bool = true;
   public let showScannerSkillOutline: Bool = true;
   public let showVanillaScannerOutline: Bool = true;
+  public let scannerDeckAccentColors: Bool = true;
   public let uiTheme: MordeakUiTheme = MordeakUiTheme.Dark;
 
   private let m_registeredWithDVRCF: Bool = false;
+  private let m_isHydratingDVRCF: Bool = false;
+  private let m_loadWarnDelayID: DelayID;
 
   public static func Get(game: GameInstance) -> ref<MordeakDeckSettings> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"MordeakTechnica.Settings.MordeakDeckSettings") as MordeakDeckSettings;
   }
 
+  public func IsHydratingDVRCF() -> Bool {
+    return this.m_isHydratingDVRCF;
+  }
+
   private func OnAttach() -> Void {
+    this.m_registeredWithDVRCF = false;
+    this.m_isHydratingDVRCF = false;
+    this.unlockAnyQuestAnyOrder = false;
     let callbacks = GameInstance.GetCallbackSystem();
     if IsDefined(callbacks) {
       callbacks.RegisterCallback(n"Session/Ready", this, n"OnSessionReady");
@@ -91,30 +124,82 @@ public class MordeakDeckSettings extends ScriptableSystem {
   }
 
   private func OnDetach() -> Void {
+    let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+    if IsDefined(delaySys) {
+      delaySys.CancelCallback(this.m_loadWarnDelayID);
+    }
     let callbacks = GameInstance.GetCallbackSystem();
     if IsDefined(callbacks) {
       callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
     }
     this.m_registeredWithDVRCF = false;
+    this.m_isHydratingDVRCF = false;
+    this.unlockAnyQuestAnyOrder = false;
   }
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
-    if event.IsPreGame() || this.m_registeredWithDVRCF {
+    // Always default the deck quest bypass toggle to OFF whenever loading a save
+    // so quests are never forced onto a loaded save automatically.
+    this.unlockAnyQuestAnyOrder = false;
+
+    if event.IsPreGame() {
       return;
     }
 
-    let provider = new MordeakDeckConfigProvider();
-    provider.Init(this, this.GetGameInstance());
+    if !this.m_registeredWithDVRCF {
+      let provider = new MordeakDeckConfigProvider();
+      provider.Init(this, this.GetGameInstance());
 
-    DVRCF.Register(
-      this.GetGameInstance(),
-      "MordeakTechnicaDeck",
-      "Mordeak Technica Deck",
-      "Configure Mordeak Technica cyberdecks, quickhacks, ripperdocs, and Negotiable Affection progression.",
-      provider
-    );
+      this.m_isHydratingDVRCF = true;
+      DVRCF.Register(
+        this.GetGameInstance(),
+        "MordeakTechnicaDeck",
+        "Mordeak Technica Deck",
+        "Configure Mordeak Technica cyberdecks, quickhacks, ripperdocs, and Negotiable Affection progression.",
+        provider
+      );
+      this.m_isHydratingDVRCF = false;
+      this.unlockAnyQuestAnyOrder = false;
+      this.m_registeredWithDVRCF = true;
+    }
 
-    this.m_registeredWithDVRCF = true;
+    this.ScheduleCreativeModeLoadWarning();
+  }
+
+  private func ScheduleCreativeModeLoadWarning() -> Void {
+    let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+    if IsDefined(delaySys) {
+      delaySys.CancelCallback(this.m_loadWarnDelayID);
+      this.m_loadWarnDelayID = delaySys.DelayCallback(MordeakSettingsLoadWarnCallback.Create(this), 3.5, false);
+    }
+  }
+
+  public func ShowCreativeModeWarningIfNeeded() -> Void {
+    if !this.enabled {
+      return;
+    }
+
+    let isCreative = Equals(this.difficultyProfile, MordeakDifficultyProfile.Creative);
+    let reqsOff = !this.enforceRequirements;
+    if !isCreative && !reqsOff {
+      return;
+    }
+
+    let warnText = "";
+    if isCreative {
+      warnText = "MORDEAK TECHNICA: Creative profile active (0x costs & gates bypassed). Press F8 -> Progression to restore Default.";
+    } else {
+      warnText = "MORDEAK TECHNICA: Enforce Requirements is OFF (level/cred gates bypassed). Press F8 -> Progression to re-enable.";
+    }
+
+    let msg: SimpleScreenMessage;
+    msg.isShown = true;
+    msg.duration = 7.5;
+    msg.message = warnText;
+    GameInstance.GetBlackboardSystem(this.GetGameInstance())
+      .Get(GetAllBlackboardDefs().UI_Notifications)
+      .SetVariant(GetAllBlackboardDefs().UI_Notifications.WarningMessage, ToVariant(msg), true);
+    FTLog("[MordeakSettings] Load warning displayed: " + warnText);
   }
 
   public func ApplyDifficultyProfile(profile: MordeakDifficultyProfile) -> Void {
@@ -134,7 +219,9 @@ public class MordeakDeckSettings extends ScriptableSystem {
         this.costMultiplier = 0.0;
         this.bedCredRequirementMultiplier = 0.0;
         this.enforceRequirements = false;
-        this.unlockAnyQuestAnyOrder = true;
+        if !this.m_isHydratingDVRCF {
+          this.unlockAnyQuestAnyOrder = true;
+        }
         break;
       default:
         this.costMultiplier = 1.0;
@@ -150,6 +237,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
     this.verboseLogging = false;
 
     this.difficultyProfile = MordeakDifficultyProfile.Default;
+    this.bossDifficulty = MordeakBossDifficulty.Hardcore;
     this.autoUnlockLevels = true;
     this.requireBedCredForUnlock = true;
     this.allowLevelPurchase = true;
@@ -174,6 +262,7 @@ public class MordeakDeckSettings extends ScriptableSystem {
     this.showLevelProgressBar = true;
     this.showScannerSkillOutline = true;
     this.showVanillaScannerOutline = true;
+    this.scannerDeckAccentColors = true;
     this.uiTheme = MordeakUiTheme.Dark;
   }
 }
@@ -193,6 +282,7 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
 
   public func BuildSchema() -> ref<DVRCF_Schema> {
     let profileOptions: array<String> = ["Default", "Hardcore", "Casual", "Creative"];
+    let bossDiffOptions: array<String> = ["Standard", "Hardcore", "Nightmare"];
     let notifOptions: array<String> = ["Text Message", "Notification", "Silent"];
     let hudPosOptions: array<String> = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"];
     let themeOptions: array<String> = ["Dark", "Neon Magenta", "Cyan Terminal"];
@@ -213,6 +303,8 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         .Section("Difficulty & Scaling")
           .Dropdown("difficulty_profile", "Difficulty Profile", profileOptions)
           .Tip("Preset multiplier profile for upgrade costs and Bed Cred requirements.")
+          .Dropdown("boss_difficulty", "Black Deck Boss Difficulty", bossDiffOptions)
+          .Tip("Tunes Vektor Vance's HP, armor, kill-squad size, reinforcement waves, and Blackwall counter-hack intensity (Standard / Hardcore / Nightmare).")
           .Slider("cost_multiplier", "Eddie Cost Multiplier", 0.0, 3.0, 0.1, false)
           .Tip("Multiplier applied to Eddie costs for deck upgrades.")
           .Slider("bed_cred_multiplier", "Bed Cred Requirement Multiplier", 0.0, 2.0, 0.1, false)
@@ -262,12 +354,14 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Tip("Display a brief unlocked-only summary of the selected quickhack or cyberdeck skill beneath the Cyberdeck RAM bar.")
           .Toggle("show_vanilla_scanner_outline", "Include Vanilla Quickhacks in Outline")
           .Tip("Also display the brief scanner outline beneath the RAM bar when highlighting vanilla quickhacks and device hacks.")
+          .Toggle("scanner_deck_accent_colors", "Deck-Matched Scanner Accent Colors")
+          .Tip("Tints the scanner outline border and header to match each cyberdeck (Joy: Magenta, Net: Cyan, Black: Crimson) and highlights active cyberware synergies in gold.")
           .Dropdown("ui_theme", "UI Theme", themeOptions)
           .Tip("Color palette used by Mordeak Technica UI elements.")
       .Tab("Quests & Status")
         .Section("Quest Testing & Order Bypass")
           .Toggle("unlock_any_quest_any_order", "Allow Any Quest at Any Level / Order")
-          .Tip("Bypasses level requirements, DollChip, Dog Eat Dog, 36h wait, and sequential quest order so any level player can test any quest in any order.")
+          .Tip("Bypasses level requirements, DollChip, Dog Eat Dog, 36h wait, and sequential quest order for the current session. Always resets to OFF when loading a save so deck quests are never forced onto another save.")
           .Button("start_joy_quest", "Start Joy Quest")
           .Tip("Immediately launches or restarts Valued Customer (Joy Deck parcel quest at Megabuilding H10) regardless of level or prerequisites.")
           .Button("start_net_quest", "Start Net Quest")
@@ -330,6 +424,8 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         return this.m_settings.showScannerSkillOutline;
       case "show_vanilla_scanner_outline":
         return this.m_settings.showVanillaScannerOutline;
+      case "scanner_deck_accent_colors":
+        return this.m_settings.scannerDeckAccentColors;
     }
     return false;
   }
@@ -380,6 +476,10 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         this.m_settings.enableBlackDeckQuest = value;
         break;
       case "unlock_any_quest_any_order":
+        if this.m_settings.IsHydratingDVRCF() {
+          this.m_settings.unlockAnyQuestAnyOrder = false;
+          break;
+        }
         this.m_settings.unlockAnyQuestAnyOrder = value;
         if value {
           let jq = MordeakJoyDeckQuest.Get(this.m_game);
@@ -407,6 +507,9 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         break;
       case "show_vanilla_scanner_outline":
         this.m_settings.showVanillaScannerOutline = value;
+        break;
+      case "scanner_deck_accent_colors":
+        this.m_settings.scannerDeckAccentColors = value;
         break;
     }
   }
@@ -453,6 +556,8 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
     switch key {
       case "difficulty_profile":
         return EnumInt(this.m_settings.difficultyProfile);
+      case "boss_difficulty":
+        return EnumInt(this.m_settings.bossDifficulty);
       case "notification_style":
         return EnumInt(this.m_settings.notificationStyle);
       case "hud_position":
@@ -471,6 +576,9 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
     switch key {
       case "difficulty_profile":
         this.m_settings.ApplyDifficultyProfile(IntEnum<MordeakDifficultyProfile>(value));
+        break;
+      case "boss_difficulty":
+        this.m_settings.bossDifficulty = IntEnum<MordeakBossDifficulty>(value);
         break;
       case "notification_style":
         this.m_settings.notificationStyle = IntEnum<MordeakNotificationStyle>(value);

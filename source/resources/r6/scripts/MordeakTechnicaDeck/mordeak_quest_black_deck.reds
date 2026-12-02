@@ -102,6 +102,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   private let m_guardNPCs: array<wref<NPCPuppet>>;
   private let m_bossPhase: Int32;
   private let m_combatEngaged: Bool;
+  private let m_bossDropVerified: Bool;
   private let m_nextBlackwallAttackTime: Float;
   private let m_blackwallAttackCycle: Int32;
 
@@ -127,6 +128,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     ArrayClear(this.m_guardNPCs);
     this.m_bossPhase = 1;
     this.m_combatEngaged = false;
+    this.m_bossDropVerified = false;
     this.m_nextBlackwallAttackTime = 0.0;
     this.m_blackwallAttackCycle = 0;
   }
@@ -201,6 +203,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
     if !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
       this.OnTick();
+    } else {
+      this.ScheduleNextTick();
     }
   }
 
@@ -338,7 +342,19 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   // ============================================================================
 
   private func ScheduleNextTick() -> Void {
-    if !this.m_isAttached || Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
+    if !this.m_isAttached {
+      return;
+    }
+
+    if Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
+      let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+      if IsDefined(quests) && quests.GetFact(n"mordeak_black_tier_ping_notified") >= 5 {
+        return;
+      }
+      let delaySys = GameInstance.GetDelaySystem(this.GetGameInstance());
+      if IsDefined(delaySys) {
+        this.m_tickDelayID = delaySys.DelayCallback(MordeakBlackQuestTickCallback.Create(this), 15.0, false);
+      }
       return;
     }
 
@@ -358,18 +374,27 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   public func OnTick() -> Void {
-    if !this.m_isAttached || !this.m_sessionLoaded || Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
+    if !this.m_isAttached || !this.m_sessionLoaded {
       return;
     }
 
     let game = this.GetGameInstance();
     let settings = MordeakDeckSettings.Get(game);
+    let player = GetPlayer(game);
+
+    if Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
+      if IsDefined(player) {
+        this.CheckBlackDeckUpgradeMilestone(player);
+      }
+      this.ScheduleNextTick();
+      return;
+    }
+
     if IsDefined(settings) && (!settings.enabled || !settings.enableBlackDeckQuest) {
       this.ScheduleNextTick();
       return;
     }
 
-    let player = GetPlayer(game);
     if !IsDefined(player) {
       this.ScheduleNextTick();
       return;
@@ -419,9 +444,120 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
         break;
     }
 
-    if !Equals(this.m_phase, MordeakBlackQuestPhase.Complete) {
-      this.ScheduleNextTick();
+    this.ScheduleNextTick();
+  }
+
+  // ============================================================================
+  // POST-QUEST UPGRADE MILESTONE PING TEXTS (ECHO-09: Tier 2-5 Neural Clearance)
+  // ============================================================================
+
+  private func GetHighestOwnedBlackDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    if !IsDefined(ts) || !IsDefined(player) {
+      return 0;
     }
+    let owned: array<wref<gameItemData>>;
+    ts.GetItemListByTag(player, n"BlackDeck", owned);
+    let best = 0;
+    let i = 0;
+    while i < ArraySize(owned) {
+      let tier = this.QualityToTier(RPGManager.GetItemDataQuality(owned[i]));
+      if tier > best {
+        best = tier;
+      }
+      i += 1;
+    }
+    return best;
+  }
+
+  private func QualityToTier(quality: gamedataQuality) -> Int32 {
+    switch quality {
+      case gamedataQuality.Common:
+      case gamedataQuality.CommonPlus:
+        return 1;
+      case gamedataQuality.Uncommon:
+      case gamedataQuality.UncommonPlus:
+        return 2;
+      case gamedataQuality.Rare:
+      case gamedataQuality.RarePlus:
+        return 3;
+      case gamedataQuality.Epic:
+      case gamedataQuality.EpicPlus:
+        return 4;
+      case gamedataQuality.Legendary:
+      case gamedataQuality.LegendaryPlus:
+      case gamedataQuality.LegendaryPlusPlus:
+        return 5;
+      default:
+        return 1;
+    }
+  }
+
+  private func CheckBlackDeckUpgradeMilestone(player: wref<PlayerPuppet>) -> Void {
+    let game = this.GetGameInstance();
+    let settings = MordeakDeckSettings.Get(game);
+    if IsDefined(settings) && (!settings.enabled || !settings.autoUnlockLevels || !settings.showUnlockNotifications) {
+      return;
+    }
+
+    let ownedTier = this.GetHighestOwnedBlackDeckTier(player);
+    if ownedTier <= 0 || ownedTier >= 5 {
+      return;
+    }
+
+    let stats = GameInstance.GetStatsSystem(game);
+    let quests = GameInstance.GetQuestsSystem(game);
+    if !IsDefined(stats) || !IsDefined(quests) {
+      return;
+    }
+
+    let statsID = Cast<StatsObjectID>(player.GetEntityID());
+    let curLvl = Cast<Int32>(stats.GetStatValue(statsID, gamedataStatType.Level));
+    let curCred = Cast<Int32>(stats.GetStatValue(statsID, gamedataStatType.StreetCred));
+
+    let t2Lvl = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier2.requiredPlayerLevel", 40);
+    let t2Cred = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier2.requiredStreetCred", 30);
+    let t3Lvl = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier3.requiredPlayerLevel", 45);
+    let t3Cred = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier3.requiredStreetCred", 38);
+    let t4Lvl = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier4.requiredPlayerLevel", 50);
+    let t4Cred = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier4.requiredStreetCred", 45);
+    let t5Lvl = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier5.requiredPlayerLevel", 55);
+    let t5Cred = TweakDBInterface.GetInt(t"MordeakTechnica.BlackDeck.Tiers.Tier5.requiredStreetCred", 50);
+
+    let eligibleTier = 1;
+    if curLvl >= t5Lvl && curCred >= t5Cred {
+      eligibleTier = 5;
+    } else if curLvl >= t4Lvl && curCred >= t4Cred {
+      eligibleTier = 4;
+    } else if curLvl >= t3Lvl && curCred >= t3Cred {
+      eligibleTier = 3;
+    } else if curLvl >= t2Lvl && curCred >= t2Cred {
+      eligibleTier = 2;
+    }
+
+    let lastNotified = quests.GetFact(n"mordeak_black_tier_ping_notified");
+    if eligibleTier <= ownedTier || eligibleTier <= lastNotified {
+      return;
+    }
+
+    quests.SetFact(n"mordeak_black_tier_ping_notified", eligibleTier);
+
+    let pingMsg = "";
+    switch eligibleTier {
+      case 2:
+        pingMsg = "[ECHO-09]: Neural headroom verified (Lv." + IntToString(t2Lvl) + " / SC " + IntToString(t2Cred) + "). Your Black Deck is cleared for Tier 2 (Uncommon) upgrade at any ripperdoc — unlocks Corruption Spread & Killer Application.";
+        break;
+      case 3:
+        pingMsg = "[ECHO-09]: Neural port stabilized (Lv." + IntToString(t3Lvl) + " / SC " + IntToString(t3Cred) + "). Visit any ripperdoc to push your Black Deck to Tier 3 (Rare) — unlocks Netrunner Hunt, Data Theft & Network Fracture.";
+        break;
+      case 4:
+        pingMsg = "[ECHO-09]: Rogue-entity threshold reached (Lv." + IntToString(t4Lvl) + " / SC " + IntToString(t4Cred) + "). Your Black Deck is cleared for Tier 4 (Epic) upgrade at any ripperdoc — unlocks Suicide Run ICE.";
+        break;
+      default:
+        pingMsg = "[ECHO-09]: Maximum neural clearance verified (Lv." + IntToString(t5Lvl) + " / SC " + IntToString(t5Cred) + "). Take your Black Deck to any ripperdoc for Tier 5 (Legendary) — THE BLACKWALL protocol is ready to unshackle.";
+        break;
+    }
+    this.SendAIText(pingMsg);
   }
 
   // ============================================================================
@@ -769,18 +905,28 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     FTLog("[BlackDeckQuest] Spawned endgame boss Vektor Vance + 5-man elite Black-Ops detail.");
   }
 
+  private func GetBossDifficulty() -> MordeakBossDifficulty {
+    let settings = MordeakDeckSettings.Get(this.GetGameInstance());
+    if IsDefined(settings) {
+      return settings.bossDifficulty;
+    }
+    return MordeakBossDifficulty.Hardcore;
+  }
+
   private func SpawnInitialGuardSquad(dynSys: ref<DynamicEntitySystem>, center: Vector4) -> Void {
-    // 5-man Black-Ops Security Detail anchored tightly around Vance at Coastview Pier lot
+    let diff = this.GetBossDifficulty();
     // 1. Heavy Juggernaut anchoring front line
     this.SpawnEscortGuard(dynSys, 1, new Vector4(center.X + 3.6, center.Y + 2.2, center.Z, 1.0), 35.0, false);
     // 2. Left Flank Mantis Assassin (close-quarters Sandevistan rusher)
     this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X - 4.0, center.Y + 3.0, center.Z, 1.0), -40.0, false);
-    // 3. Right Flank Mantis Assassin (pincer rusher)
-    this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X + 4.4, center.Y - 3.2, center.Z, 1.0), 120.0, false);
-    // 4. Back-Left Counter-Netrunner (hostile quickhacks)
+    // 3. Back-Left Counter-Netrunner (hostile quickhacks)
     this.SpawnEscortGuard(dynSys, 2, new Vector4(center.X - 4.8, center.Y - 2.6, center.Z, 1.0), -135.0, false);
-    // 5. Back-Right Overwatch Sniper / Marksman
-    this.SpawnEscortGuard(dynSys, 3, new Vector4(center.X - 2.0, center.Y - 5.4, center.Z, 1.0), 180.0, false);
+
+    // Hardcore & Nightmare add 2 more flank/overwatch elites (5 total)
+    if !Equals(diff, MordeakBossDifficulty.Standard) {
+      this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X + 4.4, center.Y - 3.2, center.Z, 1.0), 120.0, false);
+      this.SpawnEscortGuard(dynSys, 3, new Vector4(center.X - 2.0, center.Y - 5.4, center.Z, 1.0), 180.0, false);
+    }
   }
 
   private func SpawnReinforcementWave(center: Vector4, waveNumber: Int32) -> Void {
@@ -789,18 +935,30 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       return;
     }
 
+    let diff = this.GetBossDifficulty();
+
     if waveNumber == 1 {
-      // Phase 2 Wave (<= 65% HP): Mantis Rusher + Heavy Juggernaut + Counter-Netrunner
+      // Phase 2 Wave (<= 65% HP): 2 on Standard, 3 on Hardcore, 4 on Nightmare
       this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X + 7.5, center.Y + 4.0, center.Z, 1.0), 180.0, true);
       this.SpawnEscortGuard(dynSys, 1, new Vector4(center.X - 7.5, center.Y + 3.5, center.Z, 1.0), 0.0, true);
-      this.SpawnEscortGuard(dynSys, 2, new Vector4(center.X + 1.5, center.Y - 8.0, center.Z, 1.0), 90.0, true);
-      FTLog("[BlackDeckQuest] Deployed Phase 2 reinforcement kill-squad (3 elite operatives).");
+      if !Equals(diff, MordeakBossDifficulty.Standard) {
+        this.SpawnEscortGuard(dynSys, 2, new Vector4(center.X + 1.5, center.Y - 8.0, center.Z, 1.0), 90.0, true);
+      }
+      if Equals(diff, MordeakBossDifficulty.Nightmare) {
+        this.SpawnEscortGuard(dynSys, 3, new Vector4(center.X - 6.0, center.Y - 7.0, center.Z, 1.0), 45.0, true);
+      }
+      FTLog("[BlackDeckQuest] Deployed Phase 2 reinforcement kill-squad.");
     } else {
-      // Phase 3 Final Stand Wave (<= 30% HP): 2x Mantis Executioners + Overwatch Sniper
+      // Phase 3 Final Stand Wave (<= 30% HP): 2 on Standard, 3 on Hardcore, 4 on Nightmare
       this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X + 7.0, center.Y - 5.0, center.Z, 1.0), 135.0, true);
-      this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X - 7.0, center.Y - 5.0, center.Z, 1.0), 45.0, true);
       this.SpawnEscortGuard(dynSys, 3, new Vector4(center.X - 2.0, center.Y + 8.0, center.Z, 1.0), -90.0, true);
-      FTLog("[BlackDeckQuest] Deployed Phase 3 final execution squad (3 elite operatives).");
+      if !Equals(diff, MordeakBossDifficulty.Standard) {
+        this.SpawnEscortGuard(dynSys, 0, new Vector4(center.X - 7.0, center.Y - 5.0, center.Z, 1.0), 45.0, true);
+      }
+      if Equals(diff, MordeakBossDifficulty.Nightmare) {
+        this.SpawnEscortGuard(dynSys, 1, new Vector4(center.X + 6.0, center.Y + 7.0, center.Z, 1.0), -135.0, true);
+      }
+      FTLog("[BlackDeckQuest] Deployed Phase 3 final execution squad.");
     }
   }
 
@@ -923,21 +1081,54 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
     this.UnifyBossSquadAttitude(npc, player);
 
-    // Supercharge Vektor Vance into an endgame Blackwall Boss
-    this.ApplyEndgamePowerLevelScale(npc, player, 8, 48);
+    // Supercharge Vektor Vance into an endgame Blackwall Boss scaled by Boss Difficulty
+    let diff = this.GetBossDifficulty();
+    let lvlBonus = 8;
+    let lvlFloor = 48;
+    let hpMult = 6.0;
+    let armorAdd = 750.0;
+    let mitAdd = 35.0;
+    let elemRes = 55.0;
+    let hackRes = 8.0;
+    let dpsMult = 2.0;
+    let spdMult = 1.20;
+
+    if Equals(diff, MordeakBossDifficulty.Standard) {
+      lvlBonus = 4;
+      lvlFloor = 42;
+      hpMult = 3.5;
+      armorAdd = 400.0;
+      mitAdd = 20.0;
+      elemRes = 35.0;
+      hackRes = 5.0;
+      dpsMult = 1.45;
+      spdMult = 1.10;
+    } else if Equals(diff, MordeakBossDifficulty.Nightmare) {
+      lvlBonus = 12;
+      lvlFloor = 55;
+      hpMult = 9.0;
+      armorAdd = 1100.0;
+      mitAdd = 45.0;
+      elemRes = 70.0;
+      hackRes = 11.0;
+      dpsMult = 2.50;
+      spdMult = 1.28;
+    }
+
+    this.ApplyEndgamePowerLevelScale(npc, player, lvlBonus, lvlFloor);
     let stats = GameInstance.GetStatsSystem(game);
     if IsDefined(stats) {
       let statsID = Cast<StatsObjectID>(npc.GetEntityID());
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 6.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 750.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MitigationChance, gameStatModifierType.Additive, 35.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MitigationStrength, gameStatModifierType.Additive, 35.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ThermalResistance, gameStatModifierType.Additive, 55.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ElectricResistance, gameStatModifierType.Additive, 55.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ChemicalResistance, gameStatModifierType.Additive, 55.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 8.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 2.0));
-      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MaxSpeed, gameStatModifierType.Multiplier, 1.20));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, hpMult));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, armorAdd));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MitigationChance, gameStatModifierType.Additive, mitAdd));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MitigationStrength, gameStatModifierType.Additive, mitAdd));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ThermalResistance, gameStatModifierType.Additive, elemRes));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ElectricResistance, gameStatModifierType.Additive, elemRes));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ChemicalResistance, gameStatModifierType.Additive, elemRes));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, hackRes));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, dpsMult));
+      stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MaxSpeed, gameStatModifierType.Multiplier, spdMult));
     }
 
     let pools = GameInstance.GetStatPoolsSystem(game);
@@ -964,39 +1155,43 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     ArrayPush(this.m_guardNPCs, npc);
     this.UnifyBossSquadAttitude(npc, player);
 
-    // Scale every guard above V's level with hardened endgame combat stats
-    this.ApplyEndgamePowerLevelScale(npc, player, 4, 42);
+    // Scale every guard above V's level with Boss Difficulty tuning
+    let diff = this.GetBossDifficulty();
+    let guardScale = Equals(diff, MordeakBossDifficulty.Standard) ? 0.65 : (Equals(diff, MordeakBossDifficulty.Nightmare) ? 1.35 : 1.0);
+    let guardBonus = Equals(diff, MordeakBossDifficulty.Standard) ? 2 : (Equals(diff, MordeakBossDifficulty.Nightmare) ? 7 : 4);
+    let guardFloor = Equals(diff, MordeakBossDifficulty.Standard) ? 38 : (Equals(diff, MordeakBossDifficulty.Nightmare) ? 50 : 42);
+    this.ApplyEndgamePowerLevelScale(npc, player, guardBonus, guardFloor);
     let stats = GameInstance.GetStatsSystem(game);
     if IsDefined(stats) {
       let statsID = Cast<StatsObjectID>(npc.GetEntityID());
       switch role {
         case 0: // Mantis / Cyber-Ninja Rusher
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.5));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 300.0));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.5 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 300.0 * guardScale));
           stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.MaxSpeed, gameStatModifierType.Multiplier, 1.18));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.45));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.45 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0 * guardScale));
           break;
         case 1: // Heavy Juggernaut
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 3.2));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 500.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ThermalResistance, gameStatModifierType.Additive, 40.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ElectricResistance, gameStatModifierType.Additive, 40.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ChemicalResistance, gameStatModifierType.Additive, 40.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.35));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 3.2 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 500.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ThermalResistance, gameStatModifierType.Additive, 40.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ElectricResistance, gameStatModifierType.Additive, 40.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.ChemicalResistance, gameStatModifierType.Additive, 40.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.35 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0 * guardScale));
           break;
         case 2: // Counter-Netrunner
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.3));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 260.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 6.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.40));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.3 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 260.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 6.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.40 * guardScale));
           break;
         default: // Overwatch Sniper / Marksman
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.3));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 260.0));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.55));
-          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Health, gameStatModifierType.Multiplier, 2.3 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.Armor, gameStatModifierType.Additive, 260.0 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.DPS, gameStatModifierType.Multiplier, 1.55 * guardScale));
+          stats.AddModifier(statsID, RPGManager.CreateStatModifier(gamedataStatType.HackingResistance, gameStatModifierType.Additive, 4.0 * guardScale));
           break;
       }
     }
@@ -1122,11 +1317,14 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       let distToPlayer = Vector4.Distance(bossPos, player.GetWorldPosition());
       if distToPlayer <= 50.0 {
         this.ExecuteBossBlackwallStrike(boss, player, distToPlayer);
+        let diff = this.GetBossDifficulty();
         let cadence = 9.0;
-        if this.m_bossPhase == 2 {
-          cadence = 7.0;
-        } else if this.m_bossPhase >= 3 {
-          cadence = 5.5;
+        if Equals(diff, MordeakBossDifficulty.Standard) {
+          cadence = this.m_bossPhase == 2 ? 9.5 : (this.m_bossPhase >= 3 ? 8.0 : 12.0);
+        } else if Equals(diff, MordeakBossDifficulty.Nightmare) {
+          cadence = this.m_bossPhase == 2 ? 5.5 : (this.m_bossPhase >= 3 ? 4.0 : 7.0);
+        } else {
+          cadence = this.m_bossPhase == 2 ? 7.0 : (this.m_bossPhase >= 3 ? 5.5 : 9.0);
         }
         this.m_nextBlackwallAttackTime = now + cadence;
       } else {
@@ -1173,12 +1371,16 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     let attackIdx = this.m_blackwallAttackCycle % 3;
     this.m_blackwallAttackCycle += 1;
 
+    let diff = this.GetBossDifficulty();
+    let dmgMult = Equals(diff, MordeakBossDifficulty.Standard) ? 0.65 : (Equals(diff, MordeakBossDifficulty.Nightmare) ? 1.35 : 1.0);
+    let ramBonus = Equals(diff, MordeakBossDifficulty.Nightmare) ? 2.0 : 0.0;
+
     GameObject.PlaySoundEvent(player, n"ui_menu_item_crafting_fail");
 
     if attackIdx == 0 {
       // Strike 1: Black ICE Overheat
-      let dmgPct = directHit ? (this.m_bossPhase >= 3 ? 16.0 : 12.0) : 4.0;
-      let ramDrain = directHit ? 4.0 : 3.0;
+      let dmgPct = (directHit ? (this.m_bossPhase >= 3 ? 16.0 : 12.0) : 4.0) * dmgMult;
+      let ramDrain = (directHit ? 4.0 : 3.0) + ramBonus;
       this.DrainPlayerRam(player, ramDrain);
       pools.RequestChangingStatPoolValue(playerStatsID, gamedataStatPoolType.Health, -dmgPct, boss, false, true);
       if directHit {
@@ -1189,8 +1391,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       }
     } else if attackIdx == 1 {
       // Strike 2: Neural EMP / Cyberware Surge
-      let dmgPct = directHit ? (this.m_bossPhase >= 3 ? 18.0 : 14.0) : 5.0;
-      let ramDrain = directHit ? 6.0 : 4.0;
+      let dmgPct = (directHit ? (this.m_bossPhase >= 3 ? 18.0 : 14.0) : 5.0) * dmgMult;
+      let ramDrain = (directHit ? 6.0 : 4.0) + ramBonus;
       this.DrainPlayerRam(player, ramDrain);
       pools.RequestChangingStatPoolValue(playerStatsID, gamedataStatPoolType.Health, -dmgPct, boss, false, true);
       if directHit {
@@ -1201,8 +1403,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       }
     } else {
       // Strike 3: Rogue AI Corruption Pulse
-      let dmgPct = directHit ? (this.m_bossPhase >= 3 ? 22.0 : 16.0) : 6.0;
-      let ramDrain = directHit ? 6.0 : 4.0;
+      let dmgPct = (directHit ? (this.m_bossPhase >= 3 ? 22.0 : 16.0) : 6.0) * dmgMult;
+      let ramDrain = (directHit ? 6.0 : 4.0) + ramBonus;
       this.DrainPlayerRam(player, ramDrain);
       pools.RequestChangingStatPoolValue(playerStatsID, gamedataStatPoolType.Health, -dmgPct, boss, false, true);
       if directHit {
@@ -1228,7 +1430,8 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   }
 
   private func CheckTargetLooted(player: wref<PlayerPuppet>) -> Void {
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    let game = this.GetGameInstance();
+    let ts = GameInstance.GetTransactionSystem(game);
     if !IsDefined(ts) {
       return;
     }
@@ -1238,6 +1441,44 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
 
     if ArraySize(ownedDecks) > 0 {
       this.CompleteQuest(player);
+      return;
+    }
+
+    // Belt-and-suspenders safety net: if Vance died and a loot-rebalance mod stripped Items.Mordeak_BlackDeck
+    // from his corpse, drop a real loot bag with the Tier 1 Black Deck at his feet.
+    if !this.m_bossDropVerified && IsDefined(this.m_targetNPC) {
+      let bossDecks: array<wref<gameItemData>>;
+      ts.GetItemListByTag(this.m_targetNPC, n"BlackDeck", bossDecks);
+      if ArraySize(bossDecks) > 0 {
+        this.m_bossDropVerified = true;
+        FTLog("[BlackDeckQuest] Verified Vance corpse loot contains Items.Mordeak_BlackDeck.");
+      } else {
+        let lootMgr = GameInstance.GetLootManager(game);
+        if IsDefined(lootMgr) {
+          let deckQueryID = ItemID.CreateQuery(t"Items.Mordeak_BlackDeck");
+          ts.GiveItem(this.m_targetNPC, deckQueryID, 1);
+          let dropList: array<DropInstruction>;
+          ArrayPush(dropList, DropInstruction.Create(deckQueryID, 1));
+          let dropPos = this.m_targetNPC.GetWorldPosition() + new Vector4(0.0, 0.0, 0.25, 0.0);
+          let dropRot = this.m_targetNPC.GetWorldOrientation();
+          lootMgr.SpawnItemDropOfManyItems(this.m_targetNPC, dropList, n"playerDropBag", dropPos, dropRot);
+          this.m_bossDropVerified = true;
+          FTLog("[BlackDeckQuest] Spawned fallback loot bag with Items.Mordeak_BlackDeck at Vektor Vance's body.");
+        }
+      }
+    }
+
+    // Anti-softlock fallback: if Vance's corpse despawned/streamed out (e.g. after save/reload in Stage 6),
+    // walking within 5m of the retrieval marker automatically recovers the Tier 1 Black Deck.
+    if !IsDefined(this.m_targetNPC) {
+      let fallbackPos = this.m_hasMappin ? this.m_activeMappinPos : this.GetTargetPosition();
+      let playerPos = player.GetWorldPosition();
+      let dist2D = Vector4.Distance2D(playerPos, fallbackPos);
+      let deltaZ = AbsF(playerPos.Z - fallbackPos.Z);
+      if dist2D <= 5.0 && deltaZ <= 6.0 {
+        ts.GiveItem(player, ItemID.FromTDBID(t"Items.Mordeak_BlackDeck"), 1);
+        this.CompleteQuest(player);
+      }
     }
   }
 
