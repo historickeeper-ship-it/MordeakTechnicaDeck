@@ -80,11 +80,13 @@ public class MordeakQuestTickCallback extends DelayCallback {
 // ==============================================================================
 
 public class MordeakJoyDeckQuest extends ScriptableSystem {
+  private persistent let m_savedPhaseInt: Int32;
   private let m_questData: ref<JoyDeckQuestData>;
   private let m_tickDelayID: DelayID;
   private let m_packageMappinID: NewMappinID;
   private let m_hasMappin: Bool;
   private let m_isAttached: Bool;
+  private let m_sessionLoaded: Bool;
 
   public static func Get(game: GameInstance) -> ref<MordeakJoyDeckQuest> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"MordeakTechnica.Quests.JoyDeck.MordeakJoyDeckQuest") as MordeakJoyDeckQuest;
@@ -92,6 +94,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
   private func OnAttach() -> Void {
     this.m_isAttached = true;
+    this.m_sessionLoaded = false;
     this.m_hasMappin = false;
 
     this.m_questData = new JoyDeckQuestData();
@@ -111,6 +114,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
   private func OnDetach() -> Void {
     this.m_isAttached = false;
+    this.m_sessionLoaded = false;
     let callbacks = GameInstance.GetCallbackSystem();
     if IsDefined(callbacks) {
       callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
@@ -122,6 +126,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
     if event.IsPreGame() {
+      this.m_sessionLoaded = false;
       return;
     }
 
@@ -129,6 +134,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.UnregisterPackageMappin();
     this.DeactivateH10Parcel();
     this.LoadStateFromFacts();
+    this.m_sessionLoaded = true;
 
     // Immediately upgrade legacy DeliveryInTransit saves so the parcel is already waiting at H10
     if Equals(this.m_questData.phase, MordeakJoyQuestPhase.DeliveryInTransit) {
@@ -148,7 +154,19 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
 
     // Sync native Quest Journal entry quietly on save load
-    MordeakQuestJournal.SyncJoyQuest(this.GetGameInstance(), EnumInt(this.m_questData.phase), false, false);
+    let game = this.GetGameInstance();
+    MordeakQuestJournal.SyncJoyQuest(game, EnumInt(this.m_questData.phase), false, false);
+
+    // Sync Mordeak Technica phone SMS thread & [!] quest badge with live quest state
+    let phoneSys = MordeakPhoneSystem.Get(game);
+    if IsDefined(phoneSys) && (EnumInt(this.m_questData.phase) >= 2 || this.m_questData.questComplete) {
+      phoneSys.SyncQuestThreadWithLiveState(
+        84210701,
+        EnumInt(this.m_questData.phase),
+        this.GetCurrentObjectiveMessage(),
+        this.m_questData.questComplete
+      );
+    }
 
     if !this.m_questData.questComplete {
       this.OnTick();
@@ -156,27 +174,65 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   // ============================================================================
-  // STATE PERSISTENCE (QuestsSystem Facts)
+  // STATE PERSISTENCE (QuestsSystem Facts + Persistent ScriptableSystem + Journal)
   // ============================================================================
 
+  private func InferPhaseFromJournal() -> Int32 {
+    let jm = GameInstance.GetJournalManager(this.GetGameInstance());
+    if !IsDefined(jm) {
+      return 0;
+    }
+    let q = "quests/side_quest/mordeak_joy_deck_quest";
+    let questEntry = jm.GetEntryByString(q, "gameJournalQuest");
+    if !IsDefined(questEntry) {
+      return 0;
+    }
+    if Equals(jm.GetEntryState(questEntry), gameJournalEntryState.Succeeded) {
+      return 4;
+    }
+    let objEntry = jm.GetEntryByString(q + "/phases/obj_open_parcel", "gameJournalQuestObjective");
+    if IsDefined(objEntry) && Equals(jm.GetEntryState(objEntry), gameJournalEntryState.Active) {
+      return 3;
+    }
+    return 0;
+  }
+
   private func LoadStateFromFacts() -> Void {
-    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
-    if !IsDefined(quests) {
-      return;
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
+    let factPhase = IsDefined(quests) ? quests.GetFact(n"mordeak_qc_phase") : 0;
+    let persistedPhase = this.m_savedPhaseInt;
+    let journalPhase = this.InferPhaseFromJournal();
+
+    let bestPhase = factPhase;
+    if persistedPhase > bestPhase && persistedPhase <= 4 {
+      bestPhase = persistedPhase;
+    }
+    if journalPhase > bestPhase && journalPhase <= 4 {
+      bestPhase = journalPhase;
+    }
+    if IsDefined(quests) && quests.GetFact(n"mordeak_joy_deck_unlocked") > 0 {
+      bestPhase = 4;
     }
 
-    let phaseInt = quests.GetFact(n"mordeak_qc_phase");
-    this.m_questData.phase = IntEnum<MordeakJoyQuestPhase>(phaseInt);
-    this.m_questData.dollChipInstallDay = quests.GetFact(n"mordeak_qc_install_day");
-    this.m_questData.dollChipInstallTotalHour = quests.GetFact(n"mordeak_qc_install_hour");
-    if this.m_questData.dollChipInstallTotalHour <= 0 && this.m_questData.dollChipInstallDay > 0 {
-      this.m_questData.dollChipInstallTotalHour = this.m_questData.dollChipInstallDay * 24;
+    this.m_questData.phase = IntEnum<MordeakJoyQuestPhase>(bestPhase);
+    this.m_savedPhaseInt = bestPhase;
+    if IsDefined(quests) {
+      if factPhase != bestPhase {
+        quests.SetFact(n"mordeak_qc_phase", bestPhase);
+      }
+      this.m_questData.dollChipInstallDay = quests.GetFact(n"mordeak_qc_install_day");
+      this.m_questData.dollChipInstallTotalHour = quests.GetFact(n"mordeak_qc_install_hour");
+      if this.m_questData.dollChipInstallTotalHour <= 0 && this.m_questData.dollChipInstallDay > 0 {
+        this.m_questData.dollChipInstallTotalHour = this.m_questData.dollChipInstallDay * 24;
+      }
+      this.m_questData.dispatchTotalHour = quests.GetFact(n"mordeak_qc_dispatch_hour");
     }
-    this.m_questData.dispatchTotalHour = quests.GetFact(n"mordeak_qc_dispatch_hour");
     this.m_questData.questComplete = Equals(this.m_questData.phase, MordeakJoyQuestPhase.Complete);
   }
 
   private func SaveStateToFacts() -> Void {
+    this.m_savedPhaseInt = EnumInt(this.m_questData.phase);
     let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
     if !IsDefined(quests) {
       return;
@@ -212,7 +268,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   public func OnTick() -> Void {
-    if !this.m_isAttached || this.m_questData.questComplete {
+    if !this.m_isAttached || !this.m_sessionLoaded || this.m_questData.questComplete {
       return;
     }
 
@@ -296,6 +352,16 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.UnregisterPackageMappin();
     this.m_questData.questComplete = false;
     this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
+    this.m_savedPhaseInt = 0;
+    this.m_sessionLoaded = true;
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if IsDefined(quests) {
+      quests.SetFact(n"mordeak_joy_deck_unlocked", 0);
+    }
+    let phoneSys = MordeakPhoneSystem.Get(this.GetGameInstance());
+    if IsDefined(phoneSys) {
+      phoneSys.ResetContactHistoryForTesting(84210701);
+    }
     this.SaveStateToFacts();
     this.TriggerDeliveryDispatch();
     this.ScheduleNextTick();
@@ -313,7 +379,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     let initialText = this.GetLocalizedOrFallback(
       n"mordeak_sms_valued_customer",
       "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT"
-    );
+    ) + "\n[OBJECTIVE: Open the Mordeak Technica parcel inside your Megabuilding H10 apartment to claim your Tier 1 Joy Deck.]";
     this.ShowMordeakMessage(initialText);
 
     FTLog("[JoyDeck] Valued Customer: 3D parcel placed at Megabuilding H10 apartment.");
@@ -425,7 +491,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     let completionText = this.GetLocalizedOrFallback(
       n"mordeak_sms_quest_complete",
       "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica"
-    );
+    ) + "\n[QUEST COMPLETE - VALUED CUSTOMER: Tier 1 Joy Deck & 500 Eddies claimed. No further quest steps here — install at any ripperdoc and upgrade through Tier 5 as your Bed Cred grows.]";
     this.ShowMordeakMessage(completionText);
 
     // If V already earned Negotiable Affection Bed Cred tiers, send a Mordeak reminder text to visit a ripperdoc
@@ -633,6 +699,22 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   // ============================================================================
   // PUBLIC QUERIES
   // ============================================================================
+
+  public func GetCurrentObjectiveMessage() -> String {
+    if this.m_questData.questComplete || Equals(this.m_questData.phase, MordeakJoyQuestPhase.Complete) {
+      return this.GetLocalizedOrFallback(
+        n"mordeak_sms_quest_complete",
+        "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica"
+      ) + "\n[QUEST COMPLETE - VALUED CUSTOMER: Tier 1 Joy Deck & 500 Eddies claimed. No further quest steps here — install at any ripperdoc and upgrade through Tier 5 as your Bed Cred grows.]";
+    }
+    if Equals(this.m_questData.phase, MordeakJoyQuestPhase.PackageAvailable) || Equals(this.m_questData.phase, MordeakJoyQuestPhase.DeliveryInTransit) {
+      return this.GetLocalizedOrFallback(
+        n"mordeak_sms_valued_customer",
+        "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT"
+      ) + "\n[OBJECTIVE: Open the Mordeak Technica parcel inside your Megabuilding H10 apartment to claim your Tier 1 Joy Deck.]";
+    }
+    return "Mordeak Technica Client Relations: No active delivery pending.";
+  }
 
   public func GetQuestPhase() -> MordeakJoyQuestPhase {
     return this.m_questData.phase;

@@ -100,9 +100,12 @@ public class MordeakNetQuestTickCallback extends DelayCallback {
 // ==============================================================================
 
 public class MordeakNetDeckQuest extends ScriptableSystem {
+  private persistent let m_savedPhaseInt: Int32;
+  private persistent let m_savedDecryptReadyHour: Int32;
   private let m_phase: MordeakNetQuestPhase;
   private let m_tickDelayID: DelayID;
   private let m_isAttached: Bool;
+  private let m_sessionLoaded: Bool;
 
   // World Mappin tracking
   private let m_activeMappinID: NewMappinID;
@@ -139,6 +142,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
   private func OnAttach() -> Void {
     this.m_isAttached = true;
+    this.m_sessionLoaded = false;
     this.m_hasMappin = false;
     this.m_squadSpawnRequested = false;
     this.m_vanSpawnRequested = false;
@@ -164,6 +168,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
   private func OnDetach() -> Void {
     this.m_isAttached = false;
+    this.m_sessionLoaded = false;
     let callbacks = GameInstance.GetCallbackSystem();
     if IsDefined(callbacks) {
       callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
@@ -179,6 +184,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
   protected cb func OnSessionReady(event: ref<GameSessionEvent>) -> Void {
     if event.IsPreGame() {
+      this.m_sessionLoaded = false;
       return;
     }
 
@@ -200,6 +206,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     ArrayClear(this.m_patrolPauseTicks);
 
     this.LoadPhaseFromFact();
+    this.m_sessionLoaded = true;
     this.RegisterHackingListener();
 
     let game = this.GetGameInstance();
@@ -219,24 +226,99 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
     MordeakQuestJournal.SyncNetQuest(game, EnumInt(this.m_phase), false, false);
 
+    // Sync Nix phone SMS thread & [!] quest badge with live quest state
+    if IsDefined(phoneSys) && !Equals(this.m_phase, MordeakNetQuestPhase.Inactive) {
+      phoneSys.SyncQuestThreadWithLiveState(
+        84210703,
+        EnumInt(this.m_phase),
+        this.GetCurrentObjectiveMessage(),
+        Equals(this.m_phase, MordeakNetQuestPhase.Complete)
+      );
+    }
+
     if !Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
       this.OnTick();
     }
   }
 
   // ============================================================================
-  // PERSISTENCE (QuestsSystem Facts)
+  // PERSISTENCE (QuestsSystem Facts + Persistent ScriptableSystem + Journal Guard)
   // ============================================================================
 
-  private func LoadPhaseFromFact() -> Void {
-    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
-    if !IsDefined(quests) {
-      return;
+  private func GetPhaseProgressRank(phaseInt: Int32) -> Int32 {
+    if phaseInt == 4 {
+      return 5; // Complete
+    }
+    if phaseInt == 5 {
+      return 4; // WaitingForNixDecrypt
+    }
+    if phaseInt >= 1 && phaseInt <= 3 {
+      return phaseInt;
+    }
+    return 0;
+  }
+
+  private func InferPhaseFromJournal() -> Int32 {
+    let jm = GameInstance.GetJournalManager(this.GetGameInstance());
+    if !IsDefined(jm) {
+      return 0;
     }
 
-    let saved = quests.GetFact(n"mordeak_nd_quest_phase");
-    this.m_phase = IntEnum<MordeakNetQuestPhase>(saved);
-    this.m_decryptReadyTotalHour = quests.GetFact(n"mordeak_nd_decrypt_ready_hour");
+    let q = "quests/side_quest/mordeak_net_deck_quest";
+    let questEntry = jm.GetEntryByString(q, "gameJournalQuest");
+    if !IsDefined(questEntry) {
+      return 0;
+    }
+    if Equals(jm.GetEntryState(questEntry), gameJournalEntryState.Succeeded) {
+      return 4;
+    }
+
+    let nixEntry = jm.GetEntryByString(q + "/phases/obj_wait_nix", "gameJournalQuestObjective");
+    if IsDefined(nixEntry) && Equals(jm.GetEntryState(nixEntry), gameJournalEntryState.Active) {
+      return 5;
+    }
+    let hackEntry = jm.GetEntryByString(q + "/phases/obj_loot_rack", "gameJournalQuestObjective");
+    if IsDefined(hackEntry) && Equals(jm.GetEntryState(hackEntry), gameJournalEntryState.Active) {
+      return 3;
+    }
+    let lootEntry = jm.GetEntryByString(q + "/phases/obj_crack_terminal", "gameJournalQuestObjective");
+    if IsDefined(lootEntry) && Equals(jm.GetEntryState(lootEntry), gameJournalEntryState.Active) {
+      return 2;
+    }
+    let infEntry = jm.GetEntryByString(q + "/phases/obj_infiltrate", "gameJournalQuestObjective");
+    if IsDefined(infEntry) && Equals(jm.GetEntryState(infEntry), gameJournalEntryState.Active) {
+      return 1;
+    }
+    return 0;
+  }
+
+  private func LoadPhaseFromFact() -> Void {
+    let game = this.GetGameInstance();
+    let quests = GameInstance.GetQuestsSystem(game);
+    let factPhase = IsDefined(quests) ? quests.GetFact(n"mordeak_nd_quest_phase") : 0;
+    let persistedPhase = this.m_savedPhaseInt;
+    let journalPhase = this.InferPhaseFromJournal();
+
+    let bestPhase = factPhase;
+    if this.GetPhaseProgressRank(persistedPhase) > this.GetPhaseProgressRank(bestPhase) {
+      bestPhase = persistedPhase;
+    }
+    if this.GetPhaseProgressRank(journalPhase) > this.GetPhaseProgressRank(bestPhase) {
+      bestPhase = journalPhase;
+    }
+    if IsDefined(quests) && quests.GetFact(n"mordeak_net_deck_unlocked") > 0 {
+      bestPhase = 4;
+    }
+
+    this.m_phase = IntEnum<MordeakNetQuestPhase>(bestPhase);
+    this.m_savedPhaseInt = bestPhase;
+    if IsDefined(quests) && factPhase != bestPhase {
+      quests.SetFact(n"mordeak_nd_quest_phase", bestPhase);
+    }
+
+    let factDecryptHour = IsDefined(quests) ? quests.GetFact(n"mordeak_nd_decrypt_ready_hour") : 0;
+    this.m_decryptReadyTotalHour = factDecryptHour > this.m_savedDecryptReadyHour ? factDecryptHour : this.m_savedDecryptReadyHour;
+    this.m_savedDecryptReadyHour = this.m_decryptReadyTotalHour;
   }
 
   private func GetCurrentTotalHours() -> Int32 {
@@ -246,6 +328,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
   private func SetPhase(newPhase: MordeakNetQuestPhase) -> Void {
     this.m_phase = newPhase;
+    this.m_savedPhaseInt = EnumInt(newPhase);
     let game = this.GetGameInstance();
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
@@ -287,7 +370,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   }
 
   public func OnTick() -> Void {
-    if !this.m_isAttached || Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
+    if !this.m_isAttached || !this.m_sessionLoaded || Equals(this.m_phase, MordeakNetQuestPhase.Complete) {
       return;
     }
 
@@ -408,6 +491,9 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       quests.SetFact(n"mordeak_nix_replied_p5", 0);
     }
     this.m_decryptReadyTotalHour = 0;
+    this.m_savedDecryptReadyHour = 0;
+    this.m_savedPhaseInt = 0;
+    this.m_sessionLoaded = true;
     MordeakQuestJournal.ResetNetQuestForTesting(game);
 
     this.m_squadSpawnRequested = false;
@@ -423,6 +509,10 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     ArrayClear(this.m_patrolWaypointIdx);
     ArrayClear(this.m_patrolDirection);
     ArrayClear(this.m_patrolPauseTicks);
+    let phoneSys = MordeakPhoneSystem.Get(game);
+    if IsDefined(phoneSys) {
+      phoneSys.ResetContactHistoryForTesting(84210703);
+    }
     this.StartQuest();
     this.ScheduleNextTick();
   }
@@ -439,7 +529,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     let hookMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_hook",
       "[Nix]: V, catching weird encrypted net traffic sweeping the Megabuilding H11 subnet in Northside. Traced the bounce to a parked NetWatch surveillance van — looks like their Senior Netrunner is running a Mordeak Technica Net Deck to spy on the whole building. Go check out the van, drop their detail, and pull that hardware."
-    );
+    ) + "\n[OBJECTIVE: Head to the NetWatch surveillance van in Northside (near Megabuilding H11) and neutralize their 4-agent crew.]";
     this.SendNixText(hookMsg);
     FTLog("[NetDeckQuest] Dark Relay started at Level 20+ (Nix hook sent).");
   }
@@ -883,7 +973,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     let clearedMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_cleared",
       "[Nix]: NetWatch crew's down — clean work, V. Grab that Mordeak Technica Net Deck off their Senior Netrunner's body. Heads up: it'll be firmware-locked to their van's cipher until we hack the unlock code out of its Access Point."
-    );
+    ) + "\n[OBJECTIVE: Loot the locked Mordeak Technica Net Deck off the NetWatch Senior Netrunner's body.]";
     this.SendNixText(clearedMsg);
     FTLog("[NetDeckQuest] NetWatch detail neutralized — awaiting Net Deck loot from Boss Senior Netrunner.");
   }
@@ -956,7 +1046,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     let crackedMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_cracked",
       "[Nix]: Got the Net Deck? Good — NetWatch firmware-locked its neural interface to their van's local cipher so you can't run it yet. Jack into the Access Point inside the open side bay of that NetWatch van and breach its ICE to pull the unlock code."
-    );
+    ) + "\n[OBJECTIVE: Jack into the Access Point inside the NetWatch van's open side bay and breach its ICE for the unlock code.]";
     this.SendNixText(crackedMsg);
     if skippedLootStep {
       FTLog("[NetDeckQuest] Boss Net Deck already looted — armed NetWatch van Access Point for Breach Protocol unlock.");
@@ -1024,6 +1114,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
 
     let readyHour = this.GetCurrentTotalHours() + 24;
     this.m_decryptReadyTotalHour = readyHour;
+    this.m_savedDecryptReadyHour = readyHour;
 
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
@@ -1036,7 +1127,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     let failMsg = this.GetLocalizedOrFallback(
       n"mordeak_net_sms_hack_failed",
       "[Nix]: Van's ICE slammed shut and scorched the port before you could pull the cipher, V. Don't sweat it — send me the deck's firmware header and give me a day or so. I might be able to brute-force the Net Deck unlock code from my rig at the Afterlife. Hang tight, I'll ping you once it cracks."
-    );
+    ) + "\n[OBJECTIVE: Wait/skip 24 in-game hours for Nix to finish brute-forcing the Net Deck unlock code.]";
     this.SendNixText(failMsg);
     this.ShowQuickFeedback("Van ICE tripped — Nix will text you in 24h once he cracks the Net Deck unlock code.");
     FTLog("[NetDeckQuest] Van hack failed — started 24h Nix decryption timer (ready at total hour " + IntToString(readyHour) + ").");
@@ -1086,6 +1177,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       quests.SetFact(n"mordeak_nd_unlocked_by_nix", unlockedByNix ? 1 : 0);
     }
     this.m_decryptReadyTotalHour = 0;
+    this.m_savedDecryptReadyHour = 0;
     this.SetPhase(MordeakNetQuestPhase.Complete);
 
     // Ensure V has the Tier 1 Net Deck + grant scraped high-tier custom quickhacks + components + Eddies
@@ -1127,7 +1219,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       vendorSys.CheckCollectionMilestones(player);
     }
 
-    let completeMsg = unlockedByNix
+    let completeMsg = (unlockedByNix
       ? this.GetLocalizedOrFallback(
           n"mordeak_net_sms_nix_unlocked",
           "[Nix]: Good news, V — brute-force run just popped the NetWatch cipher. Pushing the unlock code to your Mordeak Technica Net Deck now, so you're cleared to install and use it at any ripperdoc. Pulled a few high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) from the dump too. Upgrade it through Tier 5 to unlock Total System Control."
@@ -1135,7 +1227,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       : this.GetLocalizedOrFallback(
           n"mordeak_net_sms_complete",
           "[Nix]: Boom — unlock code extracted and H11's subnet just went quiet. Your Mordeak Technica Net Deck is decrypted and ready to install at any ripperdoc, plus I scraped their high-tier daemons (Chrome Tax, Friction Burn, Alibi Spoof) out of the van's buffer. Upgrade the deck through Tier 5 to unlock Total System Control."
-        );
+        )) + "\n[QUEST COMPLETE - DARK RELAY: Net Deck firmware is unlocked and ready to install at any ripperdoc. No further quest steps from Nix.]";
     this.SendNixText(completeMsg);
     this.ShowQuickFeedback(
       unlockedByNix
@@ -1193,7 +1285,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         if apPos.X == 0.0 && apPos.Y == 0.0 && apPos.Z == 0.0 {
           apPos = this.GetServerRackPosition();
         }
-        this.RegisterMappinAt(apPos, gamedataMappinVariant.JackInVariant);
+        this.RegisterMappinAt(apPos, gamedataMappinVariant.ExclamationMarkVariant);
         break;
       default:
         this.UnregisterActiveMappin();
@@ -1211,7 +1303,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       return;
     }
     if !this.m_hasMappin || Vector4.Distance(livePos, this.m_activeMappinPos) > 0.15 {
-      this.RegisterMappinAt(livePos, gamedataMappinVariant.JackInVariant);
+      this.RegisterMappinAt(livePos, gamedataMappinVariant.ExclamationMarkVariant);
     }
   }
 
@@ -1328,22 +1420,22 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_hook",
           "[Nix]: Investigate the NetWatch surveillance van spying on Megabuilding H11 in Northside and neutralize their detail."
-        );
+        ) + "\n[OBJECTIVE: Head to the NetWatch surveillance van in Northside (near Megabuilding H11) and neutralize their 4-agent crew.]";
       case MordeakNetQuestPhase.LootBossDeck:
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_cleared",
           "[Nix]: Loot the locked Mordeak Technica Net Deck off the NetWatch Senior Netrunner's body, then hack the van's Access Point for the unlock code."
-        );
+        ) + "\n[OBJECTIVE: Loot the locked Mordeak Technica Net Deck off the NetWatch Senior Netrunner's body.]";
       case MordeakNetQuestPhase.HackVanAccessPoint:
         return this.GetLocalizedOrFallback(
           n"mordeak_net_sms_cracked",
           "[Nix]: Jack into the Access Point inside the open side bay of the NetWatch surveillance van and hack it to pull the Net Deck unlock code."
-        );
+        ) + "\n[OBJECTIVE: Jack into the Access Point inside the NetWatch van's open side bay and breach its ICE for the unlock code.]";
       case MordeakNetQuestPhase.WaitingForNixDecrypt:
         let remHrs = this.GetRemainingDecryptHours();
-        return "[Nix]: Still brute-forcing that NetWatch cipher at the Afterlife, V — about " + IntToString(remHrs) + "h left before I can push the unlock code to your Net Deck.";
+        return "[Nix]: Still brute-forcing that NetWatch cipher at the Afterlife, V — about " + IntToString(remHrs) + "h left before I can push the unlock code to your Net Deck.\n[OBJECTIVE: Wait/skip time (~" + IntToString(remHrs) + "h remaining) for Nix to finish decrypting your Net Deck.]";
       case MordeakNetQuestPhase.Complete:
-        return "[Nix]: Dark Relay complete. Net Deck firmware unlocked and high-tier quickhacks secured.";
+        return "[Nix]: Dark Relay complete. Your Mordeak Technica Net Deck firmware is unlocked and ready to install at any ripperdoc (upgrade through Tier 5 for Total System Control).\n[QUEST COMPLETE - DARK RELAY: No further quest steps from Nix.]";
       default:
         return "[Nix]: Signal dormant.";
     }

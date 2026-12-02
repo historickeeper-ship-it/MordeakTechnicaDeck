@@ -187,6 +187,26 @@ public abstract class MordeakQuestJournal {
   //   4=Clue4_Pacifica, 5=HuntTarget, 6=LootTarget, 7=Complete, 8=DecodingWait
   // ============================================================================
 
+  public static func ResetBlackQuestForTesting(game: GameInstance) -> Void {
+    let jm = GameInstance.GetJournalManager(game);
+    if !IsDefined(jm) {
+      return;
+    }
+    let q = "quests/side_quest/mordeak_black_deck_quest";
+    if !IsDefined(jm.GetEntryByString(q, "gameJournalQuest")) {
+      return;
+    }
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_decoding", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_clue1", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_clue2", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_clue3", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_clue4", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_hunt_target", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases/obj_loot_target", "gameJournalQuestObjective", gameJournalEntryState.Inactive, false);
+    MordeakQuestJournal.SetState(jm, q + "/phases", "gameJournalQuestPhase", gameJournalEntryState.Active, false);
+    MordeakQuestJournal.SetState(jm, q, "gameJournalQuest", gameJournalEntryState.Active, false);
+  }
+
   public static func SyncBlackQuest(game: GameInstance, phaseIndex: Int32, notify: Bool, track: Bool) -> Void {
     let jm = GameInstance.GetJournalManager(game);
     if !IsDefined(jm) {

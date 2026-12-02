@@ -73,6 +73,8 @@ public class MordeakDeckSettings extends ScriptableSystem {
   public let hudPosition: MordeakHudPosition = MordeakHudPosition.TopRight;
   public let hudOpacity: Float = 1.0;
   public let showLevelProgressBar: Bool = true;
+  public let showScannerSkillOutline: Bool = true;
+  public let showVanillaScannerOutline: Bool = true;
   public let uiTheme: MordeakUiTheme = MordeakUiTheme.Dark;
 
   private let m_registeredWithDVRCF: Bool = false;
@@ -170,6 +172,8 @@ public class MordeakDeckSettings extends ScriptableSystem {
     this.hudPosition = MordeakHudPosition.TopRight;
     this.hudOpacity = 1.0;
     this.showLevelProgressBar = true;
+    this.showScannerSkillOutline = true;
+    this.showVanillaScannerOutline = true;
     this.uiTheme = MordeakUiTheme.Dark;
   }
 }
@@ -254,6 +258,10 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Tip("Transparency of the Joy Deck HUD overlay.")
           .Toggle("show_progress_bar", "Show Level Progress Bar")
           .Tip("Display the Bed Cred / Joy Deck progress bar on the HUD.")
+          .Toggle("show_scanner_outline", "Show Scanner Skill Outline")
+          .Tip("Display a brief unlocked-only summary of the selected quickhack or cyberdeck skill beneath the Cyberdeck RAM bar.")
+          .Toggle("show_vanilla_scanner_outline", "Include Vanilla Quickhacks in Outline")
+          .Tip("Also display the brief scanner outline beneath the RAM bar when highlighting vanilla quickhacks and device hacks.")
           .Dropdown("ui_theme", "UI Theme", themeOptions)
           .Tip("Color palette used by Mordeak Technica UI elements.")
       .Tab("Quests & Status")
@@ -318,6 +326,10 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         return this.m_settings.showUnlockNotifications;
       case "show_progress_bar":
         return this.m_settings.showLevelProgressBar;
+      case "show_scanner_outline":
+        return this.m_settings.showScannerSkillOutline;
+      case "show_vanilla_scanner_outline":
+        return this.m_settings.showVanillaScannerOutline;
     }
     return false;
   }
@@ -389,6 +401,12 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
         break;
       case "show_progress_bar":
         this.m_settings.showLevelProgressBar = value;
+        break;
+      case "show_scanner_outline":
+        this.m_settings.showScannerSkillOutline = value;
+        break;
+      case "show_vanilla_scanner_outline":
+        this.m_settings.showVanillaScannerOutline = value;
         break;
     }
   }

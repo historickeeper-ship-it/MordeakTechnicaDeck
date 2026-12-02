@@ -123,21 +123,12 @@ public class MordeakTechnicaContactHandler extends ContactHandler {
     let joyPhase = this.m_phoneSys.GetJoyQuestPhase();
 
     if count == 0 {
-      if hasDeck {
-        messenger.AddMessage(
-          "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica",
-          MessageViewType.Received,
-          "Mordeak Technica",
-          false
-        );
-      } else {
-        messenger.AddMessage(
-          "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT",
-          MessageViewType.Received,
-          "Mordeak Technica",
-          false
-        );
-      }
+      messenger.AddMessage(
+        this.m_phoneSys.BuildMordeakLiveStatusReply(),
+        MessageViewType.Received,
+        "Mordeak Technica",
+        false
+      );
     } else {
       let i = 0;
       while i < count {
@@ -613,12 +604,20 @@ public class NixContactHandler extends ContactHandler {
 // ==============================================================================
 
 public class MordeakPhoneSystem extends ScriptableSystem {
+  // Note: REDengine does not allow persistent String / array<String> fields.
+  // Thread history is kept in memory during play and cleanly reconstructed from
+  // save-persistent quest phases & facts on every Session/Ready via SyncQuestThreadWithLiveState.
   private let m_mordeakTexts: array<String>;
   private let m_mordeakSenders: array<Int32>;
   private let m_echoTexts: array<String>;
   private let m_echoSenders: array<Int32>;
   private let m_nixTexts: array<String>;
   private let m_nixSenders: array<Int32>;
+
+  // Tracks which quest phase was last synced into each contact's SMS thread
+  private persistent let m_mordeakSyncedPhase: Int32;
+  private persistent let m_echoSyncedPhase: Int32;
+  private persistent let m_nixSyncedPhase: Int32;
 
   private let m_mordeakDelegate: ref<MordeakPhoneReplyDelegate>;
   private let m_echoDelegate: ref<MordeakPhoneReplyDelegate>;
@@ -666,6 +665,12 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     }
     this.UnregisterBetterPhoneCallbacks();
     this.UnregisterHoloContacts();
+    ArrayClear(this.m_mordeakTexts);
+    ArrayClear(this.m_mordeakSenders);
+    ArrayClear(this.m_echoTexts);
+    ArrayClear(this.m_echoSenders);
+    ArrayClear(this.m_nixTexts);
+    ArrayClear(this.m_nixSenders);
     this.m_contactsRegistered = false;
     this.ResetBPUState();
   }
@@ -704,12 +709,21 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   }
 
   public func BuildMordeakLiveStatusReply() -> String {
+    if !this.HasJoyDeck() {
+      let joyPhase = this.GetJoyQuestPhase();
+      if joyPhase >= 2 && joyPhase <= 3 {
+        return "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT\n[OBJECTIVE: Open the Mordeak Technica parcel inside your Megabuilding H10 apartment to claim your Tier 1 Joy Deck.]";
+      }
+    }
     let player = GetPlayer(this.GetGameInstance());
     if IsDefined(this.m_mordeakDelegate) && IsDefined(player) {
       let text = this.m_mordeakDelegate.BuildReply(player);
       if NotEquals(text, "") {
         return text;
       }
+    }
+    if this.HasJoyDeck() {
+      return "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica\n[QUEST COMPLETE - VALUED CUSTOMER: Tier 1 Joy Deck & 500 Eddies claimed. No further quest steps here — install at any ripperdoc and upgrade through Tier 5 as your Bed Cred grows.]";
     }
     return "Account status online. Upgrade your Joy Deck at any supported Night City ripperdoc once your Negotiable Affection Bed Cred reaches the next tier (T2: 2, T3: 4, T4: 7, T5: 10). - MT";
   }
@@ -722,7 +736,28 @@ public class MordeakPhoneSystem extends ScriptableSystem {
         return text;
       }
     }
-    return "[ECHO-09]: Signal nominal. Follow the active relay coordinates marked on your map.";
+    if this.HasBlackDeck() {
+      return "[ECHO-09]: Deck transfer verified. The Tier 1 Black Deck is yours, V.\n[QUEST COMPLETE - SIGNAL BEYOND THE WALL: No further quest steps — install at any ripperdoc and upgrade through Tier 5 (Lv.55 / Street Cred 50) to unshackle THE BLACKWALL.]";
+    }
+    let blackPhase = this.GetBlackQuestPhase();
+    switch blackPhase {
+      case 8:
+        return "[ECHO-09]: Encrypted Black Deck files are still decoding.\n[STATUS: Reach Level 35 to receive Clue 1/4 coordinates.]";
+      case 1:
+        return "[ECHO-09]: Trace active.\n[OBJECTIVE: Hack an outdoor Access Point at Kabuki Market in Watson (Clue 1/4).]";
+      case 2:
+        return "[ECHO-09]: Clue 1/4 decoded.\n[OBJECTIVE: Hack an outdoor Access Point on Jig-Jig Street in Westbrook (Clue 2/4).]";
+      case 3:
+        return "[ECHO-09]: Clue 2/4 decoded.\n[OBJECTIVE: Hack an outdoor Access Point at Rancho Coronado in Santo Domingo (Clue 3/4).]";
+      case 4:
+        return "[ECHO-09]: Clue 3/4 decoded.\n[OBJECTIVE: Hack an outdoor Access Point at Pacifica Coastview (Clue 4/4).]";
+      case 5:
+        return "[ECHO-09]: Target locked.\n[OBJECTIVE: Eliminate Vektor Vance and his kill-team at the Coastview Pier lot in Pacifica.]";
+      case 6:
+        return "[ECHO-09]: Flatline confirmed.\n[OBJECTIVE: Loot the Tier 1 Black Deck off Vektor Vance's body.]";
+      default:
+        return "[ECHO-09]: Signal nominal. Check your Quest Journal for active relay coordinates.";
+    }
   }
 
   public func BuildNixLiveStatusReply() -> String {
@@ -733,7 +768,117 @@ public class MordeakPhoneSystem extends ScriptableSystem {
         return text;
       }
     }
-    return "[Nix]: Coordinates are live on your map — head to the Northside relay when you're ready.";
+    if this.HasNetDeck() {
+      return "[Nix]: Your Mordeak Technica Net Deck is decrypted and ready to install at any ripperdoc.\n[QUEST COMPLETE - DARK RELAY: No further quest steps from Nix — upgrade your Net Deck through Tier 5 to unlock Total System Control.]";
+    }
+    let netPhase = this.GetNetQuestPhase();
+    switch netPhase {
+      case 1:
+        return "[Nix]: NetWatch van is parked near Megabuilding H11 in Northside.\n[OBJECTIVE: Neutralize the 4-agent NetWatch crew guarding the van.]";
+      case 2:
+        return "[Nix]: NetWatch detail's down.\n[OBJECTIVE: Loot the locked Mordeak Technica Net Deck off the Senior Netrunner's body.]";
+      case 3:
+        return "[Nix]: Got the locked Net Deck.\n[OBJECTIVE: Jack into the Access Point inside the NetWatch van's open side bay to pull the unlock code.]";
+      case 5:
+        return "[Nix]: Still brute-forcing that NetWatch cipher at the Afterlife, V.\n[OBJECTIVE: Wait/skip time for Nix to finish decrypting your Net Deck.]";
+      default:
+        return "[Nix]: Channel quiet, V. Check your Quest Journal when you're ready for the next run.";
+    }
+  }
+
+  // ============================================================================
+  // QUEST-STATE THREAD SYNCHRONIZATION (Fixes reloads, pauses & older saves)
+  // ============================================================================
+
+  public func ResetContactHistoryForTesting(contactHash: Int32) -> Void {
+    if contactHash == 84210701 {
+      ArrayClear(this.m_mordeakTexts);
+      ArrayClear(this.m_mordeakSenders);
+      this.m_mordeakSyncedPhase = 0;
+    } else if contactHash == 84210702 {
+      ArrayClear(this.m_echoTexts);
+      ArrayClear(this.m_echoSenders);
+      this.m_echoSyncedPhase = 0;
+    } else if contactHash == 84210703 {
+      ArrayClear(this.m_nixTexts);
+      ArrayClear(this.m_nixSenders);
+      this.m_nixSyncedPhase = 0;
+    }
+    if this.IsContactUnlocked(contactHash) {
+      this.SyncBPUContact(contactHash, false);
+      this.RefreshHoloPhoneContacts();
+    }
+  }
+
+  private func HasAnyEntryContaining(texts: array<String>, needle: String) -> Bool {
+    let i = 0;
+    while i < ArraySize(texts) {
+      if StrContains(texts[i], needle) {
+        return true;
+      }
+      i += 1;
+    }
+    return false;
+  }
+
+  public func SyncQuestThreadWithLiveState(contactHash: Int32, currentPhase: Int32, statusMessage: String, isComplete: Bool) -> Void {
+    if currentPhase <= 0 && !isComplete {
+      return;
+    }
+
+    this.MarkContactUnlocked(contactHash);
+
+    let needsResync = false;
+    if contactHash == 84210701 {
+      let count = ArraySize(this.m_mordeakTexts);
+      let lastText = count > 0 ? this.m_mordeakTexts[count - 1] : "";
+      let missingCompleteTag = isComplete && !this.HasAnyEntryContaining(this.m_mordeakTexts, "[QUEST COMPLETE");
+      if count == 0 || this.m_mordeakSyncedPhase != currentPhase || missingCompleteTag {
+        if NotEquals(statusMessage, "") && !Equals(lastText, statusMessage) {
+          this.AppendMordeakEntry(statusMessage, 0);
+        }
+        this.m_mordeakSyncedPhase = currentPhase;
+        needsResync = true;
+      }
+    } else if contactHash == 84210702 {
+      let count = ArraySize(this.m_echoTexts);
+      let lastText = count > 0 ? this.m_echoTexts[count - 1] : "";
+      let missingCompleteTag = isComplete && !this.HasAnyEntryContaining(this.m_echoTexts, "[QUEST COMPLETE");
+      if count == 0 || this.m_echoSyncedPhase != currentPhase || missingCompleteTag {
+        if NotEquals(statusMessage, "") && !Equals(lastText, statusMessage) {
+          this.AppendEchoEntry(statusMessage, 0);
+        }
+        this.m_echoSyncedPhase = currentPhase;
+        needsResync = true;
+      }
+    } else if contactHash == 84210703 {
+      let count = ArraySize(this.m_nixTexts);
+      let lastText = count > 0 ? this.m_nixTexts[count - 1] : "";
+      let missingCompleteTag = isComplete && !this.HasAnyEntryContaining(this.m_nixTexts, "[QUEST COMPLETE");
+      if count == 0 || this.m_nixSyncedPhase != currentPhase || missingCompleteTag {
+        if NotEquals(statusMessage, "") && !Equals(lastText, statusMessage) {
+          this.AppendNixEntry(statusMessage, 0);
+        }
+        this.m_nixSyncedPhase = currentPhase;
+        needsResync = true;
+      }
+    } else {
+      return;
+    }
+
+    let player = GetPlayer(this.GetGameInstance());
+    if IsDefined(player) {
+      this.EnsureContactRegistered(player, contactHash, true);
+    }
+    if isComplete {
+      this.MarkHoloContactRead(contactHash);
+    }
+    this.RefreshHoloPhoneContacts();
+
+    // Always re-sync BetterPhoneUI cleanly so the thread text and [!] quest badge match live state
+    if needsResync || this.IsContactUnlocked(contactHash) {
+      this.SyncBPUContact(contactHash, false);
+    }
   }
 
   // ============================================================================
@@ -743,6 +888,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendMordeakSMS(body: String) -> Void {
     FTLog("[MordeakPhone] [Mordeak Technica] " + body);
     this.AppendMordeakEntry(body, 0);
+    this.m_mordeakSyncedPhase = this.GetJoyQuestPhase();
     this.MarkContactUnlocked(84210701);
 
     let player = GetPlayer(this.GetGameInstance());
@@ -767,6 +913,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendEcho09SMS(body: String) -> Void {
     FTLog("[MordeakPhone] [ECHO-09] " + body);
     this.AppendEchoEntry(body, 0);
+    this.m_echoSyncedPhase = this.GetBlackQuestPhase();
     this.MarkContactUnlocked(84210702);
 
     let player = GetPlayer(this.GetGameInstance());
@@ -791,6 +938,7 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   public func SendNixSMS(body: String) -> Void {
     FTLog("[MordeakPhone] [Nix] " + body);
     this.AppendNixEntry(body, 0);
+    this.m_nixSyncedPhase = this.GetNetQuestPhase();
     this.MarkContactUnlocked(84210703);
 
     let player = GetPlayer(this.GetGameInstance());
@@ -890,11 +1038,8 @@ public class MordeakPhoneSystem extends ScriptableSystem {
     if count > 0 {
       return this.m_mordeakTexts[count - 1];
     }
-    if this.HasJoyDeck() {
-      return "Welcome to the Joyware family. Use your gift wisely. - Mordeak Technica";
-    }
     if this.IsContactUnlocked(84210701) {
-      return "Valued customer. Your interest in Mordeak Technica has not gone unnoticed. A gift awaits at your residence. - MT";
+      return this.BuildMordeakLiveStatusReply();
     }
     return "Mordeak Technica Joyware Support";
   }
@@ -973,8 +1118,20 @@ public class MordeakPhoneSystem extends ScriptableSystem {
   // CONTACT UNLOCK & CONVERSATION STATE
   // ============================================================================
 
+  private func IsJournalQuestSucceeded(questPath: String) -> Bool {
+    let jm = GameInstance.GetJournalManager(this.GetGameInstance());
+    if !IsDefined(jm) {
+      return false;
+    }
+    let entry = jm.GetEntryByString(questPath, "gameJournalQuest");
+    return IsDefined(entry) && Equals(jm.GetEntryState(entry), gameJournalEntryState.Succeeded);
+  }
+
   public func HasJoyDeck() -> Bool {
     let game = this.GetGameInstance();
+    if this.IsJournalQuestSucceeded("quests/side_quest/mordeak_joy_deck_quest") {
+      return true;
+    }
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       if quests.GetFact(n"mordeak_joy_deck_unlocked") > 0 || quests.GetFact(n"mordeak_qc_phase") >= 4 {
@@ -1032,6 +1189,9 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   public func HasNetDeck() -> Bool {
     let game = this.GetGameInstance();
+    if this.IsJournalQuestSucceeded("quests/side_quest/mordeak_net_deck_quest") {
+      return true;
+    }
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       let phase = quests.GetFact(n"mordeak_nd_quest_phase");
@@ -1093,6 +1253,9 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   public func HasBlackDeck() -> Bool {
     let game = this.GetGameInstance();
+    if this.IsJournalQuestSucceeded("quests/side_quest/mordeak_black_deck_quest") {
+      return true;
+    }
     let quests = GameInstance.GetQuestsSystem(game);
     if IsDefined(quests) {
       if quests.GetFact(n"mordeak_black_deck_unlocked") > 0 || quests.GetFact(n"mordeak_bd_quest_phase") == 7 {
@@ -1413,6 +1576,22 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
   @if(!ModuleExists("NightlyNow.Holo"))
   private func MarkHoloContactRead(contactHash: Int32) -> Void {
+  }
+
+  @if(ModuleExists("NightlyNow.Holo"))
+  private func RefreshHoloPhoneContacts() -> Void {
+    let player = GetPlayer(this.GetGameInstance());
+    if !IsDefined(player) {
+      return;
+    }
+    let holoSystem = HoloSystem.Get(player);
+    if IsDefined(holoSystem) {
+      holoSystem.RefreshPhoneContacts();
+    }
+  }
+
+  @if(!ModuleExists("NightlyNow.Holo"))
+  private func RefreshHoloPhoneContacts() -> Void {
   }
 
   // ============================================================================
@@ -1841,8 +2020,14 @@ public class MordeakPhoneSystem extends ScriptableSystem {
 
     if markUnread {
       api.SetUnread(threadId, 1);
+    } else {
+      api.SetUnread(threadId, 0);
     }
     this.RefreshBPUReplies(contactHash);
+  }
+
+  @if(!ModuleExists("BetterPhoneUI.API"))
+  private func SyncBPUContact(contactHash: Int32, markUnread: Bool) -> Void {
   }
 
   @if(ModuleExists("BetterPhoneUI.API"))

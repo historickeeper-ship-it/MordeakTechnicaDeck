@@ -735,7 +735,7 @@ public class MordeakQuickHackSystem extends ScriptableSystem {
   }
 
   // Checks companion cyberware fact OR tagged item in player inventory
-  private func PlayerHasCyberware(player: wref<PlayerPuppet>, cyberwareTag: String, factName: CName) -> Bool {
+  public func PlayerHasCyberware(player: wref<PlayerPuppet>, cyberwareTag: String, factName: CName) -> Bool {
     let game = this.GetGameInstance();
 
     let quests = GameInstance.GetQuestsSystem(game);
