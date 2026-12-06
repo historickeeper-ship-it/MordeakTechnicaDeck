@@ -118,7 +118,7 @@ Creative -> Cost Mult: 0.0x | Bed Cred Mult: 0.0x | Requirements: OFF (all skill
 [*][b]Black Deck Boss Difficulty[/b] (Standard / [b]Hardcore[/b] / Nightmare): Tunes the final Black Deck boss encounter's HP, armor, kill-squad size, Phase 2 & 3 reinforcement waves, and Blackwall counter-hack intensity.
 [*][b]Eddie Cost Multiplier[/b] (0.0 - 3.0, Default: 1.0): Scales Eddie prices for deck upgrades and dynamic quickhack pricing.
 [*][b]Bed Cred Requirement Multiplier[/b] (0.0 - 2.0, Default: 1.0): Scales Negotiable Affection Bed Cred gates for Joy Deck upgrades.
-[*][b]Send Mordeak Upgrade Reminder Texts[/b] (Default: ON): Sends SMS upgrade milestone reminders for Joy Deck (Bed Cred 2/4/7/10), Net Deck (Lv.25/30/35/40), and Black Deck (Lv.40/45/50/55).
+[*][b]Send Mordeak Upgrade Reminder Texts[/b] (Default: ON): Sends SMS upgrade milestone reminders only for your currently equipped Mordeak cyberdeck — Joy Deck (Bed Cred 2/4/7/10), Net Deck (Lv.25/30/35/40), or Black Deck (Lv.40/45/50/55).
 [*][b]Require Bed Cred for Joy Deck Ripper Upgrades[/b] (Default: ON): Gates Joy Deck upgrades at ripperdocs behind Negotiable Affection Bed Cred levels. Turn OFF to bypass and upgrade freely.
 [*][b]Allow Level Purchase[/b] (Default: ON): Permits purchasing Joy Deck upgrades with Eddies at supported ripperdocs.
 [*][b]Enforce Requirements[/b] (Default: ON): Enforces Level, Street Cred, Bed Cred, and tier prerequisites. Turn OFF for free sandbox testing.

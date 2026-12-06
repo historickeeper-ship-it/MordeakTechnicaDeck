@@ -311,7 +311,7 @@ public class MordeakDeckConfigProvider extends DVRCF_Provider {
           .Tip("Multiplier applied to Negotiable Affection Bed Cred level gates.")
         .Section("Unlock Rules")
           .Toggle("auto_unlock_levels", "Send Mordeak Upgrade Reminder Texts")
-          .Tip("Send Mordeak Technica reminder texts when your Negotiable Affection Bed Cred unlocks a new Joy Deck tier at ripperdocs (2 / 4 / 7 / 10).")
+          .Tip("Send SMS upgrade reminder texts for your currently equipped Mordeak cyberdeck when you clear its next ripperdoc upgrade tier.")
           .Toggle("require_bed_cred", "Require Bed Cred for Joy Deck Ripper Upgrades")
           .Tip("When ON, upgrading the Joy Deck at ripperdocs requires Negotiable Affection Bed Cred (T2: 2, T3: 4, T4: 7, T5: 10). Turn OFF to bypass and upgrade freely at ripperdocs.")
           .Toggle("allow_level_purchase", "Allow Level Purchase")

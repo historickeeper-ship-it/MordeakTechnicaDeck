@@ -451,21 +451,31 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
   // POST-QUEST UPGRADE MILESTONE PING TEXTS (ECHO-09: Tier 2-5 Neural Clearance)
   // ============================================================================
 
-  private func GetHighestOwnedBlackDeckTier(player: wref<PlayerPuppet>) -> Int32 {
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-    if !IsDefined(ts) || !IsDefined(player) {
+  private func GetEquippedBlackDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    if !IsDefined(player) {
       return 0;
     }
-    let owned: array<wref<gameItemData>>;
-    ts.GetItemListByTag(player, n"BlackDeck", owned);
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    let eqData = EquipmentSystem.GetData(player);
+    if !IsDefined(ts) || !IsDefined(eqData) {
+      return 0;
+    }
+
     let best = 0;
-    let i = 0;
-    while i < ArraySize(owned) {
-      let tier = this.QualityToTier(RPGManager.GetItemDataQuality(owned[i]));
-      if tier > best {
-        best = tier;
+    let slotCount = eqData.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+    let slotIdx = 0;
+    while slotIdx < slotCount {
+      let equippedID = eqData.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slotIdx);
+      if ItemID.IsValid(equippedID) {
+        let itemData = ts.GetItemData(player, equippedID);
+        if IsDefined(itemData) && itemData.HasTag(n"BlackDeck") {
+          let tier = this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
+          if tier > best {
+            best = tier;
+          }
+        }
       }
-      i += 1;
+      slotIdx += 1;
     }
     return best;
   }
@@ -500,8 +510,9 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
       return;
     }
 
-    let ownedTier = this.GetHighestOwnedBlackDeckTier(player);
-    if ownedTier <= 0 || ownedTier >= 5 {
+    // Only send Black Deck upgrade reminder texts while a Black Deck is equipped
+    let equippedTier = this.GetEquippedBlackDeckTier(player);
+    if equippedTier <= 0 || equippedTier >= 5 {
       return;
     }
 
@@ -536,7 +547,7 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     }
 
     let lastNotified = quests.GetFact(n"mordeak_black_tier_ping_notified");
-    if eligibleTier <= ownedTier || eligibleTier <= lastNotified {
+    if eligibleTier <= equippedTier || eligibleTier <= lastNotified {
       return;
     }
 
@@ -545,13 +556,13 @@ public class MordeakBlackDeckQuest extends ScriptableSystem {
     let pingMsg = "";
     switch eligibleTier {
       case 2:
-        pingMsg = "[ECHO-09]: Neural headroom verified (Lv." + IntToString(t2Lvl) + " / SC " + IntToString(t2Cred) + "). Your Black Deck is cleared for Tier 2 (Uncommon) upgrade at any ripperdoc — unlocks Corruption Spread & Killer Application.";
+        pingMsg = "[ECHO-09]: Neural headroom verified (Lv." + IntToString(t2Lvl) + " / SC " + IntToString(t2Cred) + "). Your Black Deck is cleared for Tier 2 (Uncommon) upgrade at any ripperdoc — boosts RAM, quickhack damage, and Blackwall passives.";
         break;
       case 3:
-        pingMsg = "[ECHO-09]: Neural port stabilized (Lv." + IntToString(t3Lvl) + " / SC " + IntToString(t3Cred) + "). Visit any ripperdoc to push your Black Deck to Tier 3 (Rare) — unlocks Netrunner Hunt, Data Theft & Network Fracture.";
+        pingMsg = "[ECHO-09]: Neural port stabilized (Lv." + IntToString(t3Lvl) + " / SC " + IntToString(t3Cred) + "). Visit any ripperdoc to push your Black Deck to Tier 3 (Rare) — unlocks Network Fracture and upgraded Blackwall passives.";
         break;
       case 4:
-        pingMsg = "[ECHO-09]: Rogue-entity threshold reached (Lv." + IntToString(t4Lvl) + " / SC " + IntToString(t4Cred) + "). Your Black Deck is cleared for Tier 4 (Epic) upgrade at any ripperdoc — unlocks Suicide Run ICE.";
+        pingMsg = "[ECHO-09]: Rogue-entity threshold reached (Lv." + IntToString(t4Lvl) + " / SC " + IntToString(t4Cred) + "). Your Black Deck is cleared for Tier 4 (Epic) upgrade at any ripperdoc — elite RAM regen, armor, and +60% quickhack damage.";
         break;
       default:
         pingMsg = "[ECHO-09]: Maximum neural clearance verified (Lv." + IntToString(t5Lvl) + " / SC " + IntToString(t5Cred) + "). Take your Black Deck to any ripperdoc for Tier 5 (Legendary) — THE BLACKWALL protocol is ready to unshackle.";

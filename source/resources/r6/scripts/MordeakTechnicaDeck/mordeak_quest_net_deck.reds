@@ -449,21 +449,31 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
   // POST-QUEST UPGRADE MILESTONE PING TEXTS (Nix: Tier 2-5 Ripperdoc Reminders)
   // ============================================================================
 
-  private func GetHighestOwnedNetDeckTier(player: wref<PlayerPuppet>) -> Int32 {
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-    if !IsDefined(ts) || !IsDefined(player) {
+  private func GetEquippedNetDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    if !IsDefined(player) {
       return 0;
     }
-    let owned: array<wref<gameItemData>>;
-    ts.GetItemListByTag(player, n"NetDeck", owned);
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    let eqData = EquipmentSystem.GetData(player);
+    if !IsDefined(ts) || !IsDefined(eqData) {
+      return 0;
+    }
+
     let best = 0;
-    let i = 0;
-    while i < ArraySize(owned) {
-      let tier = this.QualityToTier(RPGManager.GetItemDataQuality(owned[i]));
-      if tier > best {
-        best = tier;
+    let slotCount = eqData.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+    let slotIdx = 0;
+    while slotIdx < slotCount {
+      let equippedID = eqData.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slotIdx);
+      if ItemID.IsValid(equippedID) {
+        let itemData = ts.GetItemData(player, equippedID);
+        if IsDefined(itemData) && itemData.HasTag(n"NetDeck") {
+          let tier = this.QualityToTier(RPGManager.GetItemDataQuality(itemData));
+          if tier > best {
+            best = tier;
+          }
+        }
       }
-      i += 1;
+      slotIdx += 1;
     }
     return best;
   }
@@ -498,8 +508,9 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
       return;
     }
 
-    let ownedTier = this.GetHighestOwnedNetDeckTier(player);
-    if ownedTier <= 0 || ownedTier >= 5 {
+    // Only send Net Deck upgrade reminder texts while a Net Deck is equipped
+    let equippedTier = this.GetEquippedNetDeckTier(player);
+    if equippedTier <= 0 || equippedTier >= 5 {
       return;
     }
 
@@ -524,7 +535,7 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     }
 
     let lastNotified = quests.GetFact(n"mordeak_net_tier_ping_notified");
-    if eligibleTier <= ownedTier || eligibleTier <= lastNotified {
+    if eligibleTier <= equippedTier || eligibleTier <= lastNotified {
       return;
     }
 
@@ -533,16 +544,16 @@ public class MordeakNetDeckQuest extends ScriptableSystem {
     let pingMsg = "";
     switch eligibleTier {
       case 2:
-        pingMsg = "[Nix]: Rep's climbing, V. Swing by any ripperdoc to upgrade your Net Deck to Tier 2 (Uncommon) — unlocks Full System Dump & Backdoor Access.";
+        pingMsg = "[Nix]: Rep's climbing, V. Swing by any ripperdoc to upgrade your Net Deck to Tier 2 (Uncommon) for stronger RAM, upload speed, and netrunning passives.";
         break;
       case 3:
-        pingMsg = "[Nix]: Ready for deeper grid work, V. Take your Net Deck to a ripperdoc for Tier 3 (Rare) — unlocks Netrunner Mastery & ICE Breaker.";
+        pingMsg = "[Nix]: Ready for deeper grid work, V. Take your Net Deck to a ripperdoc for Tier 3 (Rare) — unlocks Silent Breach and upgraded passives.";
         break;
       case 4:
-        pingMsg = "[Nix]: High-grade components are circulating now — upgrade your Net Deck to Tier 4 (Epic) at any ripperdoc to unlock Phantom Trace & System Override.";
+        pingMsg = "[Nix]: High-grade components are circulating now — upgrade your Net Deck to Tier 4 (Epic) at any ripperdoc for elite RAM regen, stealth, and quickhack damage.";
         break;
       default:
-        pingMsg = "[Nix]: Top of the food chain, V. Hit a ripperdoc and push your Net Deck to Tier 5 (Legendary) to unlock Network Ghost & Total System Control.";
+        pingMsg = "[Nix]: Top of the food chain, V. Hit a ripperdoc and push your Net Deck to Tier 5 (Legendary) to unlock Total System Control.";
         break;
     }
     this.SendNixText(pingMsg);

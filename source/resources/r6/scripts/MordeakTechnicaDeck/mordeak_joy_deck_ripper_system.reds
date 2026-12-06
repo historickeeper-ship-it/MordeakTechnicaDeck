@@ -864,6 +864,34 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     }
   }
 
+  public func GetEquippedJoyDeckTier(player: wref<PlayerPuppet>) -> Int32 {
+    if !IsDefined(player) {
+      return 0;
+    }
+
+    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
+    let eqData = EquipmentSystem.GetData(player);
+    if !IsDefined(ts) || !IsDefined(eqData) {
+      return 0;
+    }
+
+    let bestTier = 0;
+    let slotCount = eqData.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+    let slotIdx = 0;
+    while slotIdx < slotCount {
+      let equippedID = eqData.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slotIdx);
+      if ItemID.IsValid(equippedID) {
+        let equippedData = ts.GetItemData(player, equippedID);
+        let eqTier = this.ResolveJoyDeckItemTier(equippedData);
+        if eqTier > bestTier {
+          bestTier = eqTier;
+        }
+      }
+      slotIdx += 1;
+    }
+    return bestTier;
+  }
+
   public func OnReminderTick() -> Void {
     if !this.m_isAttached {
       return;
@@ -874,17 +902,17 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     let player = GetPlayer(game);
 
     if IsDefined(player) && (!IsDefined(settings) || (settings.enabled && settings.autoUnlockLevels)) {
-      let ownedTier = this.GetOwnedJoyDeckTier(player);
+      let equippedTier = this.GetEquippedJoyDeckTier(player);
 
-      // Award Master Certificate if V upgraded their Joy Deck to Tier 5 at a ripperdoc
-      if ownedTier >= 5 {
+      // Only send Joy Deck upgrade & Tier 5 verification texts while the Joy Deck is equipped
+      if equippedTier >= 5 {
         let ts = GameInstance.GetTransactionSystem(game);
         let certID = ItemID.FromTDBID(t"Items.Mordeak_JoyDeck_MasterCertificate");
         if IsDefined(ts) && ts.GetItemQuantity(player, certID) <= 0 {
           ts.GiveItem(player, certID, 1);
           this.SendMordeakText("Tier 5 (Legendary) Joy Deck install verified. Enclosed: your Mordeak Technica Master Certificate. Welcome to the top shelf, choom. - MT");
         }
-      } else if ownedTier > 0 && this.IsBedCredUpgradeGateActive() {
+      } else if equippedTier > 0 && this.IsBedCredUpgradeGateActive() {
         this.CheckAndSendUpgradeReminder(player, false);
       }
     }
@@ -898,14 +926,14 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
       return;
     }
 
-    let ownedTier = this.GetOwnedJoyDeckTier(player);
-    if ownedTier <= 0 || ownedTier >= 5 {
+    let equippedTier = this.GetEquippedJoyDeckTier(player);
+    if equippedTier <= 0 || equippedTier >= 5 {
       return;
     }
 
     let bedCred = this.FetchBedCredLevelFromFacts();
     let unlockedTier = this.GetUnlockedDeckTierForBedCred(bedCred);
-    if unlockedTier <= ownedTier {
+    if unlockedTier <= equippedTier {
       return;
     }
 
@@ -915,7 +943,7 @@ public class JoyDeckRipperSystem extends ScriptableSystem {
     }
 
     this.m_lastReminderTime = now;
-    this.SendMordeakText(this.GetTierReminderMordeakText(ownedTier, unlockedTier, bedCred));
+    this.SendMordeakText(this.GetTierReminderMordeakText(equippedTier, unlockedTier, bedCred));
   }
 
   public func BuildJoyDeckStatusMessage(player: wref<PlayerPuppet>) -> String {
