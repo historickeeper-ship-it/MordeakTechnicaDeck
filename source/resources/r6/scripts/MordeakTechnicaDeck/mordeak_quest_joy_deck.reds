@@ -290,7 +290,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
         this.CheckForDollChipInstallation(player);
         break;
       case MordeakJoyQuestPhase.WaitingForTrigger:
-        this.CheckTriggerDelay();
+        this.CheckTriggerDelay(player);
         break;
       case MordeakJoyQuestPhase.DeliveryInTransit:
         this.CheckDeliveryArrival();
@@ -332,10 +332,21 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
   }
 
-  private func CheckTriggerDelay() -> Void {
+  private func CheckTriggerDelay(player: wref<PlayerPuppet>) -> Void {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
       this.TriggerDeliveryDispatch();
+      return;
+    }
+
+    // Stop and reset the countdown if the DollChip was removed/unequipped before the text fires
+    let requireDollChip = !IsDefined(settings) || (settings.enforceRequirements && settings.enableDollChipIntegration);
+    if requireDollChip && !this.HasDollChip(player) {
+      this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
+      this.m_questData.dollChipInstallDay = -1;
+      this.m_questData.dollChipInstallTotalHour = -1;
+      this.SaveStateToFacts();
+      FTLog("[JoyDeck] Valued Customer: DollChip removed before trigger — countdown stopped and reset until DollChip is equipped again.");
       return;
     }
 
@@ -585,22 +596,12 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   }
 
   private func HasDollChip(player: wref<PlayerPuppet>) -> Bool {
-    let game = this.GetGameInstance();
-
-    // 1. Check exact MordeakTechnica DollChipFact quest facts (+ legacy fallbacks)
-    let quests = GameInstance.GetQuestsSystem(game);
-    if IsDefined(quests) {
-      if quests.GetFact(n"na_dollchip_equipped") > 0
-        || quests.GetFact(n"na_dollchip_highest_tier") > 0
-        || quests.GetFact(n"mordeak_dollchip_installed") > 0
-        || quests.GetFact(n"mordeak_dollchip") > 0
-        || quests.GetFact(n"mordeak_dollchip_equipped") > 0
-        || quests.GetFact(n"dollchip_installed") > 0 {
-        return true;
-      }
+    if !IsDefined(player) {
+      return false;
     }
 
-    // 2. Check equipped SystemReplacementCW slots directly for all 12 DollChip.DollChip* TDBIDs
+    // 1. Check equipped SystemReplacementCW slots directly for all 12 DollChip.DollChip* TDBIDs
+    // (Matches DollChipFact.GetTier(player) > 0 — returns false immediately once unequipped)
     let dollChipTiers: array<TweakDBID> = [
       t"DollChip.DollChip",
       t"DollChip.DollChipCommon",
@@ -629,27 +630,16 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
         }
         slotIdx += 1;
       }
+      // EquipmentSystem is authoritative: if no DollChip is in SystemReplacementCW, it is not equipped
+      return false;
     }
 
-    // 3. Fallback inventory check (any owned DollChip tier or legacy ID/tag)
-    let ts = GameInstance.GetTransactionSystem(game);
-    if IsDefined(ts) {
-      let tIdx = 0;
-      while tIdx < ArraySize(dollChipTiers) {
-        if ts.GetItemQuantity(player, ItemID.FromTDBID(dollChipTiers[tIdx])) > 0 {
-          return true;
-        }
-        tIdx += 1;
-      }
-
-      if ts.GetItemQuantity(player, ItemID.FromTDBID(t"Cyberware.mordeak_dollchip")) > 0
-        || ts.GetItemQuantity(player, ItemID.FromTDBID(t"Items.mordeak_dollchip")) > 0 {
-        return true;
-      }
-
-      let taggedItems: array<wref<gameItemData>>;
-      ts.GetItemListByTag(player, n"DollChip", taggedItems);
-      if ArraySize(taggedItems) > 0 {
+    // 2. Fallback live equipped facts if EquipmentSystem data isn't ready yet
+    // (Do NOT check na_dollchip_highest_tier or backpack inventory, which remain set after unequipping)
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if IsDefined(quests) {
+      if quests.GetFact(n"na_dollchip_equipped") > 0
+        || quests.GetFact(n"mordeak_dollchip_equipped") > 0 {
         return true;
       }
     }
