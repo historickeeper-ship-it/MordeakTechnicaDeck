@@ -55,7 +55,7 @@ All three decks upgrade natively at Night City & Dogtown ripperdocs (`Common` �
 ---
 
 ## 🔗 MOD INTEGRATIONS
-- **Mordeak Technica - Joyware Line (`#33064`) & DollChip:** Unlocks bonus quickhack synergies (*Velvet Touch*, *NeverLock*, *RawDog*, *SmoothSkin*) and drives the Joy Deck trigger *(unequipping the DollChip pauses/resets the wait)*.
+- **Mordeak Technica - Joyware Line (`#33064`) & DollChip:** Unlocks bonus quickhack synergies (*Velvet Touch*, *NeverLock*, *RawDog*, *SmoothSkin*) and drives the Joy Deck trigger *(unequipping the DollChip resets the countdown and starts it fresh once re-equipped)*.
 - **Negotiable Affection (`#31612`):** Syncs live **Bed Cred** (`na_bed_cred_level`) to gate Joy Deck ripperdoc upgrades — fully playable standalone or bypassable in `F8`.
 - **NightlyNow Core (`#28966`) & Better Phone UI:** Adds custom phone contacts (**Mordeak Technica**, **Nix**, **ECHO-09**) that stay hidden until they first message V, with full threads, typing indicators, and interactive V replies *(falls back cleanly to HUD alerts if not installed)*.
 - **DVRCF (`F8`):** Presets (*Default*, *Hardcore*, *Casual*, *Creative*), cost/Bed Cred multipliers, freeform quest toggle, and notification controls.

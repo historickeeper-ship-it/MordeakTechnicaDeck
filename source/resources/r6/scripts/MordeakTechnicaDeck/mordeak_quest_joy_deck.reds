@@ -85,6 +85,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
   private let m_tickDelayID: DelayID;
   private let m_packageMappinID: NewMappinID;
   private let m_hasMappin: Bool;
+  private let m_dollChipListenerID: Uint32;
   private let m_isAttached: Bool;
   private let m_sessionLoaded: Bool;
 
@@ -96,13 +97,14 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     this.m_isAttached = true;
     this.m_sessionLoaded = false;
     this.m_hasMappin = false;
+    this.m_dollChipListenerID = 0u;
 
     this.m_questData = new JoyDeckQuestData();
     this.m_questData.questID = "mordeak_joy_deck_quest_01";
     this.m_questData.questName = "Valued Customer";
     this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
-    this.m_questData.dollChipInstallDay = -1;
-    this.m_questData.dollChipInstallTotalHour = -1;
+    this.m_questData.dollChipInstallDay = 0;
+    this.m_questData.dollChipInstallTotalHour = 0;
     this.m_questData.dispatchTotalHour = -1;
     this.m_questData.questComplete = false;
 
@@ -119,6 +121,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     if IsDefined(callbacks) {
       callbacks.UnregisterCallback(n"Session/Ready", this, n"OnSessionReady");
     }
+    this.UnsubscribeFromDollChipFact();
     this.CancelTick();
     this.UnregisterPackageMappin();
     this.DeactivateH10Parcel();
@@ -130,11 +133,13 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
       return;
     }
 
+    this.UnsubscribeFromDollChipFact();
     this.CancelTick();
     this.UnregisterPackageMappin();
     this.DeactivateH10Parcel();
     this.LoadStateFromFacts();
     this.m_sessionLoaded = true;
+    this.SubscribeToDollChipFact();
 
     // Immediately upgrade legacy DeliveryInTransit saves so the parcel is already waiting at H10
     if Equals(this.m_questData.phase, MordeakJoyQuestPhase.DeliveryInTransit) {
@@ -332,6 +337,64 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     }
   }
 
+  private func SubscribeToDollChipFact() -> Void {
+    if this.m_dollChipListenerID != 0u {
+      return;
+    }
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if IsDefined(quests) {
+      this.m_dollChipListenerID = quests.RegisterListener(n"na_dollchip_equipped", this, n"OnDollChipFactChanged");
+    }
+  }
+
+  private func UnsubscribeFromDollChipFact() -> Void {
+    if this.m_dollChipListenerID == 0u {
+      return;
+    }
+    let quests = GameInstance.GetQuestsSystem(this.GetGameInstance());
+    if IsDefined(quests) {
+      quests.UnregisterListener(n"na_dollchip_equipped", this.m_dollChipListenerID);
+    }
+    this.m_dollChipListenerID = 0u;
+  }
+
+  // Fired immediately whenever DollChipFact updates "na_dollchip_equipped" (even if unequipped & re-equipped at the same ripperdoc)
+  public func OnDollChipFactChanged(val: Int32) -> Void {
+    if !this.m_isAttached || !this.m_sessionLoaded || this.m_questData.questComplete {
+      return;
+    }
+
+    let game = this.GetGameInstance();
+    let settings = MordeakDeckSettings.Get(game);
+    if IsDefined(settings) && (!settings.enabled || !settings.enableQuestIntegration || settings.unlockAnyQuestAnyOrder) {
+      return;
+    }
+
+    let requireDollChip = !IsDefined(settings) || (settings.enforceRequirements && settings.enableDollChipIntegration);
+    if !requireDollChip {
+      return;
+    }
+
+    if val <= 0 {
+      if Equals(this.m_questData.phase, MordeakJoyQuestPhase.WaitingForTrigger) {
+        this.ResetDollChipCountdown();
+      }
+    } else if Equals(this.m_questData.phase, MordeakJoyQuestPhase.Inactive) {
+      let player = GetPlayer(game);
+      if IsDefined(player) {
+        this.CheckForDollChipInstallation(player);
+      }
+    }
+  }
+
+  private func ResetDollChipCountdown() -> Void {
+    this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
+    this.m_questData.dollChipInstallDay = 0;
+    this.m_questData.dollChipInstallTotalHour = 0;
+    this.SaveStateToFacts();
+    FTLog("[JoyDeck] Valued Customer: DollChip removed before trigger — 36h countdown reset and will start fresh once DollChip is re-equipped.");
+  }
+
   private func CheckTriggerDelay(player: wref<PlayerPuppet>) -> Void {
     let settings = MordeakDeckSettings.Get(this.GetGameInstance());
     if IsDefined(settings) && settings.unlockAnyQuestAnyOrder {
@@ -342,11 +405,7 @@ public class MordeakJoyDeckQuest extends ScriptableSystem {
     // Stop and reset the countdown if the DollChip was removed/unequipped before the text fires
     let requireDollChip = !IsDefined(settings) || (settings.enforceRequirements && settings.enableDollChipIntegration);
     if requireDollChip && !this.HasDollChip(player) {
-      this.m_questData.phase = MordeakJoyQuestPhase.Inactive;
-      this.m_questData.dollChipInstallDay = -1;
-      this.m_questData.dollChipInstallTotalHour = -1;
-      this.SaveStateToFacts();
-      FTLog("[JoyDeck] Valued Customer: DollChip removed before trigger — countdown stopped and reset until DollChip is equipped again.");
+      this.ResetDollChipCountdown();
       return;
     }
 
