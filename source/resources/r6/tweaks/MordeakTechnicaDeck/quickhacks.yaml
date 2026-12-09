@@ -952,7 +952,7 @@ QuickHack.Mordeak_SkimLedgerHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 2.0
 
@@ -970,7 +970,7 @@ QuickHack.Mordeak_SkimLedgerHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 4.0
 
@@ -988,7 +988,7 @@ QuickHack.Mordeak_SkimLedgerHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 6.0
 
@@ -1006,7 +1006,7 @@ QuickHack.Mordeak_SkimLedgerHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 8.0
 
@@ -1104,7 +1104,7 @@ QuickHack.Mordeak_DollhouseLoopHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 3.0
 
@@ -1122,7 +1122,7 @@ QuickHack.Mordeak_DollhouseLoopHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -1140,7 +1140,7 @@ QuickHack.Mordeak_DollhouseLoopHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 8.0
 
@@ -1158,7 +1158,7 @@ QuickHack.Mordeak_DollhouseLoopHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 11.0
 
@@ -1256,7 +1256,7 @@ QuickHack.Mordeak_FrictionBurnHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 4.0
 
@@ -1274,7 +1274,7 @@ QuickHack.Mordeak_FrictionBurnHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 6.0
 
@@ -1292,7 +1292,7 @@ QuickHack.Mordeak_FrictionBurnHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 9.0
 
@@ -1310,7 +1310,7 @@ QuickHack.Mordeak_FrictionBurnHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 12.0
 
@@ -1408,7 +1408,7 @@ QuickHack.Mordeak_DeadZonePingHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 2.0
 
@@ -1426,7 +1426,7 @@ QuickHack.Mordeak_DeadZonePingHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 4.0
 
@@ -1444,7 +1444,7 @@ QuickHack.Mordeak_DeadZonePingHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 6.0
 
@@ -1462,7 +1462,7 @@ QuickHack.Mordeak_DeadZonePingHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 8.0
 
@@ -1560,7 +1560,7 @@ QuickHack.Mordeak_BadBatchHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -1578,7 +1578,7 @@ QuickHack.Mordeak_BadBatchHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 8.0
 
@@ -1596,7 +1596,7 @@ QuickHack.Mordeak_BadBatchHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 11.0
 
@@ -1614,7 +1614,7 @@ QuickHack.Mordeak_BadBatchHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 14.0
 
@@ -1712,7 +1712,7 @@ QuickHack.Mordeak_AlibiSpoofHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 4.0
 
@@ -1730,7 +1730,7 @@ QuickHack.Mordeak_AlibiSpoofHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -1748,7 +1748,7 @@ QuickHack.Mordeak_AlibiSpoofHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 11.0
 
@@ -1766,7 +1766,7 @@ QuickHack.Mordeak_AlibiSpoofHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 15.0
 
@@ -1864,7 +1864,7 @@ QuickHack.Mordeak_BlackoutTabHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -1882,7 +1882,7 @@ QuickHack.Mordeak_BlackoutTabHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 8.0
 
@@ -1900,7 +1900,7 @@ QuickHack.Mordeak_BlackoutTabHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 14.0
 
@@ -1918,7 +1918,7 @@ QuickHack.Mordeak_BlackoutTabHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 18.0
 
@@ -2016,7 +2016,7 @@ QuickHack.Mordeak_ChromeTaxHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 3.0
 
@@ -2034,7 +2034,7 @@ QuickHack.Mordeak_ChromeTaxHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -2052,7 +2052,7 @@ QuickHack.Mordeak_ChromeTaxHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -2070,7 +2070,7 @@ QuickHack.Mordeak_ChromeTaxHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 9.0
 
@@ -2168,7 +2168,7 @@ QuickHack.Mordeak_PhantomPulseHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 2.0
 
@@ -2186,7 +2186,7 @@ QuickHack.Mordeak_PhantomPulseHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 3.0
 
@@ -2204,7 +2204,7 @@ QuickHack.Mordeak_PhantomPulseHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -2222,7 +2222,7 @@ QuickHack.Mordeak_PhantomPulseHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -2320,7 +2320,7 @@ QuickHack.Mordeak_SiphonChargeHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 3.0
 
@@ -2338,7 +2338,7 @@ QuickHack.Mordeak_SiphonChargeHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -2356,7 +2356,7 @@ QuickHack.Mordeak_SiphonChargeHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -2374,7 +2374,7 @@ QuickHack.Mordeak_SiphonChargeHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 9.0
 
@@ -2472,7 +2472,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 4.0
 
@@ -2490,7 +2490,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -2508,7 +2508,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 12.0
 
@@ -2526,7 +2526,7 @@ QuickHack.Mordeak_BlackMarketSpoofHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 16.0
 
@@ -2624,7 +2624,7 @@ QuickHack.Mordeak_VelvetLockingHack:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 3.0
 
@@ -2642,7 +2642,7 @@ QuickHack.Mordeak_VelvetLockingHack_T3:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 5.0
 
@@ -2660,7 +2660,7 @@ QuickHack.Mordeak_VelvetLockingHack_T4:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 7.0
 
@@ -2678,7 +2678,7 @@ QuickHack.Mordeak_VelvetLockingHack_T5:
       statPool: BaseStatPools.Memory
       costMods:
         - $type: gamedataConstantStatModifier_Record
-          statType: BaseStats.MemoryCost
+          statType: BaseStats.Memory
           modifierType: Additive
           value: 10.0
 

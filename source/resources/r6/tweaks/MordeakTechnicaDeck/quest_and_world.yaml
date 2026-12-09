@@ -89,7 +89,7 @@ Character.Mordeak_BlackDeck_GuardMantis:
   rarity: NPCRarity.Elite
 
 Character.Mordeak_BlackDeck_GuardHeavy:
-  $base: Character.maxtac_av_heavy_mb
+  $base: Character.arasaka_gunner_gunner3_hmg_mb_elite
   affiliation: Factions.Arasaka
   rarity: NPCRarity.Elite
 
@@ -99,7 +99,7 @@ Character.Mordeak_BlackDeck_GuardNetrunner:
   rarity: NPCRarity.Elite
 
 Character.Mordeak_BlackDeck_GuardSniper:
-  $base: Character.maxtac_av_sniper_wa
+  $base: Character.maxtac_av_sniper_wa_elite
   affiliation: Factions.Arasaka
   rarity: NPCRarity.Elite
 
